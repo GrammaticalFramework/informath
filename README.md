@@ -8,6 +8,8 @@
 
 #### LATEST NEWS
 
+30 November 2026: Informalizations of [Navier-Stokes](https://aarneranta.github.io/mathlib-informath/examples/navier-stokes/) and the [Riemann Hypothesis](https://aarneranta.github.io/mathlib-informath/examples/riemann/book/index.html).
+
 20 November 2026: [Godement Tinkered](./tinkered/godement-tinkered.pdf) and [Godement bricolé](./tinkered/godement-bricole.pdf): Godement's *Algebra* formalized in Rocq by Claude agents and read back by Informath, as books in English and French, every definition, theorem and proof written by Informath; see [tinkered/](./tinkered/README.md) and the template [autoformalize/claude-rocq](./autoformalize/claude-rocq/README.md).
 
 17 November 2026: conversions between Dedukti and Agda, Lean and Rocq, in both directions: `-to-formalism=agda|lean|rocq` now translates rewrite rules and structures, and `RunInformath -from-formalism=agda|lean|rocq <file>` informalizes source files directly, proofs included. See [the usage](#formalisms-to-dedukti) and [scripts/agda](./scripts/agda/README.md), [scripts/lean](./scripts/lean/README.md), [scripts/rocq](./scripts/rocq/README.md).
