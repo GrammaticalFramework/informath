@@ -45,7 +45,7 @@ lin member_Noun2 = mkNoun2 "jäsen" ;
 lin divisor_Noun2 = mkNoun2 "jakaja" ;
 
 lin plus_FunC = mkFun "summa" ;
-lin minus_Fun2 = mkFun2 (mkN "erotus") (mkPrep "välillä") ;
+lin minus_Fun2 = mkFun2 (mkN "erotus") ;
 lin times_FunC = mkFun "tulo" ;
 lin div_Fun2 = mkFun2 (mkN "osamäärä") possess_Prep ;
 lin pow_Fun2 = mkFun2 "korotus" "potenssiin";
@@ -60,7 +60,7 @@ lin gcd_FunC = mkFun "suurin" "yhteinen" "tekijä" ;
 
 
 
-lin divisible_Adj2 = mkAdj2 "jaollinen" "luvulla" ;
+lin divisible_Adj2 = mkAdj2 (mkA "jaollinen") (casePrep adessive) ;
 
 
 lin function_Fam2 = mkFam2 "funktio" from_Prep to_Prep ;
@@ -98,7 +98,7 @@ lin pi_Name = mkNP the_Det (mkCN (mkN "luku") (symb "\\(\\pi\\)")) ;
 lin legendre_symbol_Fun2 = mkFun2 "Legendren symboli" "yli" ;
 lin square_Fun = mkFun "neliö" ;
 lin resultant_FunC = mkFun "resultantti" ;
-lin perpendicular_Adj2 = mkAdj2 "kohtisuora" "vastaan" ;
+lin perpendicular_Adj2 = mkAdj2 (mkA "kohtisuora") (postPrep partitive "vastaan") ;
 lin length_Fun = mkFun "pituus" ;
 lin norm_Fun = mkFun "normi" ;
 
@@ -115,11 +115,11 @@ lin tan_Fun = mkFun "tangentti" ;
 lin arcsin_Fun = mkFun "arkussini" ;
 lin arccos_Fun = mkFun "arkuskosini" ;
 lin arctan_Fun = mkFun "arkustangentti" ;
-lin orthogonal_Adj2 = mkAdj2 "ortogonaalinen" "vastaan" ;
+lin orthogonal_Adj2 = mkAdj2 (mkA "ortogonaalinen") (postPrep partitive "vastaan") ;
 lin orthogonal_AdjC = mkAP (mkA "ortogonaalinen") ;
-lin perpendicular_Adj2 = mkAdj2 "kohtisuora" "vastaan" ;
+lin perpendicular_Adj2 = mkAdj2 (mkA "kohtisuora") (postPrep partitive "vastaan") ;
 lin perpendicular_AdjC = mkAdjC (mkA "kohtisuora") ;
-lin angle_between_Fun2 = mkFun2 (mkN "kulma") (mkPrep "välillä") ;
+lin angle_between_Fun2 = mkFun2 (mkN "kulma") (genPostPrep "välillä") ;
 lin dot_product_FunC = mkFunC "pistetulo" ;
 lin vector_plus_FunC = mkFunC "summa" ;
 

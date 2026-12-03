@@ -47,9 +47,9 @@ in {
 
   AdjNoun3Noun3 adj noun = {cn = mkCN adj noun.cn ; prep1 = noun.prep1 ; prep2 = noun.prep2} ;
 
-  Noun2ExpNoun rel y = mkCN rel.cn (Syntax.mkAdv rel.prep y) ;
+  Noun2ExpNoun rel y = complCN rel.cn rel.prep y ;
 
-  Noun3ExpsNoun rel y z = mkCN (mkCN rel.cn (Syntax.mkAdv rel.prep1 y)) (Syntax.mkAdv rel.prep2 z) ;
+  Noun3ExpsNoun rel y z = complCN2 rel.cn rel.prep1 rel.prep2 y z ;
 
   NounPrepsNoun3 noun prep1 prep2 = {cn = noun ; prep1 = prep1 ; prep2 = prep2} ;
 
@@ -57,9 +57,9 @@ in {
 
   FunIdentFun func ident = {cn = ApposIdentNoun func.cn ident ; prep = func.prep} ;
 
-  DepNoun dep x = mkCN dep.cn (Syntax.mkAdv dep.prep x) ;
-  Dep2Noun dep x y = mkCN dep.cn (ccAdv (Syntax.mkAdv dep.prep1 x) (Syntax.mkAdv dep.prep2 y)) ;
-  DepCNoun dep x y = mkCN dep.cn (Syntax.mkAdv dep.prep (mkNP and_Conj x y)) ;
+  DepNoun dep x = complCN dep.cn dep.prep x ;
+  Dep2Noun dep x y = useKind (complKind2 dep.cn dep.prep1 dep.prep2 x y) ;
+  DepCNoun dep x y = complCN dep.cn dep.prep (mkNP and_Conj x y) ;
 
   BaseDefCase defCase = prefixText item_str (mkText defCase) ;
   ConsDefCase defCase defCases = mkText (prefixText item_str (mkText defCase)) defCases ;

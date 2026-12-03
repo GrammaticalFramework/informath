@@ -80,12 +80,12 @@ lin
   AppExp exp exps = mkNP exp (Syntax.mkAdv applied_to_Prep exps.np) ;
 ---  CoreAbsExp ident exp =
 ---    mkNP the_Det (mkCN function_N (mkRS (mkRCl which_RP map_V3 (latexNP (mkSymb ident)) exp))) ;
-  KindExp kind = mkNP the_Det (mkCN set_N (Syntax.mkAdv possess_Prep (mkNP aPl_Det (useKind kind)))) ;
-  ExpKind exp = {cn = mkCN element_N ; adv = Syntax.mkAdv possess_Prep exp} ;
+  KindExp kind = mkNP the_Det (complCN (mkCN set_N) possess_Prep (mkNP aPl_Det (useKind kind))) ;
+  ExpKind exp = complKind (mkCN element_N) possess_Prep exp ;
   PropExp prop = mkNP the_Det (mkCN (mkCN proposition_N) (mkSC (topProp prop))) ;
   TermExp term = latexNP (mkSymb term.s) ;
   TypedExp exp kind = mkNP the_Det (mkCN (mkCN kind.cn exp) kind.adv) ;
-  EnumSetExp exps = mkNP the_Det (mkCN set_N (Syntax.mkAdv possess_Prep exps.np)) ;
+  EnumSetExp exps = mkNP the_Det (complCN (mkCN set_N) possess_Prep exps.np) ;
 
   CoreAndProp A B = complexProp (mkS and_Conj (partProp A) (partProp B)) ;
   CoreOrProp A B = complexProp (mkS or_Conj (partProp A) (partProp B)) ;
@@ -103,19 +103,15 @@ lin
   AppProp f exps = simpleProp (mkS (mkCl (latexNP (mkSymb f)) hold_V2 exps.np)) ;
   ExistKindProp kind = simpleProp (mkS (mkCl (mkNP a_Det (useKind kind)))) ;
 
-  IdentKind ident = {
-    cn = mkCN element_N ;
-    adv = Syntax.mkAdv possess_Prep (latexNP (mkSymb ident))
-    } ;
+  IdentKind ident = complKind (mkCN element_N) possess_Prep (latexNP (mkSymb ident)) ;
   -- not suchThatCN: a variable added to the kind must precede the clause
   SuchThatKind kind ident prop = {
     cn = mkCN kind.cn (latexNP (mkSymb ident)) ;
     adv = ccAdv kind.adv (Syntax.mkAdv such_that_Subj (partProp prop))
     } ;
-  AppKind ident exps = {
-    cn = mkCN element_N ;
-    adv = Syntax.mkAdv possess_Prep (mkNP (latexNP (mkSymb ident)) (Syntax.mkAdv possess_Prep exps.np))
-    } ;
+  AppKind ident exps =
+    complKind (mkCN element_N) possess_Prep
+      (mkNP (latexNP (mkSymb ident)) (Syntax.mkAdv possess_Prep exps.np)) ;
   FunKind argkinds kind = {
     cn = mkCN function_N ;
     adv = ccAdv (Syntax.mkAdv from_Prep (fromArgKindNP argkinds.pl)) (Syntax.mkAdv to_Prep (mkNP aPl_Det (useKind kind)))
@@ -152,64 +148,57 @@ lin
 -- using Constants
 
   AdjProp adj exp = simpleProp (mkS (mkCl exp adj)) ;
-  Adj2Prop rel x y = simpleProp (mkS (mkCl x (Grammar.AdvAP rel.ap (Syntax.mkAdv rel.prep y)))) ;
+  Adj2Prop rel x y = simpleProp (mkS (mkCl x (complAP rel.ap rel.prep y))) ;
   AdjCProp adj x y = simpleProp (mkS (mkCl (mkNP and_Conj x y) adj)) ;
   AdjEProp adj x y = simpleProp (mkS (mkCl (mkNP and_Conj x y) adj)) ;
     
   NounKind noun = {cn = noun ; adv = lin Adv {s = []}} ;
   NameExp name = name ;
-  FunExp f exp = mkNP the_Det (mkCN f.cn (Syntax.mkAdv f.prep exp)) ;
+  FunExp f exp = mkNP the_Det (complCN f.cn f.prep exp) ;
   Fun2Exp f x y = case f.isCollective of {
-    True => mkNP the_Det (mkCN f.cn (Syntax.mkAdv f.prep1 (mkNP and_Conj x y))) ;
-    _ => mkNP the_Det (mkCN (mkCN f.cn (Syntax.mkAdv f.prep1 x)) (Syntax.mkAdv f.prep2 y))
+    True => mkNP the_Det (complCN f.cn f.prep1 (mkNP and_Conj x y)) ;
+    _ => mkNP the_Det (complCN2 f.cn f.prep1 f.prep2 x y)
     } ;
-  FunCExp f x y = mkNP the_Det (mkCN f.cn (Syntax.mkAdv f.prep (mkNP and_Conj x y))) ;
+  FunCExp f x y = mkNP the_Det (complCN f.cn f.prep (mkNP and_Conj x y)) ;
   LabelProofExp label = label.np ;
-  FamKind fam kind = {cn = fam.cn ; adv = Syntax.mkAdv fam.prep (mkNP aPl_Det (useKind kind))} ;
+  FamKind fam kind = complKind fam.cn fam.prep (mkNP aPl_Det (useKind kind)) ;
   Fam2Kind fam kind1 kind2 =
     let
       k1 = mkNP aPl_Det (useKind kind1) ;
       k2 = mkNP aPl_Det (useKind kind2)
     in  
-    {cn = fam.cn ; adv = case fam.isCollective of {
-      False => ccAdv (Syntax.mkAdv fam.prep1 k1) (Syntax.mkAdv fam.prep2 k2) ;  
-      True => Syntax.mkAdv fam.prep1 (mkNP and_Conj k1 k2)  
-      }
-    } ;
+    case fam.isCollective of {
+      False => complKind2 fam.cn fam.prep1 fam.prep2 k1 k2 ;
+      True => complKind fam.cn fam.prep1 (mkNP and_Conj k1 k2)
+      } ;
   Noun1Prop noun exp = simpleProp (mkS (mkCl exp noun)) ; 
   VerbProp verb exp = simpleProp (mkS (mkCl exp verb)) ; 
-  Verb2Prop verb x y = simpleProp (mkS (mkCl x (mkVP verb.vp (Syntax.mkAdv verb.prep y)))) ;
+  Verb2Prop verb x y = simpleProp (mkS (mkCl x (mkVP verb.vp (complAdv verb.prep y)))) ;
   VerbCProp verb x y = simpleProp (mkS (mkCl (mkNP and_Conj x y) verb)) ;
 
-  Noun2Prop rel x y = simpleProp (mkS (mkCl x (mkCN rel.cn (Syntax.mkAdv rel.prep y)))) ;
+  Noun2Prop rel x y = simpleProp (mkS (mkCl x (complCN rel.cn rel.prep y))) ;
   NounCProp noun x y = simpleProp (mkS (mkCl (mkNP and_Conj x y) noun)) ;
 
   Adj3Prop pred x y z =
-    simpleProp (mkS (mkCl x (AdvAP (AdvAP pred.ap (Syntax.mkAdv pred.prep1 y)) (Syntax.mkAdv pred.prep2 z)))) ;
+    simpleProp (mkS (mkCl x (complAP (complAP pred.ap pred.prep1 y) pred.prep2 z))) ;
 
-  DepKind dep exp = {cn = dep.cn ; adv = Syntax.mkAdv dep.prep exp} ;
-  Dep2Kind dep x y = {
-    cn = dep.cn ;
-    adv = ccAdv (Syntax.mkAdv dep.prep1 x) (Syntax.mkAdv dep.prep2 y)
-    } ;
-  DepCKind dep x y = {
-    cn = dep.cn ;
-    adv = Syntax.mkAdv dep.prep (mkNP and_Conj x y)
-    } ;
+  DepKind dep exp = complKind dep.cn dep.prep exp ;
+  Dep2Kind dep x y = complKind2 dep.cn dep.prep1 dep.prep2 x y ;
+  DepCKind dep x y = complKind dep.cn dep.prep (mkNP and_Conj x y) ;
 
   AdvProp adv exp = simpleProp (mkS (mkCl exp adv)) ;
-  Adv2Prop adv x y = simpleProp (mkS (mkCl x (Syntax.mkAdv adv y))) ;
+  Adv2Prop adv x y = simpleProp (mkS (mkCl x (complAdv adv y))) ;
   AdvCProp adv x y = simpleProp (mkS (mkCl (mkNP and_Conj x y) adv)) ;
 
   BinderExp binder ident exp =
-    mkNP the_Det (mkCN (mkCN binder exp) (Syntax.mkAdv possess_Prep (latexNP (mkSymb ident)))) ;
+    mkNP the_Det (complCN (mkCN binder exp) possess_Prep (latexNP (mkSymb ident))) ;
 
   Binder1Exp binder kind ident exp =
-    mkNP the_Det (mkCN (mkCN binder (Syntax.mkAdv possess_Prep exp))
+    mkNP the_Det (mkCN (complCN binder possess_Prep exp)
       (mkQS (mkQCl where_IAdv (mkCl (latexNP (mkSymb ident)) (useKind kind))))) ;
 
   Binder2Exp binder lower upper ident exp =
-    mkNP the_Det (mkCN (mkCN binder (Syntax.mkAdv possess_Prep exp))
+    mkNP the_Det (mkCN (complCN binder possess_Prep exp)
       (mkQS (mkQCl where_IAdv (mkCl (latexNP (mkSymb ident))
              (mkVP range_V3 lower upper))))) ;
 
@@ -217,7 +206,7 @@ lin
     simpleProp (Grammar.ExtAdvS (Syntax.mkAdv for_Prep (mkNP (latexNP (mkSymb ident)) binder)) (partProp prop)) ;
   ArgBinderProp binder ident prop exp =
     simpleProp (Grammar.ExtAdvS (Syntax.mkAdv for_Prep
-      (mkNP (mkNP (latexNP (mkSymb ident)) binder.adv) (Syntax.mkAdv binder.prep exp))) (partProp prop)) ;
+      (mkNP (mkNP (latexNP (mkSymb ident)) binder.adv) (complAdv binder.prep exp))) (partProp prop)) ;
 
 -- coercions, to disappear in Core2Informath
 -- their purpose is to maintain lossless rendering of Dedukti
@@ -225,10 +214,7 @@ lin
   ProofProp prop = prop ** {
     s = mkS (mkCl weNP can_VV (mkVP prove_VS prop.s)) ;
     } ;
-  ElemKind kind = {
-    cn = mkCN instance_N ;
-    adv = Syntax.mkAdv possess_Prep (mkNP aPl_Det (useKind kind))
-    } ;
+  ElemKind kind = complKind (mkCN instance_N) possess_Prep (mkNP aPl_Det (useKind kind)) ;
 
   CoercionExp coercion exp =
     mkNP

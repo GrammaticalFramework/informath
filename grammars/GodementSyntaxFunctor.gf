@@ -60,10 +60,10 @@ lin
 -- predicates
 
   AdjPred adj = mkVP adj ;
-  Adj2Pred rel y = mkVP (Grammar.AdvAP rel.ap (Syntax.mkAdv rel.prep y)) ;
+  Adj2Pred rel y = mkVP (complAP rel.ap rel.prep y) ;
   VerbPred verb = verb ;
-  Verb2Pred verb y = mkVP verb.vp (Syntax.mkAdv verb.prep y) ;
-  Noun2Pred rel y = mkVP (mkNP a_Det (mkCN rel.cn (Syntax.mkAdv rel.prep y))) ;
+  Verb2Pred verb y = mkVP verb.vp (complAdv verb.prep y) ;
+  Noun2Pred rel y = mkVP (mkNP a_Det (complCN rel.cn rel.prep y)) ;
   KindPred kind = mkVP (mkNP a_Det (useKind kind)) ;
   HavePred det noun = mkVP have_V2 (mkNP det noun) ;
 
@@ -150,7 +150,7 @@ lin
   AdjKind adj kind = {cn = mkCN adj kind.cn ; adv = kind.adv} ;
   PostAdj2Kind kind rel y = {
     cn = kind.cn ;
-    adv = ccAdv kind.adv (strAdv (mkUtt (Grammar.AdvAP rel.ap (Syntax.mkAdv rel.prep y))).s)
+    adv = ccAdv kind.adv (strAdv (mkUtt (complAP rel.ap rel.prep y)).s)
     } ;
   RelKind kind pred = {
     cn = mkCN (mkCN kind.cn kind.adv) (mkRS (mkRCl which_RP pred)) ;
@@ -202,9 +202,9 @@ lin
   TheUniqueExp argkind prop =
     mkNP the_Det (mkCN unique_A (suchThatCN (useKind argkind) (partProp prop))) ;
   NumberOfExp kind =
-    mkNP the_Det (mkCN numberG_N (Syntax.mkAdv possess_Prep (mkNP aPl_Det (useKind kind)))) ;
+    mkNP the_Det (complCN (mkCN numberG_N) possess_Prep (mkNP aPl_Det (useKind kind))) ;
   SetOfAllExp kind =
-    mkNP the_Det (mkCN set_N (Syntax.mkAdv possess_Prep (mkNP all_Predet (mkNP aPl_Det (useKind kind))))) ;
+    mkNP the_Det (complCN (mkCN set_N) possess_Prep (mkNP all_Predet (mkNP aPl_Det (useKind kind)))) ;
   NamelyExp x y = mkNP x (strAdv ("," ++ namely_Str ++ (mkUtt y).s ++ optCommaG)) ;
   EndowedExp x y = mkNP x (strAdv ("," ++ endowed_with_Str ++ (mkUtt y).s ++ ",")) ;
 

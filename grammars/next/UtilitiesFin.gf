@@ -1,4 +1,4 @@
-instance UtilitiesFin of Utilities =
+instance UtilitiesFin of Utilities - [complAdv, complCN, complCN2, complKind, complAP] =
 
 open
   SyntaxFin,
@@ -37,8 +37,44 @@ oper
   strA : Str -> A = mkA ;
   strV : Str -> V = mkV ;
   strPN : Str -> PN = mkPN ;
-  strPrep : Str -> Prep = mkPrep ;
+  strPrep : Str -> Prep = \s -> case s of {
+    "" => mkPrep s ;
+    "kuin" => prePrep nominative s ;
+    _ => genPostPrep s
+    } ;
   
+  -- The bare genitive precedes the noun ("n:n seuraaja"), a genitive with a
+  -- postposition follows it ("moduli K:n yli"). Both have the case NPCase Gen in
+  -- the RGL, so the prepositions that Informath gives to its words mark the latter
+  -- with NPSep, which no preposition uses; complAdv gives it the genitive.
+  genPostPrep : Str -> Prep = \s -> lin Prep {c = R.NPSep ; s = <[], s, \\_ => s>} ;
+
+  complAdv : Prep -> NP -> Adv = \prep, np -> case prep.c of {
+    R.NPSep => lin Adv {s = prep.s.p1 ++ np.s ! R.NPCase R.Gen ++ prep.s.p2} ;
+    _ => S.mkAdv prep np
+    } ;
+  complCN : CN -> Prep -> NP -> CN = \cn, prep, np -> case prep.c of {
+    R.NPCase R.Gen => GrammarFin.PossNP cn (withPrep prep np) ;
+    _ => mkCN cn (complAdv prep np)
+    } ;
+  -- two genitives are in their order before the noun: "A:n ja B:n leikkaus"
+  complCN2 : CN -> (p1, p2 : Prep) -> (x, y : NP) -> CN = \cn, p1, p2, x, y -> case p2.c of {
+    R.NPCase R.Gen => complCN (complCN cn p2 y) p1 x ;
+    _ => complCN (complCN cn p1 x) p2 y
+    } ;
+  -- the words of a genitive preposition ("ja B:n"), if any
+  withPrep : Prep -> NP -> NP = \prep, np ->
+    np ** {s = \\c => prep.s.p1 ++ np.s ! c ++ prep.s.p2} ;
+  -- "yhtä suuri kuin y", but "y:llä jaollinen"
+  complAP : AP -> Prep -> NP -> AP = \ap, prep, np -> case prep.c of {
+    R.NPCase R.Nom => ap ** {s = \\m, f => ap.s ! m ! f ++ (complAdv prep np).s} ;
+    _ => GrammarFin.AdvAP ap (complAdv prep np)
+    } ;
+  complKind : CN -> Prep -> NP -> {cn : CN ; adv : Adv} = \cn, prep, np -> case prep.c of {
+    R.NPCase R.Gen => {cn = complCN cn prep np ; adv = lin Adv {s = []}} ;
+    _ => {cn = cn ; adv = complAdv prep np}
+    } ;
+
   define_V2 : V2 = mkV2 (mkV "määritellä") ;
   assume_VS : VS = mkVS (mkV "olettaa") ;
   type_CN : CN = mkCN (mkN "tyyppi") ;

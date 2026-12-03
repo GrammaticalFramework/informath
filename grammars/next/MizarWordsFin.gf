@@ -32,12 +32,12 @@ lin
   carrier_Fun = mkFun (mkN "kantaja" (mkN "joukko")) possess_Prep ;
   one_sorted_Noun = mkCN (mkA "yksilajinen") rakenne_N ;
   isomorphic_AdjC = mkAdjC (mkA "isomorfinen") ;
-  isomorphism_DepC = {cn = mkCN (mkN "isomorfismi") ; prep = postPrep genitive "välillä"} ;
+  isomorphism_DepC = {cn = mkCN (mkN "isomorfismi") ; prep = genPostPrep "välillä"} ;
   function_like_Adj = mkAdj (mkA "funktionaalinen") ;
   finer_than_Adj2 = mkAdj2 (mkA "hienompi") partitive_Prep ;  -- "Y:tä ..."
   coarser_than_Adj2 = mkAdj2 (mkA "karkeampi") partitive_Prep ;  -- "Y:tä ..."
   well_order_Verb2 = mkVerb2 (mkV "hyvin" (mkV "järjestää")) partitive_Prep ;
   well_ordering_Adj = mkAdj (mkA "hyvinjärjestävä") ;
-  compatible_Adj2 = mkAdj2 (mkA "yhteensopiva") (postPrep genitive "kanssa") ;
+  compatible_Adj2 = mkAdj2 (mkA "yhteensopiva") (genPostPrep "kanssa") ;
 
 }

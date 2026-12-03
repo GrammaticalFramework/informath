@@ -85,7 +85,7 @@ lin
   NounPrepFunC noun prep = {cn = noun ; prep = prep} ;
 
   AdverbAdjAdj adv adj = mkAP (lin AdA {s = adv.s}) adj ;
-  AdjPrepNounAdj adj prep noun = Grammar.AdvAP adj (mkAdv prep (mkNP noun)) ;
+  AdjPrepNounAdj adj prep noun = complAP adj prep (mkNP noun) ;
   AdjPrepAdj2 adj prep = {ap = adj ; prep = prep} ;
   AdjAdjC adj = adj ;
   AdjAdjE adj = adj ;
@@ -98,9 +98,9 @@ lin
   VerbDefNounVerb verb noun = mkVP verb (mkAdv noPrep (mkNP the_Det noun)) ;
   VerbPluralNounVerb verb noun = mkVP verb (mkAdv noPrep (mkNP aPl_Det noun)) ;
   VerbNounVerb verb noun = mkVP verb (mkAdv noPrep (mkNP a_Det noun)) ;
-  VerbPrepDefNounVerb verb prep noun = mkVP verb (mkAdv prep (mkNP the_Det noun)) ;
-  VerbPrepPluralNounVerb verb prep noun = mkVP verb (mkAdv prep (mkNP aPl_Det noun)) ;
-  VerbPrepNounVerb verb prep noun = mkVP verb (mkAdv prep (mkNP a_Det noun)) ;
+  VerbPrepDefNounVerb verb prep noun = mkVP verb (complAdv prep (mkNP the_Det noun)) ;
+  VerbPrepPluralNounVerb verb prep noun = mkVP verb (complAdv prep (mkNP aPl_Det noun)) ;
+  VerbPrepNounVerb verb prep noun = mkVP verb (complAdv prep (mkNP a_Det noun)) ;
   VerbPrepVerb2 verb prep = mkVerb2 verb prep ;
   VerbVerb2 verb = mkVerb2 verb ;
   VerbVerbC verb = verb ;
@@ -112,18 +112,18 @@ lin
   AdjNounNoun adj noun = mkCN adj noun ;
   NounNounNoun noun1 noun2 = compoundCN noun1 noun2 ;
   ProperNameNounNoun name noun = nameCompoundCN name noun ;
-  NounPrepNounNoun a prep b = mkCN a (Syntax.mkAdv prep (mkNP b)) ;
+  NounPrepNounNoun a prep b = complCN a prep (mkNP b) ;
 
   NounLabel noun = mkLabel (mkNP noun) ;
   DefNounLabel noun = mkLabel (mkNP the_Det noun) ;
   NounIntLabel noun int = mkLabel (mkNP (mkCN noun <symb int : NP>)) ;
   NounIdentLabel noun ident = mkLabel (mkNP (mkCN noun <symb (mkSymb ident) : NP>)) ;
-  NounOfNounLabel noun1 noun2 = mkLabel (mkNP the_Det (mkCN noun1 (mkAdv of_Prep (mkNP noun2)))) ;
+  NounOfNounLabel noun1 noun2 = mkLabel (mkNP the_Det (complCN noun1 of_Prep (mkNP noun2))) ;
   ProperNameNounLabel name noun = mkLabel (npGenNounNP (mkNP name) noun) ;
 
   PrepAdv2 prep = prep ;
   AdvAdvC adv = adv ;
-  PrepNounAdv prep noun = Syntax.mkAdv prep (mkNP noun) ;
+  PrepNounAdv prep noun = complAdv prep (mkNP noun) ;
 
   NounBinder noun = noun ;
   NounBinder1 noun = noun ;

@@ -16,14 +16,14 @@ lincat
 
 oper
   fun3NP : {cn : CN ; prep1, prep2, prep3 : Syntax.Prep} -> NP -> NP -> NP -> NP = \f, x, y, z ->
-    mkNP the_Det (mkCN (mkCN (mkCN f.cn (Syntax.mkAdv f.prep1 x)) (Syntax.mkAdv f.prep2 y)) (Syntax.mkAdv f.prep3 z)) ;
+    mkNP the_Det (complCN (complCN2 f.cn f.prep1 f.prep2 x y) f.prep3 z) ;
   adjC3S : {ap : AP ; prep : Syntax.Prep} -> NP -> NP -> NP -> S = \a, x, y, z ->
-    mkS (mkCl (mkNP and_Conj x y) (Grammar.AdvAP a.ap (Syntax.mkAdv a.prep z))) ;
+    mkS (mkCl (mkNP and_Conj x y) (complAP a.ap a.prep z)) ;
   negNoun2S : {cn : CN ; prep : Syntax.Prep} -> NP -> NP -> S = \n, x, y ->
-    mkS negPol (mkCl x (mkCN n.cn (Syntax.mkAdv n.prep y))) ;
+    mkS negPol (mkCl x (complCN n.cn n.prep y)) ;
   -- as Noun3Prop in Mizar
   noun3S : {cn : CN ; prep1, prep2 : Syntax.Prep} -> NP -> NP -> NP -> S = \n, x, y, z ->
-    mkS (mkCl x (mkCN (mkCN n.cn (Syntax.mkAdv n.prep1 y)) (Syntax.mkAdv n.prep2 z))) ;
+    mkS (mkCl x (complCN2 n.cn n.prep1 n.prep2 y z)) ;
 
 lin
   Fun3Exp f x y z = fun3NP f x y z ;

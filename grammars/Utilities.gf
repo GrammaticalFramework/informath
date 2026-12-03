@@ -45,6 +45,23 @@ oper
 
   useKind : {cn : CN ; adv : Adv} -> CN = \kind -> mkCN kind.cn kind.adv ;
 
+-- The complement of a noun, an adjective or a verb, and of a noun used as a
+-- kind. Finnish overrides these, as its genitives precede the noun: "n:n
+-- seuraaja" for "successor of n".
+
+  complAdv : Prep -> NP -> Adv = \prep, np -> S.mkAdv prep np ;
+  complCN : CN -> Prep -> NP -> CN = \cn, prep, np -> mkCN cn (S.mkAdv prep np) ;
+  complKind : CN -> Prep -> NP -> {cn : CN ; adv : Adv} = \cn, prep, np ->
+    {cn = cn ; adv = S.mkAdv prep np} ;
+
+  complAP : AP -> Prep -> NP -> AP = \ap, prep, np -> AdvAP ap (S.mkAdv prep np) ;
+
+  -- with two complements
+  complCN2 : CN -> (p1, p2 : Prep) -> (x, y : NP) -> CN = \cn, p1, p2, x, y ->
+    complCN (complCN cn p1 x) p2 y ;
+  complKind2 : CN -> (p1, p2 : Prep) -> (x, y : NP) -> {cn : CN ; adv : Adv} = \cn, p1, p2, x, y ->
+    let k = complKind cn p1 x in {cn = k.cn ; adv = ccAdv k.adv (complAdv p2 y)} ;
+
   latexS : Symb -> S = \x ->
     symb (mkSymb ("$" ++ x.s ++ "$")) ;
     

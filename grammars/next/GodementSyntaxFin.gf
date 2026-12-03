@@ -6,8 +6,7 @@ concrete GodementSyntaxFin of GodementSyntax =
     WeDefineExpJmt, WeSayJmt, DenoteJmt, IsDenotedJmt,
     Condition, NecSuffProp, necessary_Condition, sufficient_Condition, necsuff_Condition,
     ExistUniqueProp, EndowedExp, SynonymAdj, RespAdj,
-    PostAdj2Kind, WithPropertyKind, PropertiesKind, OfTheFormKind, DeclSuchThatKind,
-    NumberOfExp, SetOfAllExp
+    PostAdj2Kind, WithPropertyKind, PropertiesKind, OfTheFormKind, DeclSuchThatKind
     ] with
     (Syntax = SyntaxFin),
     (Symbolic = SymbolicFin),
@@ -106,7 +105,7 @@ lin
 
 -- "B:n generoima G:n aliryhmä": the participle agrees, before the noun
   PostAdj2Kind kind rel y = {
-    cn = mkCN (G.AdvAP rel.ap (S.mkAdv rel.prep y)) kind.cn ;
+    cn = mkCN (complAP rel.ap rel.prep y) kind.cn ;
     adv = kind.adv
     } ;
   WithPropertyKind kind x prop = {
@@ -126,9 +125,5 @@ lin
     cn = mkCN kind.cn (strNP (sStr (partProp decl))) ;
     adv = ccAdv kind.adv (strAdvF ("siten, että" ++ (mkUtt (partProp prop)).s))
     } ;
-
--- genitives before the noun: "ryhmän G aliryhmien lukumäärä", "kaikkien alkioiden joukko"
-  NumberOfExp kind = npGenNounNP (mkNP aPl_Det (useKind kind)) (mkCN numberG_N) ;
-  SetOfAllExp kind = npGenNounNP (mkNP all_Predet (mkNP aPl_Det (useKind kind))) (mkCN set_N) ;
 
 }

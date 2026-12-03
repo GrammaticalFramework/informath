@@ -100,17 +100,17 @@ lin
     } ;
 
   NotAdjProp adj exp = simpleProp (mkS negPol (mkCl exp adj)) ;
-  NotAdj2Prop adj x y = simpleProp (mkS negPol (mkCl x (Grammar.AdvAP adj.ap (Syntax.mkAdv adj.prep y)))) ;
+  NotAdj2Prop adj x y = simpleProp (mkS negPol (mkCl x (complAP adj.ap adj.prep y))) ;
   NotAdjCProp adj exps = simpleProp (mkS negPol (mkCl (mkNP and_Conj exps) adj)) ;
   NotAdjEProp adj exps = simpleProp (mkS negPol (mkCl (mkNP and_Conj exps) adj)) ;
   NotNoun1Prop noun exp = simpleProp (mkS negPol (mkCl exp noun)) ; 
-  NotNoun2Prop rel x y = simpleProp (mkS negPol (mkCl x (mkCN rel.cn (Syntax.mkAdv rel.prep y)))) ;
+  NotNoun2Prop rel x y = simpleProp (mkS negPol (mkCl x (complCN rel.cn rel.prep y))) ;
   NotNounCProp noun exps = simpleProp (mkS negPol (mkCl (mkNP and_Conj exps) noun)) ;
   NotVerbProp verb exp = simpleProp (mkS negPol (mkCl exp verb)) ; 
-  NotVerb2Prop verb x y = simpleProp (mkS negPol (mkCl x (mkVP verb.vp (Syntax.mkAdv verb.prep y)))) ; 
+  NotVerb2Prop verb x y = simpleProp (mkS negPol (mkCl x (mkVP verb.vp (complAdv verb.prep y)))) ; 
   NotVerbCProp verb exps = simpleProp (mkS negPol (mkCl (mkNP and_Conj exps) verb)) ;
   NotAdvProp adv exp = simpleProp (mkS negPol (mkCl exp adv)) ;
-  NotAdv2Prop adv x y = simpleProp (mkS negPol (mkCl x (Syntax.mkAdv adv y))) ;
+  NotAdv2Prop adv x y = simpleProp (mkS negPol (mkCl x (complAdv adv y))) ;
   NotAdvCProp adv exps = simpleProp (mkS negPol (mkCl (mkNP and_Conj exps) adv)) ;
 
   AndAdj adjs = mkAP and_Conj adjs | mkAP both7and_DConj adjs ;
@@ -143,9 +143,9 @@ lin
 
   ExistNoProp argkinds prop = simpleProp (Grammar.SSubjS (mkS (Extend.ExistsNP (fromArgKindNP argkinds.neg))) such_that_Subj (partProp prop)) ; 
 
-  Adj2Adj rel y = Grammar.AdvAP rel.ap (Syntax.mkAdv rel.prep y) ;
+  Adj2Adj rel y = complAP rel.ap rel.prep y ;
   Adj3Adj pred y z =
-    AdvAP (AdvAP pred.ap (Syntax.mkAdv pred.prep1 y)) (Syntax.mkAdv pred.prep2 z) ;
+    complAP (complAP pred.ap pred.prep1 y) pred.prep2 z ;
 
   BaseAdj a b = mkListAP a b ;
   ConsAdj a bs = mkListAP a bs ;
@@ -208,7 +208,7 @@ lin
 
   AdjCCollProp adj exps = simpleProp (mkS (mkCl (mkNP and_Conj exps) adj)) ;
   AdjECollProp adj exps = simpleProp (mkS (mkCl (mkNP and_Conj exps) adj)) ;
-  FunCCollExp f exps = mkNP the_Det (mkCN f.cn (Syntax.mkAdv f.prep (mkNP and_Conj exps))) ;
+  FunCCollExp f exps = mkNP the_Det (complCN f.cn f.prep (mkNP and_Conj exps)) ;
   AdvCCollProp adj exps = simpleProp (mkS (mkCl (mkNP and_Conj exps) adj)) ;
 
 {- ----
