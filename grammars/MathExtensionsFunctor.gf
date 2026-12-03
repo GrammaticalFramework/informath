@@ -17,6 +17,7 @@ lincat
   [Adj] = Syntax.ListAP ;
   Pred = VP ;
   Quant = NP ;
+  PropItem, [PropItem] = Text ;
 
 lin
   FormulaProp formula = simpleProp (latexS (mkSymb formula.s)) ;
@@ -127,6 +128,16 @@ lin
   BothAndExp x y = mkNP both7and_DConj x y ;
   EitherOrExp x y = mkNP either7or_DConj x y ;
 
+  -- every item ends with a full stop, and so does the sentence, after the list;
+  -- the latter is not shown (src/Lexing.hs)
+  PropPropItem prop = prefixText item_str (propText prop) ;
+  BasePropItem a b = mkText a b ;
+  ConsPropItem a bs = mkText a bs ;
+  ItemsHypo items = assumeUtt (mkVP assume_VS (latexItemsS items)) ;
+  AllItemsProp items = simpleProp (followedByItems all_following_S items) ;
+  SomeItemsProp items = simpleProp (followedByItems some_following_S items) ;
+  EquivalentItemsProp items = simpleProp (followedByItems equivalent_following_S items) ;
+
   OnlyIfProp A B = simpleProp (Grammar.SSubjS (partProp A) only_if_Subj (partProp B)) ;
   InverseIfProp B A = simpleProp (Grammar.SSubjS (partProp A) if_Subj (partProp B)) ;
 
@@ -209,6 +220,10 @@ lin
 -}
 
 oper
+  itemsStr : Text -> Str = \items -> (embedText begin_itemize_str end_itemize_str items).s ;
+  latexItemsS : Text -> S = \items -> symb (mkSymb (itemsStr items)) ;
+  followedByItems : S -> Text -> S = \s, items -> postAdvS s (lin Adv {s = ":" ++ itemsStr items}) ;
+
   -- "$\epsilon > 0$ in $\mathbb{R}$"
   boundedInNP : Str -> NP -> NP = \f, set -> mkNP (latexNP (mkSymb f)) (Syntax.mkAdv in_Prep set) ;
 

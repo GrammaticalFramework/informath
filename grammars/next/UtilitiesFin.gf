@@ -102,6 +102,11 @@ oper
 
   mkSubj : Str -> Subj = \s -> lin Subj {s = s} ; ---- should be in RGL
 
+  all_following_S = mkS (mkCl (allNP following_conditions_CN) (mkV "päteä")) ;
+  some_following_S = mkS (mkCl (mkNP (mkPN "vähintään yksi seuraavista ehdoista")) (mkV "päteä")) ;
+  equivalent_following_S = mkS (mkCl (mkNP thePl_Det following_conditions_CN) (mkA "yhtäpitävä")) ;
+  following_conditions_CN : CN = mkCN (mkA "seuraava") (mkN "ehto") ;
+
   imply_V2 : V2 = mkV2 (mkV "implikoida") ;
   only_if_Subj : Subj = mkSubj "vain jos" ;
 

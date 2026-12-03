@@ -1,0 +1,24 @@
+axiom : x : Elem natural_Const -> y : Elem natural_Const -> Proof (Gt x (nd 0)) -> Proof (Gt y (nd 1)) -> Proof (Gt x y) -> Proof (equalset x y) .
+axiom : x : Elem natural_Const -> y : Elem natural_Const -> Proof (Gt x (nd 0)) -> Proof (Gt y (nd 1)) -> Proof (Gt x y) -> Proof (Eq x y) .
+axiom : x : Elem N -> y : Elem N -> Proof (Gt x (nd 0)) -> Proof (Gt y (nd 1)) -> Proof (Gt x y) -> Proof (equalset x y) .
+axiom : x : Elem N -> y : Elem N -> Proof (Gt x (nd 0)) -> Proof (Gt y (nd 1)) -> Proof (Gt x y) -> Proof (Eq x y) .
+axiom : x : Elem natural_Const -> y : Elem natural_Const -> Proof (and (Gt x (nd 0)) (Gt y (nd 1))) -> Proof (and (Gt x (nd 2)) (Gt y (nd 2))) -> Proof (equalset x y) .
+axiom : x : Elem natural_Const -> y : Elem natural_Const -> Proof (and (Gt x (nd 0)) (Gt y (nd 1))) -> Proof (and (Gt x (nd 2)) (Gt y (nd 2))) -> Proof (Eq x y) .
+axiom : x : Elem N -> y : Elem N -> Proof (and (Gt x (nd 0)) (Gt y (nd 1))) -> Proof (and (Gt x (nd 2)) (Gt y (nd 2))) -> Proof (equalset x y) .
+axiom : x : Elem N -> y : Elem N -> Proof (and (Gt x (nd 0)) (Gt y (nd 1))) -> Proof (and (Gt x (nd 2)) (Gt y (nd 2))) -> Proof (Eq x y) .
+axiom : x : Elem natural_Const -> y : Elem natural_Const -> Proof (Gt x (nd 0)) -> Proof (Gt y (nd 1)) -> Proof (and (Gt x (nd 2)) (Gt y (nd 2))) -> Proof (equalset x y) .
+axiom : x : Elem natural_Const -> y : Elem natural_Const -> Proof (Gt x (nd 0)) -> Proof (Gt y (nd 1)) -> Proof (and (Gt x (nd 2)) (Gt y (nd 2))) -> Proof (Eq x y) .
+axiom : x : Elem N -> y : Elem N -> Proof (Gt x (nd 0)) -> Proof (Gt y (nd 1)) -> Proof (and (Gt x (nd 2)) (Gt y (nd 2))) -> Proof (equalset x y) .
+axiom : x : Elem N -> y : Elem N -> Proof (Gt x (nd 0)) -> Proof (Gt y (nd 1)) -> Proof (and (Gt x (nd 2)) (Gt y (nd 2))) -> Proof (Eq x y) .
+axiom : x : Elem natural_Const -> y : Elem natural_Const -> Proof (and (and (Gt x (nd 0)) (Gt y (nd 1))) (Gt x y)) .
+axiom : x : Elem N -> y : Elem N -> Proof (and (and (Gt x (nd 0)) (Gt y (nd 1))) (Gt x y)) .
+axiom : x : Elem natural_Const -> y : Elem natural_Const -> Proof (or (or (Gt x (nd 0)) (Gt y (nd 1))) (Gt x y)) .
+axiom : x : Elem N -> y : Elem N -> Proof (or (or (Gt x (nd 0)) (Gt y (nd 1))) (Gt x y)) .
+axiom : x : Elem natural_Const -> y : Elem natural_Const -> Proof (and (iff (Gt x (nd 0)) (Gt y (nd 1))) (iff (Gt y (nd 1)) (Gt x y))) .
+axiom : x : Elem N -> y : Elem N -> Proof (and (iff (Gt x (nd 0)) (Gt y (nd 1))) (iff (Gt y (nd 1)) (Gt x y))) .
+axiom : x : Elem natural_Const -> y : Elem natural_Const -> Proof (iff (Gt x y) (iff (Gt x (nd 0)) (Gt y (nd 1)))) .
+axiom : x : Elem N -> y : Elem N -> Proof (iff (Gt x y) (iff (Gt x (nd 0)) (Gt y (nd 1)))) .
+axiom : x : Elem natural_Const -> y : Elem natural_Const -> Proof (or (and (Gt x (nd 0)) (Gt y (nd 1))) (Gt x y)) .
+axiom : x : Elem N -> y : Elem N -> Proof (or (and (Gt x (nd 0)) (Gt y (nd 1))) (Gt x y)) .
+axiom : x : Elem natural_Const -> y : Elem natural_Const -> Proof (and (Gt x (nd 0)) (Gt y (nd 1))) -> Proof (Gt x y) .
+axiom : x : Elem N -> y : Elem N -> Proof (and (Gt x (nd 0)) (Gt y (nd 1))) -> Proof (Gt x y) .

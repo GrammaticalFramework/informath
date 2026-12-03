@@ -356,6 +356,11 @@ oper
 
   assuming_Str : Str ;
 
+  -- the introductions of bullet lists of propositions (AllItemsProp etc.)
+  all_following_S : S ;         -- all of the following hold
+  some_following_S : S ;        -- at least one of the following holds
+  equivalent_following_S : S ;  -- the following are equivalent
+
   imply_V2 : V2 ;
   only_if_Subj : Subj ;
 

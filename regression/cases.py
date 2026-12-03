@@ -252,6 +252,10 @@ dict(name='insitu-dedukti', tier='dev', make=None,
      what='in situ quantifiers parsed to Dedukti',
      cmd='{RUN} test/insitu.tex'),
 
+dict(name='bullet-lists', tier='dev', make=None,
+     what='bullet lists of propositions (ItemsHypo, AllItemsProp, ...) parsed to Dedukti',
+     cmd='{RUN} test/bullet_lists.tex'),
+
 dict(name='godement-syntax', tier='dev', make='godement_syntax',
      what="Godement's constructions parsed, with their MathCore readings",
      cmd='{RUN} -translate-core -to-latex-doc -add-symboltables=test/godement_syntax.dkgf '

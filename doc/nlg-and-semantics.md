@@ -340,6 +340,7 @@ Judgements and hypotheses:
     ListHypo hs                          ==>  ListHypo (concatMap semHypo (map sem hs))
       where semHypo (AdjKindHypo xs a k)   = VarsHypo xs k, PropHypo (AdjProp a x1), ..., PropHypo (AdjProp a xn)
             semHypo (SuchThatHypo xs p k)  = VarsHypo xs k, PropHypo p
+            semHypo (ItemsHypo [p1, ..., pn]) = PropHypo p1, ..., PropHypo pn   -- a bullet list
     LetFormulaHypo f                     ==>  VarsHypo xs (ExpKind (TermExp s))     | f* = ElemFormula xs s
                                          ==>  VarsHypo [x] (ExpKind (TermExp s))    | f* = x ∈ s as an equation
                                          ==>  PropHypo (FormulaProp f*)
@@ -377,6 +378,9 @@ Propositions:
     AdjECollProp a [e1, ..., en]      ==>  AndProp [AdjEProp a e1 e2, AdjEProp a e2 e3, ..., AdjEProp a en-1 en]
     BothAndProp a b                   ==>  AndProp [a*, b*]   (BothAndAdj, BothAndExp: AndAdj, AndExp)
     EitherOrProp a b                  ==>  OrProp [a*, b*]    (EitherOr...: Or...)
+    AllItemsProp [p1, ..., pn]        ==>  CoreAndProp (... (CoreAndProp p1* p2*) ...) pn*    -- bullet lists
+    SomeItemsProp [p1, ..., pn]       ==>  OrProp [p1*, ..., pn*]
+    EquivalentItemsProp [p1, ..., pn] ==>  IffProp p1* p2*, IffProp p2* p3*, ... conjoined
     NotAdjProp a e                    ==>  CoreNotProp (AdjProp a e)*
       ... and so for every Not...Prop of pass 10
     DisplayFormulaProp f              ==>  (FormulaProp f)*

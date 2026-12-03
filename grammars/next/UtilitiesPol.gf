@@ -505,6 +505,11 @@ oper
   let_Str : Bool => Str = \\_ => "niech" ;
   assuming_Str = "przy następujących założeniach:" ;
 
+  all_following_S = mkS (mkCl (mkNP (mkPN "każdy z następujących warunków")) (mkA "spełniony")) ;
+  some_following_S = mkS (mkCl (mkNP (S.mkDet (S.mkCard at_least_AdN (S.mkCard (S.mkNumeral S.n1_Unit)))) following_conditions_CN) (mkA "spełniony")) ;
+  equivalent_following_S = mkS (mkCl (mkNP aPl_Det following_conditions_CN) (mkA "równoważny")) ;
+  following_conditions_CN : CN = mkCN (mkA "następujący") (mascN "warunek" "warunku") ;
+
   imply_V2 : V2 = strV2 "implikować" ;
   only_if_Subj : Subj = mkSubj "tylko wtedy, gdy" ;
 

@@ -6,6 +6,8 @@ abstract MathExtensions =
 cat
   [Adj] {2} ;
   Pred ;
+  PropItem ;        -- a proposition as an item of a bullet list
+  [PropItem] {2} ;
 ----  [Pred] {2} ;
   Quant ;
 
@@ -104,6 +106,14 @@ fun
 
   BothAndExp : Exp -> Exp -> Exp ;
   EitherOrExp : Exp -> Exp -> Exp ;
+
+-- bullet lists of propositions, where "and", "or" or a nested "if and only if"
+-- would be hard to read; a list must end its sentence, which NLG takes care of
+  PropPropItem : Prop -> PropItem ;
+  ItemsHypo : [PropItem] -> Hypo ;           -- assume that: each item is a hypothesis of its own
+  AllItemsProp : [PropItem] -> Prop ;        -- all of the following hold:
+  SomeItemsProp : [PropItem] -> Prop ;       -- at least one of the following holds:
+  EquivalentItemsProp : [PropItem] -> Prop ; -- the following are equivalent:
 
   OnlyIfProp : Prop -> Prop -> Prop ;    -- A only if B <-> if A then B
   InverseIfProp : Prop -> Prop -> Prop ; -- B if A <-> if A then B

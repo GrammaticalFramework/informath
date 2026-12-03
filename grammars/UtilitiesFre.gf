@@ -99,6 +99,11 @@ oper
   assuming_Str = "en supposant :" ;
 
   postAdvS : S -> Adv -> S = \s, adv -> s ** {s = \\o => s.s ! o ++ adv.s} ;
+  all_following_S = mkS (mkCl (mkNP all_Predet (mkNP thePl_Det following_conditions_CN)) (mkA "satisfait")) ;
+  some_following_S = mkS (mkCl (mkNP (mkPN "au moins une des conditions suivantes" feminine)) (mkA "satisfait")) ;
+  equivalent_following_S = mkS (mkCl (mkNP thePl_Det following_conditions_CN) (mkA "équivalent")) ;
+  following_conditions_CN : CN = mkCN (mkA "suivant") (mkN "condition" feminine) ;
+
   imply_V2 : V2 = mkV2 (mkV "impliquer") ;
   only_if_Subj : Subj = Mk.mkSubj "seulement si" ;
 

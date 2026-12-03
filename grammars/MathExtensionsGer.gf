@@ -1,7 +1,7 @@
 concrete MathExtensionsGer of MathExtensions =
   CategoriesGer,
   TermsLatex **
-  MathExtensionsFunctor - [Adj3Adj, AllKindExp, AllIdentsKindExp]
+  MathExtensionsFunctor - [Adj3Adj, AllKindExp, AllIdentsKindExp, ItemsHypo]
   with
     (Syntax = SyntaxGer),
     (Symbolic = SymbolicGer),
@@ -15,6 +15,9 @@ concrete MathExtensionsGer of MathExtensions =
 in {
 
 lin
+  -- the items are main clauses, which "dass" would not allow
+  ItemsHypo items = lin Utt {s = "es gelte Folgendes :" ++ itemsStr items} ;
+
   AllKindExp kind = mkNP alle_Det (useKind kind) ;
   AllIdentsKindExp idents kind = mkNP alle_Det (mkCN (mkCN kind.cn idents.np) kind.adv) ;
 

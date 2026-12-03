@@ -95,6 +95,10 @@ oper
 
   assuming_Str = "assuming:" ;
   
+  all_following_S = mkS (mkCl (mkNP aPl_Det (mkN "all of the following" "all of the following")) I.hold_V) ;
+  some_following_S = mkS (mkCl (mkNP (mkPN "at least one of the following")) I.hold_V) ;
+  equivalent_following_S = mkS (mkCl (mkNP thePl_Det (mkN "following" "following")) (mkA "equivalent")) ;
+
   imply_V2 : V2 = mkV2 (mkV "imply") ;
   only_if_Subj : Subj = mkSubj "only if" ;
 

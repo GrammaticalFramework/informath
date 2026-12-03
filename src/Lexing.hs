@@ -1,14 +1,43 @@
 module Lexing (lextex, unlextex, indexTex) where
 
 import Data.Char (isAlpha,isSpace,toUpper,toLower)
+import Data.List (isPrefixOf)
 
 lextex :: String -> String
-lextex = unwords . lexMixed (const False)
+lextex = unwords . itemizeTokens . lexMixed (const False) . stopAfterItems
+
+-- A sentence that ends with a bullet list has its full stop after the list in
+-- the grammar (MathExtensions.AllItemsProp etc.), but not in the text.
+stopAfterItems :: String -> String
+stopAfterItems s = case s of
+  _ | endItemize `isPrefixOf` s ->
+        let rest = drop (length endItemize) s
+        in endItemize ++ (case dropWhile isSpace rest of
+             c:_ | isPunct c -> ""
+             _ -> ".") ++ stopAfterItems rest
+  c:cs -> c : stopAfterItems cs
+  [] -> []
+
+noStopAfterItems :: String -> String
+noStopAfterItems s = case s of
+  _ | (endItemize ++ ".") `isPrefixOf` s -> endItemize ++ noStopAfterItems (drop (length endItemize + 1) s)
+  c:cs -> c : noStopAfterItems cs
+  [] -> []
+
+endItemize :: String
+endItemize = "\\end{itemize}"
+
+-- \begin{itemize} and \end{itemize} are single tokens in the grammar
+itemizeTokens :: [String] -> [String]
+itemizeTokens ws = case ws of
+  b:"{":"itemize":"}":rest | elem b ["\\begin", "\\end"] -> (b ++ "{itemize}") : itemizeTokens rest
+  w:rest -> w : itemizeTokens rest
+  [] -> []
 
 
 -- from GF.Text.Lexing in gf-core
 unlextex :: String -> String
-unlextex = dropWhile isSpace . unlexMixed (const False) . words
+unlextex = noStopAfterItems . dropWhile isSpace . unlexMixed (const False) . words
 
 
 -- in a (tokenized) string, replace $ s $ with \INDEXEDTERM{ i } and tindex !! i = $ s $

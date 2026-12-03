@@ -121,6 +121,11 @@ oper
   assuming_Str = "za následujících předpokladů:" ;
 
 
+  all_following_S = mkS (mkCl (allNP following_conditions_CN) (mkA "splněný")) ;
+  some_following_S = mkS (mkCl (mkNP (mkDet (mkCard (ParadigmsCze.mkAdN "alespoň") (mkCard (mkNumeral n1_Unit)))) following_conditions_CN) (mkA "splněný")) ;
+  equivalent_following_S = mkS (mkCl (mkNP aPl_Det following_conditions_CN) (mkA "ekvivalentní")) ;
+  following_conditions_CN : CN = mkCN (mkA "následující") (zenaN "podmínka") ;
+
   imply_V2 : V2 = strV2 "implikovat" ;
   only_if_Subj : Subj = mkSubj "jen když" ;
 

@@ -108,11 +108,17 @@ semHypo hypo = concatMap classHypo $ case hypo of
   GSuchThatHypo xs prop kind ->
     GVarsHypo xs kind : map GPropHypo (conjuncts prop)
   GPropHypo prop -> map GPropHypo (conjuncts prop)
+  -- a bullet list: each item as an "assume that" of its own
+  GItemsHypo items -> map GPropHypo (concatMap conjuncts (itemProps items))
   _ -> [hypo]
  where
   conjuncts p = case p of
     GAndProp (GListProp ps) -> concatMap conjuncts ps
     _ -> [p]
+
+-- | The propositions of a bullet list
+itemProps :: GListPropItem -> [GProp]
+itemProps (GListPropItem items) = [prop | GPropPropItem prop <- items]
 
 -- | Quantifiers over a class of sets (ClassKind), wherever sem, addParenth or
 -- the storage of in situ quantifiers made them: "for all sets G, if G is a
@@ -307,6 +313,14 @@ sem env t = case t of
   GBothAndProp a b -> GCoreAndProp (sem env a) (sem env b)
   GBothAndAdj a b -> GAndAdj (GListAdj [sem env a, sem env b])
   GBothAndExp a b -> GAndExp (GListExp [sem env a, sem env b])
+
+  -- bullet lists; a conjunction is one hypothesis here too. "The following are
+  -- equivalent: P, Q, R" is P <-> Q and Q <-> R, as in GodementSemantics; never
+  -- the nested P <-> (Q <-> R), which says something else
+  GAllItemsProp items -> foldl1 GCoreAndProp (map (sem env) (itemProps items))
+  GSomeItemsProp items -> GOrProp (GListProp (map (sem env) (itemProps items)))
+  GEquivalentItemsProp items ->
+    foldl1 GCoreAndProp [GIffProp p q | (p, q) <- subsequentPairs (map (sem env) (itemProps items))]
 
   GEitherOrProp a b -> GOrProp (GListProp [sem env a, sem env b])
   GEitherOrAdj a b -> GOrAdj (GListAdj [sem env a, sem env b])

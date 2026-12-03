@@ -21,6 +21,11 @@
   "undefined": 0,
   "seconds": 0.0
  },
+ "bullet-lists": {
+  "lines": 24,
+  "undefined": 0,
+  "seconds": 0.3
+ },
  "cartesian": {
   "lines": 33,
   "undefined": 0,

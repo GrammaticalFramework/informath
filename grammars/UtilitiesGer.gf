@@ -102,6 +102,11 @@ oper
 
   mkSubj : Str -> Subj = \s -> lin Subj {s = s} ; ---- should be in RGL
   postAdvS : S -> Adv -> S = \s, adv -> s ** {s = \\o => s.s ! o ++ adv.s} ;
+  all_following_S = mkS (mkCl (mkNP alle_Det following_conditions_CN) (mkA "erfüllt")) ;
+  some_following_S = mkS (mkCl (mkNP (mkPN "mindestens eine der folgenden Bedingungen")) (mkA "erfüllt")) ;
+  equivalent_following_S = mkS (mkCl (mkNP thePl_Det following_conditions_CN) (mkA "äquivalent")) ;
+  following_conditions_CN : CN = mkCN (mkA "folgend") (mkN "Bedingung" "Bedingungen" feminine) ;
+
   imply_V2 : V2 = mkV2 (mkV "implizieren") ;
   only_if_Subj : Subj = mkSubj "nur dann , wenn" ;
 

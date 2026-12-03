@@ -1,7 +1,7 @@
 concrete MathExtensionsSwe of MathExtensions =
   CategoriesSwe,
   TermsLatex **
-  MathExtensionsFunctor - [BoundedInAllProp] with
+  MathExtensionsFunctor - [BoundedInAllProp, ItemsHypo] with
     (Syntax = SyntaxSwe),
     (Symbolic = SymbolicSwe),
     (Grammar = GrammarSwe),
@@ -17,6 +17,9 @@ concrete MathExtensionsSwe of MathExtensions =
 in {
 
 lin
+  -- the items are main clauses, which "anta att" would not allow ("x är inte jämnt")
+  ItemsHypo items = lin Utt {s = "anta följande :" ++ itemsStr items} ;
+
   -- "för alla $\epsilon > 0$ in $\mathbb{R}$", not the singular neuter of all_Predet
   BoundedInAllProp formula set prop =
     simpleProp (G.ExtAdvS (ParadigmsSwe.mkAdv ("för alla" ++
