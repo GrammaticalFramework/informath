@@ -54,6 +54,13 @@ lin
     isomorphic_AdjC = AdjAdjC (mkAdj (mkA "izomorficzny")) ;
     isomorphism_DepC = NounPrepDepC isomorphism_Noun between_Prep ;
 
+    function_like_Adj = mkAdj (mkA "funkcyjny") ;
+    finer_than_Adj2 = mkAdj2 (mkA "drobniejszy") (mkPrep "niż" R.Nom) ;
+    coarser_than_Adj2 = mkAdj2 (mkA "grubszy") (mkPrep "niż" R.Nom) ;
+    well_order_Verb2 = mkVerb2 (mkV "dobrze porządkować") (mkPrep "" R.Acc) ;
+    well_ordering_Adj = mkAdj (mkA "dobrze porządkujący") ;
+    compatible_Adj2 = mkAdj2 (mkA "zgodny") (mkPrep "z" R.Instr) ;
+
 oper
   strongly_Adverb : Adverb = ParadigmsPol.mkAdv "silnie" ;
 

@@ -402,6 +402,7 @@ oper
 
   guessConj : Str -> V.ConjCl = \v ->
     case v of {
+      "nazywać"   => V.conj98 ;    -- nazywa, not *nazuje
       _ + "ywać"  => V.conj54 ;    -- skazywać: -uję -ujesz
       _ + "iwać"  => V.conj55 ;    -- oszukiwać
       _ + "awać"  => V.conj57 ;    -- dawać
@@ -460,8 +461,9 @@ oper
   -- "such" as an AP with a "that" clause, agreeing with the CN
   suchThatCN : CN -> S -> CN = \cn, s ->
     mkCN (AdvAP (mkAP such_A) (S.mkAdv that_Subj s)) cn ;
-  weNP : NP = we_NP ;
-  assumeUtt : VP -> Utt = \vp -> mkUtt (mkImp vp) ;
+  -- pro-drop: "mówimy, że", as the overt pronoun reads as emphatic
+  weNP : NP = mkNP (Extend.ProDrop we_Pron) ;
+  assumeUtt : VP -> Utt = \vp -> lin Utt (GrammarPol.ImpPl1 vp) ;  -- "zakładajmy, że"
   ArgKindNP : Type = NP ;
   toArgKindNP : NP -> ArgKindNP = \np -> np ;
   fromArgKindNP : ArgKindNP -> NP = \np -> np ;

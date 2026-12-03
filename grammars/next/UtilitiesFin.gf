@@ -10,6 +10,8 @@ open
   (Extend=ExtendFin),
   (X=ExtraFin),
   GrammarFin,
+  (R=ResFin),
+  (T=StemFin),
   Formal,
   Prelude
 
@@ -49,8 +51,13 @@ oper
   -- "sellainen" agreeing before the CN, the "että" clause after it
   suchThatCN : CN -> S -> CN = \cn, s ->
     mkCN (mkCN such_A cn) (S.mkAdv (mkSubj ", että") s) ;
-  weNP : NP = we_NP ;
-  assumeUtt : VP -> Utt = \vp -> mkUtt (mkImp vp) ;
+  -- pro-drop: "sanomme, että", but "meillä on"
+  weNP : NP = we_NP ** {s = table {R.NPCase R.Nom | R.NPSep => [] ; c => we_NP.s ! c}} ;
+  -- the passive: "oletetaan, että"
+  assumeUtt : VP -> Utt = \vp -> lin Utt {
+    s = (T.sverb2verbSep vp.s).s ! R.PassPresn True ++
+        vp.s2 ! True ! R.Pos ! R.Ag R.Pl R.P1 ++ vp.adv ! R.Pos ++ vp.ext
+    } ;
   ArgKindNP : Type = NP ;
   toArgKindNP : NP -> ArgKindNP = \np -> np ;
   fromArgKindNP : ArgKindNP -> NP = \np -> np ;

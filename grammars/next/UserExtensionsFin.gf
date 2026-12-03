@@ -5,5 +5,9 @@ concrete UserExtensionsFin of UserExtensions =
 ----  HottWordsFin,
 ----  GodementWordsFin,
 ----  NaturalDeductionFin,
-  ProofUnitsFin
+  ProofUnitsFin,
+  MizarFin,
+  MizarWordsFin,
+  GodementSyntaxFin,
+  GodementExamplesFin
   ;

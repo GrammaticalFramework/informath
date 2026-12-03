@@ -5,7 +5,9 @@ concrete UserExtensionsPol of UserExtensions =
 ----  HottWordsPol,
 ----  GodementWordsPol,
 ----  NaturalDeductionPol,
-----  ProofUnitsPol,
+  ProofUnitsPol,
   MizarPol,
-  MizarWordsPol
+  MizarWordsPol,
+  GodementSyntaxPol,
+  GodementExamplesPol
   ;
