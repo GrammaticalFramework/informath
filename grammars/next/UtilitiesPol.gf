@@ -476,6 +476,10 @@ oper
   hold_V2 = V.mkV2 (mkV "zachodzić") "dla" R.Gen ;
   form_V2 = V.mkV2 (mkV "tworzyć") [] R.Acc ;
   arbitrary_A = mkA "dowolny" ;
+  two_place_A = mkA "dwuargumentowy" ;
+  three_place_A = mkA "trójargumentowy" ;
+  family_N = polN "rodzina" "rodziny" ;
+  indexed_by_Prep = mkPrep "indeksowana przez" R.Acc ; -- rodzina indeksowana przez I
   set_N = zbior_N ;
   proposition_N = neutEN "zdanie" ;
 

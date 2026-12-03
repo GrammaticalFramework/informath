@@ -65,6 +65,10 @@ oper
   hold_V2 = mkV2 (mkV "päteä") for_Prep ;
   form_V2 = mkV2 (mkV "muodostaa") ;
   arbitrary_A = mkA "mielivaltainen" ;
+  two_place_A = mkA "kaksipaikkainen" ;
+  three_place_A = mkA "kolmipaikkainen" ;
+  family_N = mkN "perhe" ;
+  indexed_by_Prep = mkPrep "indeksoimana" ; -- perhe joukon I indeksoimana
   set_N = mkN "joukko" ;
   proposition_N = mkN "väittämä" ;
 
