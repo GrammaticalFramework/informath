@@ -1,6 +1,6 @@
 module Lexing (lextex, unlextex, indexTex) where
 
-import Data.Char (isSpace,toUpper,toLower)
+import Data.Char (isAlpha,isSpace,toUpper,toLower)
 
 lextex :: String -> String
 lextex = unwords . lexMixed (const False)
@@ -56,7 +56,7 @@ lexMixed good = concat . alternate False [] where
   lex env = if env then lexLatexCode else lexText good
 
 unlexMixed :: (String -> Bool) -> [String] -> String
-unlexMixed good = fixesAfterDollars . capitInit . concat . alternate False . bindTok where
+unlexMixed good = fixesAfterDollars . capitInit . concat . alternate False . concatMap splitSuffix . bindTok where
   alternate env s = case s of
     _:_ -> case break (flip elem ["$","$$", "\\[","\\]","\\(","\\)"]) s of
       (t,[])  -> unlex env t : []
@@ -65,8 +65,14 @@ unlexMixed good = fixesAfterDollars . capitInit . concat . alternate False . bin
   unlex env = if env then unlexCode else (uncapitInit good . unlexText)
   sep env c m = case (m,env) of
     ([p]:_,True) | isPunct p -> c   -- closing $ glued to next punct 
+    ((':':x:_):_,True) | isAlpha x -> c   -- closing $ glued to a case suffix: $n$:n
     (_,  True) -> c ++ " "   -- closing $ otherwise separated by space from what follows
     _ -> " " ++ c   -- put space before opening $
+
+  -- a formula inflected by a suffix (Finnish $n$:n) has its closing $ bound to it
+  splitSuffix w = case w of
+    '$':':':x:_ | isAlpha x -> ["$", tail w]
+    _ -> [w]
 
   fixesAfterDollars :: String -> String --- ugly hack instead of trying to find the root of a problem
   fixesAfterDollars s = case s of
