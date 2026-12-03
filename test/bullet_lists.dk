@@ -1,0 +1,9 @@
+(; the cases of -bullet-lists: hypotheses, conjunctions, disjunctions, equivalences ;)
+hypotheses_complex : (a : Elem Nat) -> (b : Elem Nat) -> (c : Elem Nat) -> (d : Elem Nat) ->
+  Proof (iff (Leq a b) (Leq c d)) -> Proof (iff (Leq b a) (Leq d c)) -> Proof (iff (Lt b a) (Lt d c)).
+hypotheses_many : (a : Elem Nat) -> (b : Elem Nat) -> Proof (prime a) -> Proof (even b) -> Proof (Neq a b) -> Proof (Lt b a) -> Proof (odd a).
+hypotheses_few : (a : Elem Nat) -> Proof (prime a) -> Proof (Neq a (nd 2)) -> Proof (Neq a (nd 3)) -> Proof (Leq (nd 5) a).
+conjunction : (a : Elem Nat) -> Proof (and (prime a) (and (forall Nat (b => if (prime b) (Leq a b))) (even a))).
+disjunction : (a : Elem Nat) -> (b : Elem Nat) -> Proof (or (and (prime a) (Eq b (nd 1))) (and (prime b) (Eq a (nd 1)))).
+equivalence : (a : Elem Nat) -> (b : Elem Nat) -> Proof (and (iff (even a) (odd b)) (iff (odd b) (prime a))).
+nested_equivalence : (a : Elem Nat) -> (b : Elem Nat) -> Proof (iff (even a) (iff (odd a) (odd b))).

@@ -230,6 +230,22 @@ aggregateHypos, on the list of hypotheses, in this order:
     VarsHypo xs (ExpKind (TermExp s))            ==>  LetDeclarationHypo (ElemDeclaration xs s)
     SuchThatHypo xs p (ExpKind (TermExp s))      ==>  LetFormulaSuchThatHypo (ElemFormula xs s) p
 
+### 12''. bulletLists (with -bullet-lists, before letDeclared)
+
+Only where a list ends its sentence, and no lists inside lists. `hard ps`: four
+propositions or more, or two or more of which one has a connective or a quantifier.
+
+    SuchThatHypo xs p k, PropHypo q1, ..., PropHypo qn
+                                      ==>  VarsHypo xs k, ItemsHypo ps      | ps = conjuncts of p, q1, ..., qn; hard ps
+    PropHypo q1, ..., PropHypo qn     ==>  ItemsHypo ps                     | ps = conjuncts of q1, ..., qn; hard ps
+    AndProp [IffProp p q, IffProp q r, ...]  ==>  EquivalentItemsProp [p, q, r, ...]
+    AndProp ps                        ==>  AllItemsProp ps                  | hard ps
+    OrProp ps                         ==>  SomeItemsProp ps                 | hard ps
+    IffProp p (IffProp q r)           ==>  IffProp p (EquivalentItemsProp [q, r])
+
+The last four apply to the conclusion or definiens, and to what ends it: the
+right side of "if and only if", the consequent of "if", the body of a quantifier.
+
 ### 13. variations (==>>, with -more-variants or -variations)
 
     AxiomJmt l hs p   ==>> t ;  AxiomJmt l hs1' (hypoProp hs2 p')    | hs = hs1 ++ hs2, each part varied

@@ -54,8 +54,11 @@ nlg env tree = case () of
    chosenVariants = case () of
      _ | isFlag "-more-variants" env ->
        concat [[ft], afts, iafts, viafts, cviafts, ncviafts, vncviafts, uservariants]
-     _ | isFlag "-typing" env -> map (typing (typeNounTable (symbolTable env)) . letDeclared) ncviafts
-     _ -> map letDeclared ncviafts
+     _ | isFlag "-typing" env -> map (typing (typeNounTable (symbolTable env)) . letDeclared . lists) ncviafts
+     _ -> map (letDeclared . lists) ncviafts
+   -- -bullet-lists; not with labelled hypotheses, which the proof refers to
+   lists :: GJmt -> GJmt
+   lists = if isFlag "-bullet-lists" env && not labelled && not keepLabels then bulletLists else id
 
 -- | Typings as in type theory (-typing): "let $x, y : A$" for "let $x, y \\in A$",
 -- and a conclusion "then $c$ is an element of $T$", $T$ a formula, as "then
@@ -103,6 +106,125 @@ letDeclared t = case t of
     GSuchThatHypo (GListIdent xs) prop (GExpKind (GTermExp term)) ->
       [GLetFormulaSuchThatHypo (GElemFormula (GListTerm [GIdentTerm x | x <- xs]) term) (letDeclared prop)]
     _ -> [letDeclared h]
+
+-- | Propositions that would be hard to read with "and", "or" or a nested "if
+-- and only if" as bullet lists (-bullet-lists): the assumptions between two
+-- declarations of variables, and the conclusion or definiens where it ends the
+-- sentence. A list is used for four propositions or more, or for two or more
+-- of which one is complex (hardToRead); there are no lists inside lists.
+bulletLists :: GJmt -> GJmt
+bulletLists jmt = case jmt of
+  GAxiomJmt label hypos prop -> GAxiomJmt label (assumptions hypos) (final prop)
+  GThmJmt label hypos prop proof -> GThmJmt label (assumptions hypos) (final prop) proof
+  GDefPropJmt label hypos prop df -> GDefPropJmt label (assumptions hypos) prop (final df)
+  GDefExpJmt label hypos exp kind df -> GDefExpJmt label (assumptions hypos) exp kind (finalExp df)
+  GDefUntypedExpJmt label exp df -> GDefUntypedExpJmt label exp (finalExp df)
+  GDefKindJmt label hypos kind df -> GDefKindJmt label (assumptions hypos) kind df
+  GAxiomPropJmt label hypos prop -> GAxiomPropJmt label (assumptions hypos) prop
+  GAxiomKindJmt label hypos kind typ -> GAxiomKindJmt label (assumptions hypos) kind typ
+  GAxiomExpJmt label hypos exp kind -> GAxiomExpJmt label (assumptions hypos) exp kind
+  _ -> jmt
+ where
+  assumptions :: GListHypo -> GListHypo
+  assumptions (GListHypo hs) = GListHypo (listed hs)
+
+  -- the hypotheses read back are the same, in the same order (semHypo)
+  listed :: [GHypo] -> [GHypo]
+  listed hs = case hs of
+    GSuchThatHypo xs p kind : rest
+      | (ps, rest') <- propHypos rest, qs <- conjuncts p ++ ps, hardToRead qs ->
+          GVarsHypo xs kind : GItemsHypo (items qs) : listed rest'
+    GPropHypo _ : _
+      | (ps, rest') <- propHypos hs, hardToRead ps -> GItemsHypo (items ps) : listed rest'
+      | (ps, rest') <- propHypos hs -> takeWhile isPropHypo hs ++ listed rest'
+    h : rest -> h : listed rest
+    [] -> []
+  propHypos :: [GHypo] -> ([GProp], [GHypo])
+  propHypos hs = let (ps, rest) = span isPropHypo hs in (concat [conjuncts p | GPropHypo p <- ps], rest)
+  isPropHypo :: GHypo -> Bool
+  isPropHypo h = case h of
+    GPropHypo _ -> True
+    _ -> False
+
+  -- only "and": "both A and B" is one hypothesis
+  conjuncts :: GProp -> [GProp]
+  conjuncts p = case p of
+    GAndProp (GListProp ps) -> concatMap conjuncts ps
+    _ -> [p]
+
+  items :: [GProp] -> GListPropItem
+  items = GListPropItem . map GPropPropItem
+
+  finalExp :: GExp -> GExp
+  finalExp e = case e of
+    GPropExp p -> GPropExp (final p)
+    _ -> e
+
+  -- a proposition that ends its sentence
+  final :: GProp -> GProp
+  final p = case p of
+    GAndProp (GListProp ps) | Just qs <- equivalents ps -> GEquivalentItemsProp (items qs)
+    _ | ps <- allConjuncts p, hardToRead ps -> GAllItemsProp (items (map unscoped ps))
+      | ps <- disjuncts p, hardToRead ps -> GSomeItemsProp (items (map unscoped ps))
+    GIffProp a (GIffProp b c) -> GIffProp a (GEquivalentItemsProp (items [b, c]))
+    GIffProp a b -> GIffProp a (final b)
+    GIfProp a b -> GIfProp a (final b)
+    GAllProp ks q -> GAllProp ks (final q)
+    GExistProp ks q -> GExistProp ks (final q)
+    GBoundedInAllProp f e q -> GBoundedInAllProp f e (final q)
+    GBoundedInExistProp f e q -> GBoundedInExistProp f e (final q)
+    _ -> p
+
+  allConjuncts :: GProp -> [GProp]
+  allConjuncts p = case p of
+    GAndProp (GListProp ps) -> concatMap allConjuncts ps
+    GBothAndProp a b -> allConjuncts a ++ allConjuncts b
+    _ -> [p]
+  disjuncts :: GProp -> [GProp]
+  disjuncts p = case p of
+    GOrProp (GListProp ps) -> concatMap disjuncts ps
+    GEitherOrProp a b -> disjuncts a ++ disjuncts b
+    _ -> [p]
+
+  -- P <-> Q and Q <-> R: P, Q and R are equivalent
+  equivalents :: [GProp] -> Maybe [GProp]
+  equivalents ps = case ps of
+    GIffProp a b : rest@(_ : _) -> (a :) <$> from b rest
+    _ -> Nothing
+   where
+    from :: GProp -> [GProp] -> Maybe [GProp]
+    from b qs = case qs of
+      GIffProp b' c : rest | b == b' -> (b :) <$> from c rest
+      [] -> Just [b]
+      _ -> Nothing
+
+  -- "both" and "either" of simple propositions are not needed in an item of its own
+  unscoped :: GProp -> GProp
+  unscoped p = case p of
+    GBothAndProp a b | not (any complex [a, b]) -> GAndProp (GListProp [a, b])
+    GEitherOrProp a b | not (any complex [a, b]) -> GOrProp (GListProp [a, b])
+    _ -> p
+
+  hardToRead :: [GProp] -> Bool
+  hardToRead ps = length ps >= 4 || (length ps >= 2 && any complex ps)
+
+  complex :: GProp -> Bool
+  complex = getAny . connectives
+
+  connectives :: Tree b -> Any
+  connectives t = case t of
+    GAndProp _ -> Any True
+    GOrProp _ -> Any True
+    GBothAndProp _ _ -> Any True
+    GEitherOrProp _ _ -> Any True
+    GIfProp _ _ -> Any True
+    GIffProp _ _ -> Any True
+    GAllProp _ _ -> Any True
+    GExistProp _ _ -> Any True
+    GExistNoProp _ _ -> Any True
+    GBoundedInAllProp _ _ _ -> Any True
+    GBoundedInExistProp _ _ _ -> Any True
+    _ -> composOpMonoid connectives t
 
 unparenth :: Tree a -> Tree a
 unparenth t = case t of

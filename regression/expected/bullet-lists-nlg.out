@@ -1,0 +1,7 @@
+Hypotheses_complex. Let $a , b , c , d \in \Natural$. Assume that \begin{itemize} \item $a \leq b$, if and only if $c \leq d$. \item $b \leq a$, if and only if $d \leq c$. \end{itemize} Then $b < a$, if and only if $d < c$.
+Hypotheses_many. Let $a , b \in \Natural$ such that $a$ is prime, $b$ is even and $a \neq b < a$. Then $a$ is odd.
+Hypotheses_few. Let $a \in \Natural$ such that $a$ is prime, $a \neq 2$ and $a \neq 3$. Then $5 \leq a$.
+Conjunction. Let $a \in \Natural$. Then all of the following hold: \begin{itemize} \item $a$ is prime. \item for all natural numbers $b$, if $b$ is prime, then $a \leq b$. \item $a$ is even. \end{itemize}
+Disjunction. Let $a , b \in \Natural$. Then at least one of the following holds: \begin{itemize} \item $a$ is prime and $b = 1$. \item $b$ is prime and $a = 1$. \end{itemize}
+Equivalence. Let $a , b \in \Natural$. Then the following are equivalent: \begin{itemize} \item $a$ is even. \item $b$ is odd. \item $a$ is prime. \end{itemize}
+Nested_equivalence. Let $a , b \in \Natural$. Then $a$ is even, if and only if the following are equivalent: \begin{itemize} \item $a$ is odd. \item $b$ is odd. \end{itemize}

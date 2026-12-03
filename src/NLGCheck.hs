@@ -38,6 +38,7 @@ nlgStages safe userNLG bare tree =
   , ("collectivize", cviafts)
   , ("negated, implied, scoped", ncviafts)
   , ("letDeclared (default output)", map MCI.letDeclared ncviafts)
+  , ("bulletLists (-bullet-lists)", map (MCI.letDeclared . MCI.bulletLists) ncviafts)
   , ("bareQuantifiers", map (bare . MCI.letDeclared) ncviafts)
   , ("variations", take 200 vncviafts)
   , ("#NLG rules", if safe then [] else take 200 (concatMap userNLG vncviafts))
