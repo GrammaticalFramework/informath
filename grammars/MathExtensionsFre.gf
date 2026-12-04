@@ -2,7 +2,8 @@ concrete MathExtensionsFre of MathExtensions =
   CategoriesFre,
   TermsLatex **
   MathExtensionsFunctor  - [AllKindExp, AllIdentsKindExp, AllKindQuant, BothAndProp, EitherOrProp, BothAndAdj, EitherOrAdj, BothAndExp, EitherOrExp, FunExpKind,
-    LetDeclarationSuchThatHypo]
+    LetDeclarationSuchThatHypo,
+    ExistProp, BareExistProp, BoundedInExistProp, ExistNoProp]
 
   with
     (Syntax = SyntaxFre),
@@ -14,6 +15,7 @@ concrete MathExtensionsFre of MathExtensions =
     ParadigmsFre,
     (S=SyntaxFre),
     (Mk=MakeStructuralFre),
+    (G=GrammarFre),
     UtilitiesFre,
     Formal,
     Prelude
@@ -45,6 +47,18 @@ lin
     lin Utt {s = let_Str ! decl.isPl ++ "$" ++ decl.s ++ "$" ++
                  (S.mkAdv (Mk.mkSubjSubj (tel ++ que_Str)) (partProp prop)).s} ;
 
+  ExistProp argkinds prop = existTelS "il existe" argkinds.sg prop ;
+  BareExistProp idents prop = existTelS "il existe" idents.np prop ;
+  BoundedInExistProp formula set prop = existTelS "il existe" (boundedInNP formula.s set) prop ;
+  -- "il n'existe aucun élément x de A tel que"
+  ExistNoProp argkinds prop = existTelS "il n'existe" argkinds.neg prop ;
+
+oper
+  -- impersonal, "il existe des entiers a et b tels que"; the subjunctive is the same
+  existTelS : Str -> NP -> Proposition -> Proposition = \il_existe, np, prop ->
+    simpleProp (G.SSubjS (lin S {s = \\_ => il_existe ++ (S.mkUtt np).s}) (telQue_Subj np) (partProp prop)) ;
+
+lin
   -- "une fonction de A dans B", as French mathematics says it, not "de A à B"
   FunExpKind a b = {
     cn = mkCN function_N ;

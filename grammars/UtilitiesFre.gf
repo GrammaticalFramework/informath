@@ -11,6 +11,8 @@ open
   (E=ExtendFre),
   (Mk=MakeStructuralFre),
   (Ph=PhonoFre),
+  (R=CommonRomance),
+  ParamX,
   GrammarFre,
   Formal,
   Prelude
@@ -58,6 +60,14 @@ oper
   then_Adv : Adv = ParadigmsFre.mkAdv "alors" ;
   thenText_Adv : Adv = ParadigmsFre.mkAdv "alors" ;
   such_that_Subj : Subj = Mk.mkSubjSubj ("tel" ++ que_Str) ; -----
+  -- agreeing with what it is said of: "une fonction f telle que", "des entiers a et b tels que"
+  telQue_Subj : NP -> Subj = \np -> Mk.mkSubjSubj (telStr np.a.g np.a.n ++ que_Str) ;
+  telStr : R.Gender -> ParamX.Number -> Str = \g, n -> case <g,n> of {
+    <R.Masc, ParamX.Sg> => "tel" ;
+    <R.Fem,  ParamX.Sg> => "telle" ;
+    <R.Masc, ParamX.Pl> => "tels" ;
+    <R.Fem,  ParamX.Pl> => "telles"
+    } ;
   such_A : A = mkA "tel" ;
   -- "such" as an AP with a "that" clause, agreeing with the CN
   suchThatCN : CN -> S -> CN = \cn, s ->
@@ -81,7 +91,7 @@ oper
   two_place_A = mkA "à deux places" "à deux places" "à deux places" "à deux places" ;
   three_place_A = mkA "à trois places" "à trois places" "à trois places" "à trois places" ;
   family_N = mkN "famille" ;
-  indexed_by_Prep = mkPrep "indexée par" ;
+  indexed_by_Prep = mkPrep "à indices dans" ;  -- invariable: une famille, des familles à indices dans N
   set_N = mkN "ensemble" masculine ;
   combinaison_N = mkN "combinaison" feminine ;
   proposition_N = mkN "proposition" ;
