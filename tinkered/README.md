@@ -30,9 +30,8 @@ text generated in this way?
 
 ## Sources
 
-- **Formalization:** the `godement-index` repository, directory `rocq/`.
-  The books are made by `rocq/book/make-book.py`, and the French readings use
-  the French symbol table `rocq/dkgf-fre/`.
+- **Formalization:** the Godement project, in Rocq. The books are typeset from
+  its index of readings, the French ones with a French symbol table.
 - **Pipeline:** Informath's `scripts/rocq/` and `scripts/proof_units.py`.
 - **Template** for similar projects:
   [autoformalize/claude-rocq](../autoformalize/claude-rocq/README.md).
