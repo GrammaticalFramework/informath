@@ -44,10 +44,10 @@
 \newcommand{\how}{\par\textcolor{gfblue}{\textbf{Prompt and interaction}}\par}
 \newcommand{\what}{\par\textcolor{gfblue}{\textbf{Outcome}}\par}
 
-\title{A Hundred and Ninety-Eight Commits}
-\subtitle{What Claude Code has contributed to Informath, July--November 2026}
+\title{Two Hundred and Nineteen Commits}
+\subtitle{What Claude Code has contributed to Informath, July--December 2026}
 \author{Aarne Ranta}
-\date{November 2026}
+\date{December 2026}
 
 \begin{document}
 
@@ -56,26 +56,31 @@
 \begin{frame}{This talk}
   \begin{itemize}
     \item Informath: over 1,000 commits since 2024, almost all by hand.
-    \item \textbf{198} of them are co-authored by Claude (Claude Code, Anthropic's
+    \item \textbf{219} of them are co-authored by Claude (Claude Code, Anthropic's
           coding agent, working in a terminal in my checkout).
     \item For each task: \textbf{why} it was needed, the \textbf{prompt and
           interaction}, and the \textbf{outcome} --- including what is still wrong.
     \item Sources: \texttt{git log}, the diffs, Claude Code session transcripts
-          (September--November), session logs that Claude wrote itself
+          (September--December), session logs that Claude wrote itself
           (July, and the Rijke project in September).
   \end{itemize}
 
-  \vspace{0.5em}
-  \small
+  \vspace{0.2em}
+  \footnotesize
   These slides were themselves drafted by Claude from those sources
-  (\commit{35d81f9}, 27 September), and extended in October and November with Tasks 12--70
+  (\commit{35d81f9}, 27 September), and extended in October, November and December with Tasks 12--77
   (\commit{ab75fd7}, \commit{9809d76}, \commit{ffb638d}, \commit{8cbe9a3},
   \commit{09a82f6}, \commit{4bfa9a2}, \commit{016e07b}, \commit{1ef8d7f}, \commit{7426774},
-  \commit{93cb23a}, \commit{90a1fb4}, \commit{89c0874}, \commit{5005af0}, \commit{0f54230} and this version).
+  \commit{93cb23a}, \commit{90a1fb4}, \commit{89c0874}, \commit{5005af0}, \commit{0f54230},
+  \commit{f765323} and this version).
 \end{frame}
 
 \begin{frame}{Outline}
-  \small\tableofcontents
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}\tableofcontents[sections={1-11}]\end{column}
+    \begin{column}{0.48\textwidth}\tableofcontents[sections={12-}]\end{column}
+  \end{columns}
 \end{frame}
 
 % =====================================================================
@@ -443,7 +448,7 @@ lin close_Verb = mkVerb (mkV "fermer") ; ---Claude
   \begin{itemize}
     \item Roger Godement, \emph{Algebra} (1968): a classic textbook,
           Part I (sets) and Part II (groups, rings, modules, linear algebra).
-    \item Since 18 September, a companion repository \texttt{godement-index}:
+    \item Since 18 September, a companion project, the Godement project:
       \begin{itemize}\small
         \item the whole book as a UD treebank: 10\,413 sentences;
         \item a Dedukti formalization of Part I and §§ 6--24, with Claude,
@@ -578,8 +583,8 @@ lin 'two-sided_Adj' = mkAdj "two-sided" ;
         \item a document that can be read and compiled;
         \item unlex the lines.
       \end{enumerate}
-    \item Each was committed together with the regenerated proofs in
-          \texttt{godement-index}.
+    \item Each was committed together with the regenerated proofs of
+          the Godement project.
     \item A slip: commit 2 swept in unrelated files (slides, logs,
           \texttt{*.gf\textasciitilde} backups).
   \end{itemize}
@@ -676,7 +681,7 @@ lin 'two-sided_Adj' = mkAdj "two-sided" ;
   \begin{itemize}\small
     \item Claude chose conventions itself and offered to change them: sequents
           $\Gamma \vdash A$, $:\Leftrightarrow$ for definitions, no proofs shown.
-    \item \emph{``Also update godement-index.html with these formulas.''}
+    \item \emph{``Also update [the index page] with these formulas.''}
   \end{itemize}
 \end{frame}
 
@@ -833,7 +838,7 @@ lin 'two-sided_Adj' = mkAdj "two-sided" ;
   \begin{itemize}\small
     \item Variants: typed variables, ``is said to be'', ``is called'',
           ``for all elements $s$ of $G$'', ``necessary and sufficient''.
-    \item \texttt{godement-index} compares the 50 best readings (\texttt{-trees}) with
+    \item The Godement project compares the 50 best readings (\texttt{-trees}) with
           Godement's own sentence and shows the closest:
   \end{itemize}
   \begin{center}\scriptsize
@@ -935,15 +940,15 @@ lin 'two-sided_Adj' = mkAdj "two-sided" ;
   \why
   \begin{itemize}\small
     \item Egbert Rijke, \emph{Introduction to Homotopy Type Theory}, in a third
-          repository, \texttt{hott-llm}. Type theory stresses Informath differently:
+          project, the Rijke project. Type theory stresses Informath differently:
           explicit type arguments, rewrite rules, constants with only a LaTeX form.
   \end{itemize}
   \how
   \prompt{Read Rijke's book and formalize the first chapter. Use a similar set-up as
-    in the session with ../godement-index. That is: formalize in Dedukti, produce a
+    in the session with [the Godement project]. That is: formalize in Dedukti, produce a
     symbol table for Informath, extend the grammar if necessary, and report about
     issues that need to be fixed in Informath. Generate an index file similar to
-    godement-index.html.}
+    [the Godement index page].}
   \begin{itemize}\small
     \item A correction: \emph{``Primary is not so important any more: it is just a part
           of verbal. Symbolic constants are between dollars and verbal constants
@@ -962,7 +967,7 @@ lin 'two-sided_Adj' = mkAdj "two-sided" ;
           50 times.
     \item Rewrite rules: \ok{$\mathrm{refl}_x \cdot q :\equiv q$} instead of
           \bad{$\mathrm{concat}(A, x, x, z, \mathrm{refl}_{A,x}, q) :\equiv q$}.
-    \item By 30 Sept: §§ 1--22, 673 items, 414 formalized, \texttt{rijke-index.html}.
+    \item By 30 Sept: §§ 1--22, 673 items, 414 formalized, an index page.
   \end{itemize}
   \textbf{Remaining problems} (from \texttt{NOTES.md})
   \begin{itemize}\small
@@ -1062,7 +1067,7 @@ lin 'two-sided_Adj' = mkAdj "two-sided" ;
 \begin{frame}{Task 17: Comments in symbol tables}
   \why
   \begin{itemize}\small
-    \item Rebuilding \texttt{godement-index} with the faster Informath gave an
+    \item Rebuilding the Godement project with the faster Informath gave an
           \bad{empty} file of macros: every formula of the index broken.
   \end{itemize}
   \how
@@ -1071,7 +1076,7 @@ lin 'two-sided_Adj' = mkAdj "two-sided" ;
           \texttt{partI.dkgf} begins with a comment with a colon. Since Task 15 every
           entry is type-checked, so the comment crashed the macro command, and the
           script wrote an empty file without complaint.
-    \item Met on 29 Sept in \texttt{hott-llm}, worked around by rewording the comment.
+    \item Met on 29 Sept in the Rijke project, worked around by rewording the comment.
     \item Of three options offered, chosen: \emph{``Fix Informath''}.
   \end{itemize}
   \what
@@ -1096,7 +1101,7 @@ lin 'two-sided_Adj' = mkAdj "two-sided" ;
   \prompt{I would like to work on the type checking of Informath symbol tables. There
     is something wrong and probably missing in BuildConstantTable.symbolTableErrors.
     For example, the command 'RunInformath -base=section09.dk section09.dkgf' in
-    ../hott-llm gives lots of MISMATCHING TYPES. Can you take a look at this issue?}
+    [the Rijke project] gives lots of MISMATCHING TYPES. Can you take a look at this issue?}
 \end{frame}
 
 \begin{frame}{Task 18: Type checking of symbol tables --- interaction}
@@ -1129,7 +1134,7 @@ lin 'two-sided_Adj' = mkAdj "two-sided" ;
     & \textbf{before} & \textbf{after} \\
     \midrule
     messages, Rijke's § 9 & 100 & 0 \\
-    messages, the 55 tables of hott-llm and godement-index & about 1600 & 22, then 4 \\
+    messages, the 55 tables of the Rijke and Godement projects & about 1600 & 22, then 4 \\
     macros printed with arguments they do not take & 929 + 85 & 0 \\
     \bottomrule
   \end{tabular}
@@ -1152,7 +1157,7 @@ lin 'two-sided_Adj' = mkAdj "two-sided" ;
 
 \begin{frame}{Task 19: A template for experiments --- why}
   \begin{itemize}
-    \item Two experiments, \texttt{godement-index} and \texttt{hott-llm}, each with
+    \item Two experiments, the Godement project and the Rijke project, each with
           its own scripts and its own notes of ``things learned the hard way''.
     \item The July notes in \texttt{../autoformalize} predate most of it:
           they say to ignore \texttt{MISMATCHING TYPES}, which Task 18 made meaningful.
@@ -1160,7 +1165,7 @@ lin 'two-sided_Adj' = mkAdj "two-sided" ;
           without redoing the work.
   \end{itemize}
   \prompt{I would like you to create a CLAUDE.md file that enables people to do
-    autoformalization experiments similar to godement-index and hott-index. The process
+    autoformalization experiments similar to [the Godement project] and [the Rijke project]. The process
     should be: read a LaTeX file, formalize its mathematical content in Dedukti, maintain
     correctness with dk check, build Informath symbol table with both verbal and symbolic
     expressions as close to the LaTeX as possible, maintain its correctness by checking
@@ -1173,7 +1178,7 @@ lin 'two-sided_Adj' = mkAdj "two-sided" ;
   \begin{itemize}\small
     \item Two questions first: where (\emph{``Template dir in informath''}) and
           how much (\emph{``CLAUDE.md + skills + scripts''}).
-    \item The scripts generalized from \texttt{hott-llm}: items numbered as LaTeX
+    \item The scripts generalized from the Rijke project: items numbered as LaTeX
           numbers them, from the document's own \texttt{\textbackslash newtheorem} lines.
     \item Every shape the symbol-table skill claims was tried with
           \texttt{-parse-example}: \bad{three} of Claude's own claims were wrong
@@ -1183,7 +1188,7 @@ lin 'two-sided_Adj' = mkAdj "two-sided" ;
           five gaps --- all fixed, among them advice on relations as variables, as
           \bad{``Let $R$ be a function from elements $R$ of $A$ \dots''} showed.
     \item One more false claim of Claude's, caught by checking it against
-          \texttt{godement-index} before the commit.
+          the Godement project before the commit.
   \end{itemize}
 \end{frame}
 
@@ -1247,7 +1252,7 @@ example/           divisibility.tex, formalized
     \item Five commits on 19 Oct, between 12:29 and 19:09. The experiment needed words,
           and showing its proofs in its index exposed flaws of the proof texts, each
           fixed in Informath with a minimal example in the commit message.
-    \item The same day, the indexes of \texttt{godement-index} and \texttt{hott-llm}
+    \item The same day, the indexes of the Godement project and the Rijke project
           were split into one page per unit, with the proofs in English, and the
           template took that up.
   \end{itemize}
@@ -1285,7 +1290,7 @@ example/           divisibility.tex, formalized
           proved declaration shows its proof in English, line by line, with its
           rules and premisses; no PDFs, so no XeLaTeX.
     \item With a CoNLL-U parse of the source, each item shows the dependency trees of
-          its sentences, as in \texttt{hott-llm}.
+          its sentences, as in the Rijke project.
     \item \texttt{"informath": <checkout>} in \texttt{experiment.json}: the scripts use
           that checkout and its \texttt{stack build}, whatever the environment says.
   \end{itemize}
@@ -1521,7 +1526,7 @@ example/           divisibility.tex, formalized
 \section{Part VII: Proof texts, from Edukera}
 
 \begin{frame}{Task 30: Edukera informalized}
-  \commit{4098d47} (27 Oct); the Edukera repository
+  \commit{4098d47} (27 Oct); the Edukera project
   \prompt{I would like to create an informalization of the Dedukti file, using Informath in a
   way similar to mathlib-informath and, for the symbolic latex, some of the infix and other
   notations in lp if they conform to good mathematical practice.}
@@ -1529,8 +1534,8 @@ example/           divisibility.tex, formalized
     \item Edukera: Amélie's natural deduction and set theory exercises in Lambdapi, exported
           to Dedukti. A converter to Informath's dialect: connectives to base constants,
           elements (of type \texttt{Prop}!) to $\mathbb{U}$, the names of the bound variables
-          from the \texttt{.lp} file; \texttt{dk check} verifies it. A page:
-          \texttt{edukera-index.html}, 184 statements, 158 proofs.
+          from the \texttt{.lp} file; \texttt{dk check} verifies it. A page with
+          184 statements, 158 proofs.
     \item Nested implications read \bad{``if if $A$, then $B$, then $B$''}.
           \textit{``you can use `if A implies B then...' which is supported in the Informath
           grammar.}  \texttt{FormulaImpliesProp} in the antecedent: \ok{``if $A$ implies $B$,
@@ -1962,13 +1967,13 @@ example/           divisibility.tex, formalized
   subtrees) can be toggled visible and hidden. If hidden, only the hypothesis and the
   conclusion are shown.}
   \prompt{try folding by cited lines too}
-  \prompt{Is the script for collapsing in edukera? I think it should be available generally.}
+  \prompt{Is the script for collapsing in [the Edukera project]? I think it should be available generally.}
   \begin{itemize}\small
     \item \texttt{scripts/proof\_folds.py}: a toggle at each assumption folds its subproof; a
           line that cites others folds its derivation, keeping open assumptions and the
           theorem's hypotheses.
-    \item Used by edukera, mathlib-informath, godement-index (English and French) and the
-          Rijke index; 1,596 subproof and 2,962 derivation folds in Mathlib's 7,658 proofs.
+    \item Used by the Edukera project, mathlib-informath, the Godement project (English and French)
+          and the Rijke project; 1,596 subproof and 2,962 derivation folds in Mathlib's 7,658 proofs.
     \item The longest Mathlib proof, folded, showed a \bad{\texttt{hiota}} cited as a hypothesis:
           an instance \texttt{[h$\iota$ : Nonempty $\iota$]} dropped from the statement but used by the
           proof. Fixed in the exporter.
@@ -2094,7 +2099,7 @@ example/           divisibility.tex, formalized
 
   \vspace{0.5em}
   A third source language: \textbf{Agda}, Rijke's own code for his book
-  (\texttt{hott-llm/version-2}). Plus one commit by me (German after changes in the RGL's
+  (the Rijke project, version 2). Plus one commit by me (German after changes in the RGL's
   \texttt{ParadigmsGer}, 16 Nov).
 \end{frame}
 
@@ -2137,15 +2142,15 @@ example/           divisibility.tex, formalized
 
 \begin{frame}{Task 56: Rijke's Agda, with proof texts}
   \commit{46581b2} (16 Nov)
-  \prompt{I would like to make a new attempt with \textasciitilde/claude/hott-llm/, with an
-  Informath-oriented script using \textasciitilde/claude/hott-agda/Agda code \ldots\ The script
+  \prompt{I would like to make a new attempt with [the Rijke project], with an
+  Informath-oriented script using [its] Agda code \ldots\ The script
   should then be located in informath, next to the rocq-export.}
   \begin{itemize}\small
     \item \texttt{scripts/agda}: an Agda 2.8.0 backend writing the type-checked definitions as JSON.
           §§ 2--5: 230 of 233 readings, \bad{no proofs}.
   \end{itemize}
   \prompt{I was expecting Agda's proof terms to be converted to Dedukti proof terms and these terms
-  to proof texts, as done in e.g. mathlib-informath and godement-index.}
+  to proof texts, as done in e.g. mathlib-informath and [the Godement project].}
   \prompt{Aren't named assumptions already available in HyposUnit using PropVarHypo ?}
   \begin{itemize}\small
     \item Induction rules generated for each data type, pattern matching as induction: 68 proofs.
@@ -2290,7 +2295,7 @@ example/           divisibility.tex, formalized
   \commit{88ec87e}, \commit{072eab0}, \commit{e7d6e53}, \commit{c7eeb50}, \commit{158d075},
   \commit{1e719c9}, \commit{fe0231c},\\ \commit{ebc4f46}, \commit{6e854ef}, \commit{d9ad7fe} (18 Nov)
   \begin{itemize}\small
-    \item In \texttt{godement-index/rocq}, Claude agents formalized Godement's \emph{Algebra} in
+    \item In the Godement project, Claude agents formalized Godement's \emph{Algebra} in
           Rocq from the book's text, §§ 0--36 by the next morning.
     \item Records as structures: \ok{``A law of composition is a mathematical object $X$ with a
           function $\perp$ \ldots''}; with parameters: ``let $K$ be a ring. a left module over $K$
@@ -2336,7 +2341,7 @@ example/           divisibility.tex, formalized
   \commit{0bb2b56}, \commit{f0e0ab9}, \commit{1c96fcc} (19 Nov)
   \begin{itemize}\small
     \item French proof texts and readings: ``de $A$ à $B$'', ``la première projection'', lists of
-          citations with \emph{et}; and fixes for kg-heritage (records as sets by a setting).
+          citations with \emph{et}; and fixes for the Gödel heritage project (records as sets by a setting).
     \item \texttt{autoformalize/claude-rocq}: the Godement project's kit as a template: a
           \texttt{CLAUDE.md}, five skills (formalize a chapter, pending statements, merge, test a
           wording, faithfulness audit), scripts.
@@ -2441,6 +2446,185 @@ example/           divisibility.tex, formalized
   \begin{itemize}\small
     \item Open: ``je rovná do'' (\texttt{to\_Prep} is ``do'' for maps), ``$G$ a $H$ je'' (RGL
           agreement); a list of uncertain words for a Czech reader.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Part XVI: Other people's Lean: Riemann and Godement}
+
+\begin{frame}{Since 23 November: 11 more commits as 3 tasks}
+  \footnotesize
+  \begin{tabular}{rllr}
+    \toprule
+    & \textbf{Task} & \textbf{Date} & \textbf{Commits} \\
+    \midrule
+    71 & A proof of the Riemann hypothesis: statements that say what they mean & 24--25 Nov & 4 \\
+    72 & Lean projects: structures, for Godement in Lean & 25 Nov & 4 \\
+    73 & Propositions with a bound variable, and \texttt{\#FOLD} & 26--27 Nov & 3 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5em}
+  \small Informath changed here for two large projects outside it: two Lean proofs of the Riemann
+  hypothesis and its generalization, informalized in \texttt{mathlib-informath}, and the Godement
+  project, redone in Lean.
+\end{frame}
+
+\begin{frame}{Task 71: Statements that say what they mean}
+  \commit{b1f9218}, \commit{62ff048} (24 Nov), \commit{090fee0}, \commit{9e031c0} (25 Nov)
+  \prompt{One should get rid of `Proof applied to \ldots' Doesn't it say just `p is prime'? Do we need
+  to show the ids h6 and h2 at all?}
+  \begin{itemize}\small
+    \item Quantifiers over proofs: \bad{``for all elements $h$ of Proof($N$ is nonzero)''} is now
+          \ok{``if $N$ is nonzero''}; functions lose the proofs they take.
+    \item \bad{``$P$ is a proposition defined as the proposition that $Q$''}: \ok{``$P$ is defined as
+          the proposition that $Q$''}.
+    \item \bad{``it is not the case that there exists''}: \ok{``there exists no''}.
+  \end{itemize}
+  \prompt{For this, DefUntypedExpJmt should be readily usable, right?}
+  \begin{itemize}\small
+    \item It was. Each change has its regression case.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 72: Lean projects, for Godement in Lean}
+  \commit{bb0f143}, \commit{9850013}, \commit{166c6f2}, \commit{9a1b6e1} (25 Nov)
+  \prompt{I would like to do the same with Lean \ldots\ Don't use Mathlib, but rather the internal logic
+  of Godement's book.}
+  \begin{itemize}\small
+    \item \texttt{lean-export.py -project}: Lean structures exported as Informath structures, as
+          Rocq's Records are; the same index script reads Rocq, Agda and Lean.
+    \item A name that Informath's base has (\texttt{In}) is renamed; \texttt{rw [\ldots]} cites only
+          theorems; a bound variable's name is free again outside its scope
+          (\bad{$l_3$, $x_4$} in sibling quantifiers).
+    \item One of the agents \bad{translated the Rocq code by a script}, against its brief; this is
+          noted in the project, and later briefs forbid it.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 73: Propositions with a bound variable}
+  \commit{e2aa21e} (26 Nov), \commit{af1fb60}, \commit{de72523} (27 Nov)
+  \prompt{I would like to understand the generality of the new Informath function. What is its type?
+  Could it be introduced in MathExtensions \ldots}
+  \begin{itemize}\small
+    \item \texttt{Filter.Eventually (x => P) F}: the body was read as a term,
+          \bad{$\mathrm{exists}(\ldots, \lambda D . \mathrm{and}(\ldots))$}. Already so in MathCore, so
+          that NLG could not reach it.
+    \item \texttt{BinderProp}, \texttt{ArgBinderProp}: the body is a \texttt{Prop}. \ok{``for $x$
+          eventually in $F$, there exists \ldots''}
+    \item \texttt{\#FOLD EventuallyAtTop Eventually 3 atTop}: \ok{``for $x$ sufficiently large, $P$''},
+          and back to \texttt{Eventually} when parsed.
+    \item Unfolded definitions left \texttt{(x => y => b) u v}, which failed: now beta-reduced.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Part XVII: Lists, and three languages corrected}
+
+\begin{frame}{Since 3 December: 9 more commits as 4 tasks}
+  \footnotesize
+  \begin{tabular}{rllr}
+    \toprule
+    & \textbf{Task} & \textbf{Date} & \textbf{Commits} \\
+    \midrule
+    74 & Finnish and Polish compile again, and say more & 3 Dec & 3 \\
+    75 & Bullet lists of hypotheses, conditions and equivalences & 3 Dec & 2 \\
+    76 & The Finnish genitive before the noun & 3 Dec & 1 \\
+    77 & French: ``supposons'', elisions, agreement & 4 Dec & 3 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5em}
+  \small One session. Plus one commit for these slides.
+\end{frame}
+
+\begin{frame}{Task 74: Finnish and Polish compile again}
+  \commit{b632232}, \commit{515f243}, \commit{2c9ad22} (3 Dec)
+  \prompt{It seems informath/grammars/next/ Pol and Fin grammars are out of sync. They don't compile
+  because Utilities*.gf lacks some definitions. Can you add them?}
+  \begin{itemize}\small
+    \item Four definitions. But compiling is not saying: ``abelian group'' could be \bad{empty}.
+    \item Then the missing modules, for definitions, proof texts and Mizar:
+          \ok{``jotta $G$ olisi abelin, on välttämätöntä ja riittävää, että \ldots''}
+    \item \bad{``$G$ ma żadną grupę''} (``$G$ has no group'' without its ``no''):
+          \ok{``nie ma żadnej grupy''}.
+    \item \bad{\texttt{\$n \$:n on pariton, niin\$ n \$}}: an inflected formula lost its closing
+          dollar, in the unlexer. \ok{\texttt{\$n\$:n}}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 75: Bullet lists --- the idea}
+  \commit{34a69c7}, \commit{ed3499f} (3 Dec)
+  \prompt{If a judgement has many hypotheses combined with `and', it becomes unclear to read \ldots\ Start
+  by finding some examples in Mathlib and Riemann, show them as they are now, and suggest how they
+  could look \ldots}
+  \begin{itemize}\footnotesize
+    \item[] \bad{``Let $c, d \in Y$ such that $a \leq b$, if and only if $c \leq d$ and $b \leq a$, if and
+          only if $d \leq c$.''}
+  \end{itemize}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \footnotesize Let $c, d \in Y$. Assume that
+      \begin{itemize}\footnotesize
+        \item $a \leq b$, if and only if $c \leq d$.
+        \item $b \leq a$, if and only if $d \leq c$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \footnotesize $m + n$ is even, if and only if the following are equivalent:
+      \begin{itemize}\footnotesize
+        \item $m$ is odd.
+        \item $n$ is odd.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.5em}
+  \small Two hypotheses were ambiguous; three short ones (``$p$ is prime, $p \neq 2$ and $p \neq 3$'') were
+  fine. So the trigger is not a number only.
+\end{frame}
+
+\begin{frame}{Task 75: Bullet lists --- the grammar}
+  \prompt{Base\ldots\ and Cons\ldots\ in GF are reserved for list categories. They could be used if we had
+  cats PropItem and [PropItem] \{2\}.}
+  \begin{itemize}\small
+    \item \texttt{ItemsHypo}, \texttt{AllItemsProp}, \texttt{SomeItemsProp}, \texttt{EquivalentItemsProp}, in
+          all seven languages, with semantics: \ok{each bullet is an ``assume that'' of its own}.
+    \item ``The following are equivalent'' is $P \leftrightarrow Q$ and $Q \leftrightarrow R$, never Lean's
+          nested \bad{$P \leftrightarrow (Q \leftrightarrow R)$}.
+    \item When to use a list is NLG's choice: \texttt{-bullet-lists}, off by default.
+    \item Mathlib: 556 of 9,088 statements have a list. A whole book on the generalized Riemann
+          hypothesis: 3,160 of 11,708, \bad{nearly twice the estimate}, which had left out type classes.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 76: The Finnish genitive}
+  \commit{572693c} (3 Dec)
+  \begin{itemize}\small
+    \item \bad{``seuraaja $n$:n''} (``successor of $n$''), \bad{``jokainen alkio $x$:n''}: the genitive goes
+          before the noun.
+  \end{itemize}
+  \prompt{There is an RGL function for that. GrammarFin.PossNP}
+  \begin{itemize}\small
+    \item About 30 rules of the functors attached complements with \texttt{mkCN} and \texttt{mkAdv}. They now
+          call \texttt{Utilities.complCN}, which only Finnish overrides, with \texttt{PossNP}.
+    \item \ok{``$n$:n seuraaja on pariton''}, \ok{``$x$:n logaritmi $y$:n kannassa''}, and on the way
+          \bad{``$y$:n kuin yhtä suuri''} $\to$ \ok{``yhtä suuri kuin $y$''}.
+    \item The other six languages: 371 phrases compared, \ok{none changed}. The first comparison also said
+          ``none changed'', because \bad{the build had failed} and it compared old with old.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 77: French corrected}
+  \commit{7c15d70}, \commit{25ea70a}, \commit{10e57ee} (4 Dec)
+  \prompt{It says `supposons' in judgements but `suppose' in proof steps. It should say `supposons'
+  everywhere. I think this is an easy fix. But do you see other fixes needed?}
+  \begin{itemize}\small
+    \item \bad{``suppose''} came mostly from the new bullet lists: Claude's own mistake of the day before.
+    \item A survey of 9,088 statements and 27,740 proof lines, errors counted:
+          \bad{``si et seulement si il''} 585 times, \bad{``Soit $a, b \in X$ tel que''} 1,367 times.
+    \item \ok{``s'il''}, \ok{``qu'il''}, \ok{``au successeur''}, \ok{``Soient $a, b \in X$ tels que \ldots\ soit''},
+          \ok{``il n'existe aucun''}, \ok{``une fonction $f$ telle que''}, \ok{``entier naturel''}.
+    \item Open: ``$f$ est injectif'' for a function, which the grammar does not know to be feminine.
   \end{itemize}
 \end{frame}
 
@@ -2647,6 +2831,27 @@ example/           divisibility.tex, formalized
         \item What counts as the same: ``and'' as fields, ``both'' as one.
         \item Which slides, which paper, which results where.
         \item Reviewing the Czech words.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{What the language tasks added}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \ok{\textbf{Worked well}}
+      \begin{itemize}\small
+        \item Examples and counts before a new grammar rule.
+        \item Comparing every other language with its old output after a change for one.
+        \item Reading a random sample: what a search for known errors does not find.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \bad{\textbf{Needed a human}}
+      \begin{itemize}\small
+        \item Native ears: the genitive, ``si il'', ``supposons''.
+        \item GF's conventions, and the RGL function that was already there.
+        \item Cleaner design: one more rule instead of a special case.
       \end{itemize}
     \end{column}
   \end{columns}
