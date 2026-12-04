@@ -3,10 +3,7 @@
 These scripts translate the statements, definitions and tactic proofs of a
 Rocq file to Informath's Dedukti dialect and read them with Informath: in
 English, as formulas, and as proof texts. They do for Rocq what
-mathlib-informath's `Export.lean` does for Lean. They were written for Jan
-von Plato's articles on Gödel's independence proofs (the repository
-[kg-heritage](https://github.com/aarneranta/kg-heritage), projects `kgah` and
-`kgb`), and are kept here for any Rocq project.
+mathlib-informath's `Export.lean` does for Lean. 
 
 ## Use
 
