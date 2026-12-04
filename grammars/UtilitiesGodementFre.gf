@@ -1,5 +1,5 @@
 instance UtilitiesGodementFre of UtilitiesGodement =
-  open SyntaxFre, ParadigmsFre, (I=IrregFre), (X=ExtraFre), (Mk=MakeStructuralFre), SymbolFre, Prelude in {
+  open PhonoFre, SyntaxFre, ParadigmsFre, (I=IrregFre), (X=ExtraFre), (Mk=MakeStructuralFre), SymbolFre, Prelude in {
 
 -- written by Claude, to be reviewed: the French of UtilitiesGodementEng,
 -- in the words of Godement's Cours d'algèbre
@@ -9,7 +9,7 @@ oper
   call_V2 = mkV2 (mkV "appeler") ;
   defineG_V2 = mkV2 (mkV "définir") ;
   denote_V2 = mkV2 (mkV "désigner") ;
-  endow_V2 = mkV2 (mkV "munir") (mkPrep "de") ;
+  endow_V2 = mkV2 (mkV "munir") genitive ;
   by_definition_AdV = mkAdV "par définition" ;
   resp_Str = "resp" ++ "." ;
   or_Str = "ou" ;
@@ -24,7 +24,7 @@ oper
   form_N = mkN "forme" feminine ;
   numberG_N = mkN "nombre" masculine ;
   whereG_Subj = Mk.mkSubj "où" ;
-  whenever_Subj = Mk.mkSubj "chaque fois que" ;
+  whenever_Subj = Mk.mkSubj ("chaque fois" ++ elisQue) ;
   given_Prep = mkPrep "étant donné" ;
   so_is_Str = "il en est de même de" ;
   exactly_AdN = lin AdN {s = "exactement"} ;

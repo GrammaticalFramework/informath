@@ -10,6 +10,7 @@ open
   (I=IrregFre),
   (E=ExtendFre),
   (Mk=MakeStructuralFre),
+  (Ph=PhonoFre),
   GrammarFre,
   Formal,
   Prelude
@@ -37,7 +38,16 @@ oper
   strA : Str -> A = mkA ;
   strV : Str -> V = mkV ;
   strPN : Str -> PN = mkPN ;
-  strPrep : Str -> Prep = mkPrep ;
+  strPrep : Str -> Prep = \s -> case s of {  -- contracted: au, aux, du, des
+    "à" => mkPrep "" dative ;
+    "de" => mkPrep "" genitive ;
+    x + " à" => mkPrep x dative ;
+    x + " de" => mkPrep x genitive ;
+    _ => mkPrep s
+    } ;
+  -- "que" and "si" before a proposition: "qu'il existe", "s'il existe"
+  que_Str : Str = Ph.elisQue ;
+  si_Str : Str = Ph.elisSi ;
 
   define_V2 : V2 = mkV2 (mkV "définir") ;
   assume_VS : VS = mkVS (mkV "supposer") ;
@@ -47,17 +57,17 @@ oper
   contradiction_N : N = mkN "contradiction" ;
   then_Adv : Adv = ParadigmsFre.mkAdv "alors" ;
   thenText_Adv : Adv = ParadigmsFre.mkAdv "alors" ;
-  such_that_Subj : Subj = Mk.mkSubjSubj "tel que" ; -----
+  such_that_Subj : Subj = Mk.mkSubjSubj ("tel" ++ que_Str) ; -----
   such_A : A = mkA "tel" ;
   -- "such" as an AP with a "that" clause, agreeing with the CN
   suchThatCN : CN -> S -> CN = \cn, s ->
     mkCN (AdvAP (mkAP such_A) (S.mkAdv that_Subj s)) cn ;
   weNP : NP = we_NP ;
-  assumeUtt : VP -> Utt = \vp -> mkUtt (mkImp vp) ;
+  assumeUtt : VP -> Utt = \vp -> lets_Utt vp ;  -- "supposons que"
   ArgKindNP : Type = NP ;
   toArgKindNP : NP -> ArgKindNP = \np -> np ;
   fromArgKindNP : ArgKindNP -> NP = \np -> np ;
-  applied_to_Prep : Prep = mkPrep "appliqué à" ; ----
+  applied_to_Prep : Prep = mkPrep "appliqué" dative ;
   defined_as_Prep : Prep = mkPrep "défini comme" ; ----
   function_N : N = mkN "fonction" ;
   predicate_N : N = mkN "prédicat" ;
@@ -76,7 +86,7 @@ oper
   combinaison_N = mkN "combinaison" feminine ;
   proposition_N = mkN "proposition" ;
   
-  iff_Subj : Subj = Mk.mkSubj "si et seulement si" ;
+  iff_Subj : Subj = Mk.mkSubj ("si et seulement" ++ si_Str) ;
   commaConj : Conj = Mk.mkConj "," ;
 
   by_cases_Str = "par des cas" ;
@@ -105,7 +115,7 @@ oper
   following_conditions_CN : CN = mkCN (mkA "suivant") (mkN "condition" feminine) ;
 
   imply_V2 : V2 = mkV2 (mkV "impliquer") ;
-  only_if_Subj : Subj = Mk.mkSubj "seulement si" ;
+  only_if_Subj : Subj = Mk.mkSubj ("seulement" ++ si_Str) ;
 
 {-
   number_Noun = mkCN (mkN "tal" "tal") ;

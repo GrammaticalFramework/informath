@@ -15,9 +15,6 @@ lin
   -- "que" with the indicative, elided before a vowel: that_Subj would take the subjunctive
   GoalHyposUnit hypos prop = prefixText ("pour démontrer" ++ que_Str ++ (mkUtt (topProp prop)).s ++ ",") hypos.text ;
 
-oper
-  que_Str : Str = pre {"que" ; ("qu'" ++ Predef.BIND) / strs {"a" ; "à" ; "e" ; "é" ; "è" ; "i" ; "o" ; "u" ; "h"}} ;
-
 lin
   ConclusionUnit prop = mkText (topProp prop) ;
 
@@ -37,7 +34,7 @@ lin
   IdentExpAssumption exp ident =
     mkText (Grammar.ImpP3 (latexNP (mkSymb ident)) (mkVP exp)) ; 
   PropAssumption prop label =
-    ccText (prefixText "supposons que" (propText prop)) (strText ("(" ++ (mkUtt label.np).s ++ ")")) ;
+    ccText (prefixText ("supposons" ++ que_Str) (propText prop)) (strText ("(" ++ (mkUtt label.np).s ++ ")")) ;
 
   PropConclusion hence prop =
     prefixText hence.s (propText prop) ;
@@ -52,13 +49,13 @@ lin
   HencePropConclusion hence prop =
     ccText (strText (hence.s ++ ",")) (propText prop) ;
   FollowsPropConclusion prop =
-    prefixText "il s'ensuit que" (propText prop) ;
+    prefixText ("il s'ensuit" ++ que_Str) (propText prop) ;
   ObviousConclusion = strText "il est évident ." ;
     
   FirstVerifyGoal prop =
-    prefixText "d'abord vérifier que" (mkText (topProp prop)) ;
+    prefixText ("d'abord vérifier" ++ que_Str) (mkText (topProp prop)) ;
   EnoughGoal prop = 
-    prefixText "il suffit de montrer que" (propText prop) ;
+    prefixText ("il suffit de montrer" ++ que_Str) (propText prop) ;
   ConclusionLabelUnit prop label =
     ccText (propInText prop) (strText ((mkUtt label.np).s ++ ".")) ;
   LabelPropLabelConclusion by prop label =
@@ -67,23 +64,23 @@ lin
     ccText (strText "comme") (commaText (propInText a)) (strText ("par" ++ (mkUtt label.np).s ++ ",")) (propText b) ;
   SinceLabelEnoughGoal a label b =
     ccText (strText "comme") (commaText (propInText a)) (strText ("par" ++ (mkUtt label.np).s ++ ","))
-      (prefixText "il suffit de montrer que" (propText b)) ;
+      (prefixText ("il suffit de montrer" ++ que_Str) (propText b)) ;
   HaveIndeedGoal prop =
     ccText (propInText prop) (strText ". en effet :") ;
   HaveIndeedLabelGoal prop label =
     ccText (propInText prop) (strText ((mkUtt label.np).s ++ ". en effet :")) ;
   LabelEnoughGoal label prop =
     ccText (strText ("par" ++ (mkUtt label.np).s ++ ","))
-      (prefixText "il suffit de montrer que" (propText prop)) ;
+      (prefixText ("il suffit de montrer" ++ que_Str) (propText prop)) ;
   SinceGoal prop goal =
     ccText (strText "comme") (commaText (propInText prop))
-      (prefixText "il suffit de montrer que" (propText goal)) ;
+      (prefixText ("il suffit de montrer" ++ que_Str) (propText goal)) ;
   InductionGoal =
     strText "par récurrence :" ;
   CasesGoal =
     strText "par cas :" ;
   CaseGoal A h =
-      ccText (prefixText "\\item supposons que" (propText A)) (strText ("(" ++ h ++ ")")) ;
+      ccText (prefixText ("\\item supposons" ++ que_Str) (propText A)) (strText ("(" ++ h ++ ")")) ;
 
   noHence = P.mkAdv "" ;
   henceHence = P.mkAdv "donc" ;
@@ -93,7 +90,7 @@ lin
   afortioriHence = P.mkAdv "a fortiori" ;
   inParticularHence = P.mkAdv "en particulier" ;
   inBothCasesHence = P.mkAdv "dans les deux cas" ;
-  weConcludeHence = P.mkAdv "nous concluons que" ;
+  weConcludeHence = P.mkAdv ("nous concluons" ++ que_Str) ;
   byDefinitionHence = P.mkAdv "par définition" ;
   byRewritingHence = P.mkAdv "par réécriture" ;
   bySimplificationHence = P.mkAdv "par simplification" ;
@@ -111,7 +108,7 @@ lin
   NumberCasesGoal n =
     strText ("nous avons" ++ (SyntaxFre.mkUtt (SyntaxFre.mkNP (SyntaxFre.mkDet n) case_N)).s ++ ":") ;
   NumberCaseGoal n A =
-    prefixText ((SyntaxFre.mkAdv in_Prep (SyntaxFre.mkNP (SyntaxFre.mkDet the_Quant (SyntaxFre.mkOrd n)) case_N)).s ++ "," ++ "supposons que") (propText A) ;
+    prefixText ((SyntaxFre.mkAdv in_Prep (SyntaxFre.mkNP (SyntaxFre.mkDet the_Quant (SyntaxFre.mkOrd n)) case_N)).s ++ "," ++ ("supposons" ++ que_Str)) (propText A) ;
   one_CaseNumber = mkNumeral "1" ;
   two_CaseNumber = mkNumeral "2" ;
   three_CaseNumber = mkNumeral "3" ;

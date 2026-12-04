@@ -1,7 +1,7 @@
 concrete MathExtensionsFre of MathExtensions =
   CategoriesFre,
   TermsLatex **
-  MathExtensionsFunctor  - [AllKindExp, AllIdentsKindExp, AllKindQuant, BothAndProp, EitherOrProp, FunExpKind]
+  MathExtensionsFunctor  - [AllKindExp, AllIdentsKindExp, AllKindQuant, BothAndProp, EitherOrProp, BothAndAdj, EitherOrAdj, BothAndExp, EitherOrExp, FunExpKind]
 
   with
     (Syntax = SyntaxFre),
@@ -24,8 +24,18 @@ lin
 
   -- "à la fois A et B", "soit A , soit B": the RGL's "et A et B", "ou A ou B"
   -- are rare in mathematical French
-  BothAndProp x y = simpleProp (mkS (lin Conj {s1 = "à la fois" ; s2 = "et" ; n = plural}) x.s y.s) ;
-  EitherOrProp x y = simpleProp (mkS (lin Conj {s1 = "soit" ; s2 = "," ++ "soit" ; n = singular}) x.s y.s) ;
+  BothAndProp x y = simpleProp (mkS both_and_Conj x.s y.s) ;
+  EitherOrProp x y = simpleProp (mkS either_or_Conj x.s y.s) ;
+  BothAndAdj x y = mkAP both_and_Conj x y ;
+  EitherOrAdj x y = mkAP either_or_Conj x y ;
+  BothAndExp x y = mkNP both_and_Conj x y ;
+  EitherOrExp x y = mkNP either_or_Conj x y ;
+
+oper
+  both_and_Conj : Conj = lin Conj {s1 = "à la fois" ; s2 = "et" ; n = plural} ;
+  either_or_Conj : Conj = lin Conj {s1 = "soit" ; s2 = "," ++ "soit" ; n = singular} ;
+
+lin
 
   -- "une fonction de A dans B", as French mathematics says it, not "de A à B"
   FunExpKind a b = {
