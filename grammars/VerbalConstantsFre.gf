@@ -17,7 +17,7 @@ lin digit_Noun = mkNoun (mkN "chiffra" masculine) ;
 
 lin boolean_Noun = mkNoun (mkCN (mkA "booléen") (mkN "valeur" feminine)) ;
 
-lin natural_Noun = mkNoun (mkA "naturel") nombre_N ;
+lin natural_Noun = mkNoun (mkA "naturel") (mkN "entier" masculine) ;
 
 lin rational_Noun = mkNoun (mkA "rationnel") nombre_N ;
 lin real_Noun = mkNoun (mkA "réel") nombre_N ;
@@ -56,7 +56,7 @@ lin square_root_Fun = mkFun (mkCN (mkA "carré") (mkN "racine")) ;
 lin successor_Fun = mkFun (mkN "successeur") ;
 lin absolute_value_Fun = mkFun (mkCN (mkA "absolu") (mkN "valeur" feminine)) ;
 lin factorial_Fun = mkFun (mkN "factorielle") ;
-lin gcd_FunC = mkFunC "plus grand" "commun" "diviseur" ; ---- should be in this order
+lin gcd_FunC = mkFunC (mkN "plus grand commun diviseur" "plus grands communs diviseurs" masculine) ;
 
 
 

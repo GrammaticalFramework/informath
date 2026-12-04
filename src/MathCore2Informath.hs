@@ -104,7 +104,7 @@ letDeclared t = case t of
   declared :: GHypo -> [GHypo]
   declared h = case h of
     GSuchThatHypo (GListIdent xs) prop (GExpKind (GTermExp term)) ->
-      [GLetFormulaSuchThatHypo (GElemFormula (GListTerm [GIdentTerm x | x <- xs]) term) (letDeclared prop)]
+      [GLetDeclarationSuchThatHypo (GElemDeclaration (GListTerm [GIdentTerm x | x <- xs]) term) (letDeclared prop)]
     _ -> [letDeclared h]
 
 -- | Propositions that would be hard to read with "and", "or" or a nested "if

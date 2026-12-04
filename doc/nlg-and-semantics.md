@@ -228,7 +228,7 @@ aggregateHypos, on the list of hypotheses, in this order:
 ### 12'. letDeclared (the default output)
 
     VarsHypo xs (ExpKind (TermExp s))            ==>  LetDeclarationHypo (ElemDeclaration xs s)
-    SuchThatHypo xs p (ExpKind (TermExp s))      ==>  LetFormulaSuchThatHypo (ElemFormula xs s) p
+    SuchThatHypo xs p (ExpKind (TermExp s))      ==>  LetDeclarationSuchThatHypo (ElemDeclaration xs s) p
 
 ### 12''. bulletLists (with -bullet-lists, before letDeclared)
 
@@ -361,6 +361,7 @@ Judgements and hypotheses:
                                          ==>  VarsHypo [x] (ExpKind (TermExp s))    | f* = x ∈ s as an equation
                                          ==>  PropHypo (FormulaProp f*)
     LetDeclarationHypo d                 ==>  VarsHypo xs (ExpKind (TermExp s))     | d* = ElemDeclaration xs s
+    LetDeclarationSuchThatHypo d p       ==>  SuchThatHypo xs p k*                     | (LetDeclarationHypo d)* = VarsHypo xs k
     LetFormulaSuchThatHypo f p           ==>  SuchThatHypo xs p (ExpKind (TermExp s))*   | f* = ElemFormula xs s
 
 Propositions:

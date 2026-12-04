@@ -185,6 +185,9 @@ sem env t = case t of
   GDeclarationProp decl -> declarationProp (sem env decl)
   GThereIsDeclarationProp _ decl -> declarationProp (sem env decl)
   -- "let $x, y \\in A$ such that P", as MathCore2Informath generates it
+  GLetDeclarationSuchThatHypo decl prop -> case sem env (GLetDeclarationHypo decl) of
+    GVarsHypo xs kind -> sem env (GSuchThatHypo xs prop kind)
+    _ -> GLetDeclarationSuchThatHypo (sem env decl) (sem env prop)
   GLetFormulaSuchThatHypo formula prop -> case (sem env formula) of
     GElemFormula (GListTerm terms) term | length xs == length terms ->
       sem env (GSuchThatHypo (GListIdent xs) prop (GExpKind (GTermExp term)))

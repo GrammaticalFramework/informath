@@ -1,7 +1,8 @@
 concrete MathExtensionsFre of MathExtensions =
   CategoriesFre,
   TermsLatex **
-  MathExtensionsFunctor  - [AllKindExp, AllIdentsKindExp, AllKindQuant, BothAndProp, EitherOrProp, BothAndAdj, EitherOrAdj, BothAndExp, EitherOrExp, FunExpKind]
+  MathExtensionsFunctor  - [AllKindExp, AllIdentsKindExp, AllKindQuant, BothAndProp, EitherOrProp, BothAndAdj, EitherOrAdj, BothAndExp, EitherOrExp, FunExpKind,
+    LetDeclarationSuchThatHypo]
 
   with
     (Syntax = SyntaxFre),
@@ -12,6 +13,7 @@ concrete MathExtensionsFre of MathExtensions =
   ** open
     ParadigmsFre,
     (S=SyntaxFre),
+    (Mk=MakeStructuralFre),
     UtilitiesFre,
     Formal,
     Prelude
@@ -36,6 +38,12 @@ oper
   either_or_Conj : Conj = lin Conj {s1 = "soit" ; s2 = "," ++ "soit" ; n = singular} ;
 
 lin
+
+  -- "soient $a , b \in X$ tels que", with the subjunctive
+  LetDeclarationSuchThatHypo decl prop =
+    let tel : Str = case decl.isPl of {True => "tels" ; False => "tel"} in
+    lin Utt {s = let_Str ! decl.isPl ++ "$" ++ decl.s ++ "$" ++
+                 (S.mkAdv (Mk.mkSubjSubj (tel ++ que_Str)) (partProp prop)).s} ;
 
   -- "une fonction de A dans B", as French mathematics says it, not "de A à B"
   FunExpKind a b = {
