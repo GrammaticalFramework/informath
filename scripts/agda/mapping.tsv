@@ -1,0 +1,31 @@
+# Agda constant -> Informath base constant (share/baseconstants.dk), for the
+# logic of prelude/Informath/Logic.agda: applied to the explicit arguments of
+# the Agda constant, or to all of them with "all" in the third column (the
+# rules of share/nd.dk take the propositions as well as the proofs).
+Informath.Logic.⊥	false
+Informath.Logic._∧_	and
+Informath.Logic._∨_	or
+Informath.Logic._⇔_	iff
+Informath.Logic.¬_	not
+Informath.Logic.Exists	exists
+Informath.Logic._≡_	Eqt	all
+Informath.Logic._≤_	Leq
+Informath.Logic._<_	Lt
+Informath.Logic.falseE	falseE	all
+Informath.Logic.andI	andI	all
+Informath.Logic.andEl	andEl	all
+Informath.Logic.andEr	andEr	all
+Informath.Logic.orIl	orIl	all
+Informath.Logic.orIr	orIr	all
+Informath.Logic.orE	orE	all
+Informath.Logic.existsI	existsI	all
+Informath.Logic.existsE	existsE	all
+Informath.Logic.iffI	iffI	all
+Informath.Logic.iffEl	iffEl	all
+Informath.Logic.iffEr	iffEr	all
+Agda.Builtin.Nat.Nat	Nat
+Agda.Builtin.Nat.Nat.zero	0
+Agda.Builtin.Nat.Nat.suc	succ
+Agda.Builtin.Nat._+_	plus
+Agda.Builtin.Nat._*_	times
+Agda.Builtin.Nat._-_	minus

@@ -77,6 +77,46 @@ The comments of the source that name its numbered items (`-- Definition
 5.1.1`) and sections (`-- Section 5.2 ...`) are kept in `out/<M>.json`, so
 that a project can put each definition under the item of its text.
 
+## The logic of Informath: propositions, structures and proof terms
+
+A development written in the book's own logic rather than in type theory
+opens Informath's prelude, `prelude/Informath/Logic.agda` (the library
+`prelude/informath.agda-lib`, with `--prop`): the propositions are Agda's
+`Prop`; the connectives `∧ ∨ ⇔ ¬ ⊥`, `∃[ x ∈ A ] P` and `_≡_` are
+postulated, and so are the rules of natural deduction of `share/nd.dk`
+(`andI`, `andEl`, `orE`, `existsE`, `iffI`, ...), with the propositions
+implicit; `raa`, `em`, `refl`, `sym`, `trans`, `cong`, `subst` and `natInd`
+are there too. When the prelude is among the modules' imports, the export is
+in this logic (the Godement project's `agda/` is written so):
+
+* `mapping.tsv` maps the prelude to Informath's base constants (`_∧_` is
+  `and`, `_≡_` is `Eqt A`, `andI` is `andI A B a b`, with all its arguments)
+  and `Agda.Builtin.Nat` to `Nat`, `succ`, `plus`, ...; a project adds its
+  own with `MAPPING = '<file>'` in `config.py`;
+* an element of a proposition is a `Proof`; a function type into a
+  proposition is `if A B` or `forall A (x => B)`, and `A → ⊥` is `not A`;
+* a theorem (a function into a proposition) is declared in `out/<M>.dk` and
+  its proof term, whatever its shape, goes to `out/<M>-proofs.dk`, which
+  `../rocq/rocq-index.py` reads as a proof text with the rules of `nd.dk`
+  and the rest of the prelude as its base (`out/eliminators.dk`); the
+  variables of the λs of a proof are made distinct;
+* a record is an Informath structure (`RECORDS_AS_STRUCTURES`, as for Rocq
+  and Lean): `R : Structure` (with its parameters, `Str Ring -> Structure`),
+  its constructor into `Str R` with the arguments named by
+  `FIELD_VARIABLES`, its fields by their own names; the parameters that
+  Agda leaves out of a projection (`scalarMul M`, `M : LeftModule K`) are
+  found from the type of the projected term;
+* the comment before a declaration is its tag, with `PENDING:` and `AXIOM:`
+  notes split off, and a theorem's source is split into its statement and
+  its clauses (`proofSource`); `HIDE_IMPLICIT = False` writes no `#HIDE`, for
+  a symbol table whose `#k` count all the arguments.
+
+Informath's proof texts unfold a defined proposition where a proof term uses
+it as an implication or a universal statement (`λ x hx → ...` proving
+`subset X Y`, a hypothesis `h : subset X Y` applied to `x` and `hx`), and
+keep the arguments of a rule beyond its type's hypotheses (`andEr c a`,
+where the right part of c is a negation).
+
 ## Limits
 
 * The Dedukti is for reading, not for checking: a constructor's

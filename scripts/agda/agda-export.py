@@ -39,6 +39,25 @@ VARIABLE_NAMES = project.get('VARIABLE_NAMES', {})
 # a definition belongs to the last one above it in its section
 ITEM = re.compile(r'--\s*(Definition|Lemma|Proposition|Theorem|Corollary|Remark|Example|Exercise|Construction)'
                   r'\s+(\d+(?:\.\d+)*\.?)')
+# records as Informath structures (R : Structure, mkR : ... -> Str R, the
+# fields by their own names), with the constructor's arguments named as the
+# book names them (FIELD_VARIABLES: field -> variable); by default in the
+# logic of Informath (prelude/Informath/Logic.agda)
+RECORDS_AS_STRUCTURES = project.get('RECORDS_AS_STRUCTURES', None)
+FIELD_VARIABLES = project.get('FIELD_VARIABLES', {})
+# out/<M>-hide.dkgf: the implicit arguments hidden in the readings (False:
+# the project's symbol table counts all the arguments, as for Lean and Rocq)
+HIDE = project.get('HIDE_IMPLICIT', True)
+# Agda constants -> Informath's base constants (mapping.tsv), and the project's
+MAPPING = {}
+for _f in [os.path.join(HERE, 'mapping.tsv')] + ([os.path.join(project.DIR, project.get('MAPPING', ''))]
+                                                 if project.get('MAPPING', '') else []):
+    for _l in open(_f):
+        _p = _l.rstrip('\n').split('\t')
+        if _l.startswith('#') or len(_p) < 2:
+            continue
+        MAPPING[_p[0]] = (_p[1], len(_p) > 2 and _p[2] == 'all')
+
 # generated definitions (with-functions, pattern lambdas), not shown
 GENERATED = re.compile(r'\.(with-\d+|-\d+|\.extendedlambda\d*|\.absurdlambda)|\.(extendedlambda|absurdlambda)\d*$')
 
@@ -133,8 +152,23 @@ def clause_ctx(tr, clause):
     ctx = {}
     for x, t in clause['tel']:
         v = tr.var(x, ctx)
+        tr.declare(v, t)
         ctx[v] = 'level' if tr.is_level_type(t) else ('type' if tr.is_kind(t) else 'elem')
     return ctx
+
+
+def translator(env, names, propositions=()):
+    """The translator of the export, with the mapping and the structures."""
+    tr = Translator(env, names, propositions, VARIABLE_NAMES)
+    tr.mapping = {q: m for q, m in MAPPING.items()}
+    if structures_on(tr):
+        tr.records = {q: d.get('pars', 0) for q, d in env.items()
+                      if d['kind'] == 'record' and not q.startswith('Agda.') and not q.startswith('Informath.')}
+    return tr
+
+
+def structures_on(tr):
+    return tr.logic if RECORDS_AS_STRUCTURES is None else RECORDS_AS_STRUCTURES
 
 
 def pattern_vars(p):
@@ -171,7 +205,8 @@ def function(tr, d, dn, ty, env=None, proofs=None):
     cs = [complete(c) for c in d.get('clauses', []) if c.get('body') is not None]
     # a theorem (its type a proposition): its proof term, for the proof texts,
     # in out/<M>-proofs.dk; the module has its statement
-    if proofs is not None and ty.rstrip().split(' -> ')[-1].startswith('Proof') and cs:
+    if proofs is not None and (ty.rstrip().split(' -> ')[-1].startswith('Proof')
+                               or result_of(ty).startswith('Proof')) and cs:
         c = cs[0]
         if len(cs) == 1 and all(p[1][0] == 'var' for p in c['pats']):
             ctx = clause_ctx(tr, c)
@@ -207,21 +242,70 @@ def function(tr, d, dn, ty, env=None, proofs=None):
     return 'def %s : %s.\n%s.' % (dn, ty, '\n'.join(rules))
 
 
+def result_of(ty):
+    """The result of a Dedukti declaration type, after its top-level arrows."""
+    depth, last = 0, 0
+    i = 0
+    while i < len(ty):
+        c = ty[i]
+        depth += c == '('
+        depth -= c == ')'
+        if depth == 0 and ty.startswith(' -> ', i):
+            last = i + 4
+        i += 1
+    return ty[last:]
+
+
+def structure_block(tr, d, dn, env, names):
+    """A record as an Informath structure, as rocq-export.py and
+    lean-export.py -project export them: its kind (R : Str Ring -> Structure,
+    the parameters without names), its constructor into Str R with the
+    arguments named by FIELD_VARIABLES, and its fields by their own names."""
+    ty, _, _ = tr.decl_type(d['type'])
+    parts = []
+    depth, start = 0, 0
+    kind = re.sub(r"\(([\w']+) : ((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\) -> ", r'\2 -> ', ty)
+    kind = re.sub(r'(Set|UU)$', 'Structure', kind)
+    lines = ['%s : %s.' % (dn, kind)]
+    cd = env.get(d.get('constructor'))
+    fields = [names(f) for f in d.get('fields', [])]
+    cn = names(d['constructor'])
+    if cd:
+        tr.declaring = short(d['constructor'])
+        cty, _, _ = tr.decl_type(cd['type'])
+        for f in fields:
+            if f in FIELD_VARIABLES:
+                cty = re.sub(r"(?<![\w'])%s(?![\w'])" % re.escape(f), lambda _: FIELD_VARIABLES[f], cty)
+        lines.append('%s : %s.' % (cn, cty))
+    for f in d.get('fields', []):
+        fd = env.get(f)
+        if fd:
+            tr.declaring = short(f)
+            fty, _, _ = tr.decl_type(fd['type'])
+            lines.append('%s : %s.' % (names(f), fty))
+    return '\n'.join(lines), cn, fields
+
+
 def export(module, env, defs, names, propositions=()):
-    tr = Translator(env, names, propositions, VARIABLE_NAMES)
+    tr = translator(env, names, propositions)
     info = source_info(module, defs)
     decls, blocks, hides, proofs = [], [], [], []
     shown = [d for d in defs if not is_generated(d) and d['kind'] != 'constructor']
+    # the fields of the structures are in the blocks of their structures
+    if tr.records:
+        fields = {f for d in defs if d['name'] in tr.records for f in d.get('fields', [])}
+        shown = [d for d in shown if d['name'] not in fields]
     for d in sorted(shown, key=lambda d: d['line']):
         dn = names(d['name'])
         tr.declaring = short(d['name'])
+        tr.lambda_vars = set()
         try:
             ty, hidden, _ = tr.decl_type(d['type'])
             if hidden:
                 hides.append('#HIDE %s %s' % (dn, ' '.join(map(str, hidden))))
             k = d['kind']
             if k == 'function':
-                block = function(tr, d, dn, ty, env, proofs if propositions else None)
+                block = function(tr, d, dn, ty, env, proofs if propositions or tr.logic else None)
                 if block.endswith('.') and ':=' not in block and '-->' not in block and \
                         (proofs and proofs[-1].startswith('def %s :' % dn)):
                     block = block   # the statement; the proof is in out/<M>-proofs.dk
@@ -233,6 +317,11 @@ def export(module, env, defs, names, propositions=()):
                              info.get(d['name'], {}).get('item', ''))
                 if m:
                     kind = m.group(1).lower()
+                if tr.logic:
+                    kind = 'theorem' if result_of(ty).startswith('Proof') else 'definition'
+            elif k == 'record' and tr.records:
+                block, cn, fnames = structure_block(tr, d, dn, env, names)
+                kind = 'structure'
             elif k in ('data', 'record'):
                 lines = ['%s : %s.' % (dn, ty)]
                 cons = d.get('constructors') or [d.get('constructor')]
@@ -257,12 +346,37 @@ def export(module, env, defs, names, propositions=()):
         blocks.append('(; //AGDA:%s ;)\n%s' % (short(d['name']), block))
         entry = dict({'coq': short(d['name']), 'agda': d['name'], 'dk': dn, 'kind': kind,
                       'line': d['line'], 'dedukti': block}, **info.get(d['name'], {}))
+        if kind == 'structure' and tr.records:
+            entry['constructor'], entry['fields'] = cn, fnames
+        if tr.logic:
+            logic_entry(entry, d)
         if proofs and proofs[-1].startswith('def %s :' % dn):
             entry['proofTerm'] = proofs[-1]
             if dn in INDUCTION_ON:
                 entry['inductionOn'] = INDUCTION_ON[dn]
         decls.append(entry)
     return decls, blocks, hides, proofs
+
+
+def logic_entry(entry, d):
+    """In the logic of Informath, as lean-export.py has its declarations:
+    the comment before it is its tag, without the PENDING and AXIOM notes
+    (which are the entry's 'note'); a theorem's source is its statement, and
+    its clauses are its proofSource."""
+    c = entry.get('comment', '')
+    m = re.search(r'\b(PENDING|AXIOM):', c)
+    if m:
+        entry['note'] = c[m.start():]
+        entry['comment'] = c[:m.start()].strip()
+    src = entry.get('source', '')
+    if entry['kind'] == 'theorem':
+        name = short(d['name'])
+        ls = src.split('\n')
+        for i, l in enumerate(ls):
+            if i > 0 and (l.startswith(name + ' ') or l.startswith(name + '=')) and not l.startswith(name + ' :'):
+                entry['source'] = '\n'.join(ls[:i]).rstrip()
+                entry['proofSource'] = '\n'.join(ls[i:])
+                break
 
 
 def hidden_positions(env, names):
@@ -390,7 +504,10 @@ def main():
     for m in MODULES:
         run_backend(m)
     env, order = load_all()
-    names = Names()
+    names = Names(logic=any(q.startswith('Informath.Logic.') for q in env))
+    # the constants of the mapping are Informath's base constants
+    for q, (b, _) in MAPPING.items():
+        names.dk[q] = b
     # names are given in the order of the modules, so that they are stable
     for mod in sorted(order):
         for d in order[mod]:
@@ -405,9 +522,8 @@ def main():
     for m in MODULES:
         # the statements as Rijke states them: an identification is an element
         # of an identity type, named (p : x = y), for the readings
-        decls, blocks, hides, _ = export(m, env, order.get(m, []), names)
-        hides = [h for h in hides if h.split()[1] not in entries]
-        proofs = []
+        decls, blocks, hides, proofs = export(m, env, order.get(m, []), names)
+        hides = [h for h in hides if h.split()[1] not in entries] if HIDE else []
         if PROPOSITIONS:
             # the Curry-Howard reading of the PROPOSITIONS (Proof (Id A x y)), for
             # the proof texts: the statements (out/<M>-prop.dk) and the proof terms
@@ -430,6 +546,27 @@ def main():
             '# %s: the implicit arguments, hidden in the readings (agda-export.py)\n' % m + '\n'.join(hides) + '\n')
         print('%s: %d declarations, %d proof terms -> %s.dk, .json, -hide.dkgf, -proofs.dk'
               % (m, len(decls), len(proofs), os.path.join(OUT, m)))
+    # in the logic of Informath: the rules of natural deduction (share/nd.dk)
+    # and the other constants of the prelude, for the proof texts
+    tr = translator(env, names)
+    if tr.logic:
+        nd = open(os.path.join(HERE, '..', '..', 'share', 'nd.dk')).read()
+        prelude = []
+        for d in order.get('Informath.Logic', []):
+            if d['name'] in MAPPING or is_generated(d) or d['kind'] not in ('postulate', 'function'):
+                continue
+            tr.declaring = short(d['name'])
+            try:
+                ty, _, _ = tr.decl_type(d['type'])
+            except Exception:
+                continue
+            prelude.append('%s : %s.' % (names(d['name']), ty))
+        open(os.path.join(OUT, 'eliminators.dk'), 'w').write(
+            nd + '\n(; the other constants of prelude/Informath/Logic.agda (agda-export.py) ;)\n\n'
+            + '\n'.join(prelude) + '\n')
+    if Translator.unknown_params:
+        print('projections without their parameters: %s' % ', '.join(sorted(set(Translator.unknown_params))[:20]),
+              file=sys.stderr)
     # the eliminators into propositions of the data types, for the proof texts
     if PROPOSITIONS:
         tr = Translator(env, names, PROPOSITIONS, VARIABLE_NAMES)

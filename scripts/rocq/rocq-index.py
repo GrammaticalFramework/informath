@@ -302,7 +302,9 @@ def tactic_proofs(mod):
 # the proof texts of proof terms (agda-export.py: out/<M>-proofs.dk), as
 # mathlib-informath's term proofs: each theorem by a RunInformath -proof-text
 # of its own, with the eliminators and all the statements as its base
-TERM_PROOF_FLAGS = ['-proof-indent', '-proof-goals', '-proof-merge-hypos', '-proof-no-cite']
+# (config.py TERM_PROOF_FLAGS: other flags, e.g. without -proof-no-cite, so
+# that a line applying a theorem names it, "by subset_trans, ...")
+TERM_PROOF_FLAGS = project.get('TERM_PROOF_FLAGS', ['-proof-indent', '-proof-goals', '-proof-merge-hypos', '-proof-no-cite'])
 
 
 def term_proofs(modules):

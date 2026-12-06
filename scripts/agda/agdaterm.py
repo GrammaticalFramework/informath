@@ -90,12 +90,19 @@ def paren(s):
     return '(%s)' % s
 
 
+# the names that the Lean and Rocq exports also avoid (scripts/lean/Export.lean),
+# avoided in the logic of Informath, so that the names are the same as theirs
+LOGIC_BASE_NAMES = set('In bmem ite map max pair setof triple'.split())
+
+
 class Names:
     """The Dedukti names of the Agda constants, distinct from each other and
-    from Informath's base constants."""
-    def __init__(self):
+    from Informath's base constants (and, in the logic of Informath, from the
+    names the Lean and Rocq exports avoid)."""
+    def __init__(self, logic=False):
         self.dk = {}
-        self.taken = set(BASE_NAMES)
+        self.base = BASE_NAMES | LOGIC_BASE_NAMES if logic else BASE_NAMES
+        self.taken = set(self.base)
 
     def __call__(self, qname):
         if qname not in self.dk:
@@ -103,7 +110,7 @@ class Names:
             n, i = base, 1
             while n in self.taken:
                 # a base constant's name gets _ (neg_), a second one a number (unit2)
-                n = base + '_' if base in BASE_NAMES and i == 1 else '%s%d' % (base, i + 1)
+                n = base + '_' if base in self.base and i == 1 else '%s%d' % (base, i + 1)
                 i += 1
             self.dk[qname] = n
             self.taken.add(n)
@@ -122,10 +129,76 @@ class Translator:
         # the type families read as propositions (Curry-Howard): their elements
         # are proofs, Proof (Id A x y), and a definition into one is a theorem
         self.propositions = set(propositions)
+        # the logic of Informath (prelude/Informath/Logic.agda): Agda's Prop
+        # is Prop, an element of a proposition is a Proof, a function type
+        # into a proposition is an implication or a universal statement
+        self.logic = any(q.startswith('Informath.Logic.') for q in env)
+        # Agda constant -> (Informath base constant, whether all its arguments
+        # are kept, or only the explicit ones): mapping.tsv
+        self.mapping = {}
+        # the records exported as Informath structures -> their number of parameters
+        self.records = {}
+        # the Agda types of the variables in scope, where known (for the
+        # parameters of projections, which Agda's terms leave out)
+        self.types = {}
+        # the variables that are propositions or predicates (R : Prop, P : Obj -> Prop)
+        self.prop_vars = set()
 
     def is_prop_type(self, t):
-        """Whether t is an application of one of the PROPOSITIONS families (Id x y)."""
-        return t[0] in ('def', 'con') and short(t[1]) in self.propositions
+        """Whether t is an application of one of the PROPOSITIONS families (Id
+        x y); in the logic of Informath, any proposition: a constant or
+        variable into Prop applied, or a function type into a proposition."""
+        if t[0] in ('def', 'con') and short(t[1]) in self.propositions:
+            return True
+        if not self.logic:
+            return False
+        if t[0] == 'pi':
+            return self.is_prop_type(t[4])
+        if t[0] == 'var':
+            return self.var(t[1], {}) in self.prop_vars
+        if t[0] in ('def', 'con'):
+            d = self.env.get(t[1])
+            return d is not None and self.ends_in_prop(d['type'])
+        return False
+
+    def is_prop_sort(self, t):
+        return t[0] == 'sort' and t[1].startswith('Prop')
+
+    def ends_in_prop(self, t):
+        """Whether t is Prop or a function type into Prop (a predicate)."""
+        while t[0] == 'pi':
+            t = t[4]
+        return self.is_prop_sort(t)
+
+    def is_record_type(self, t):
+        return t[0] == 'def' and t[1] in self.records
+
+    def declare(self, v, t):
+        """A variable v of the Agda type t comes into scope."""
+        self.types[v] = t
+        if self.logic and self.ends_in_prop(t):
+            self.prop_vars.add(v)
+        else:
+            self.prop_vars.discard(v)
+
+    def prop(self, t, ctx):
+        """A proposition: a function type is an implication (if A B) or a
+        universal statement (forall A (x => B))."""
+        if t[0] == 'pi':
+            _, h, x, dom, cod = t
+            dep = x not in ('_', '') and self.occurs(x, cod)
+            if not dep and self.is_prop_type(dom):
+                # A -> false is not A, as the prelude defines it (Agda unfolds
+                # it in the arguments it infers)
+                c = self.prop(cod, ctx)
+                if c == 'false':
+                    return 'not %s' % paren(self.prop(dom, ctx))
+                return 'if %s %s' % (paren(self.prop(dom, ctx)), paren(c))
+            v = self.binder(x, ctx, dom)
+            self.declare(v, dom)
+            ctx2 = dict(ctx, **{v: 'elem'})
+            return 'forall %s (%s => %s)' % (paren(self.set(dom, ctx)), v, self.prop(self.rename(cod, x, v), ctx2))
+        return self.term(t, ctx)
 
     def is_prop_family(self, t):
         """Whether t is a function type into a proposition: (x : A) -> x = x."""
@@ -154,12 +227,19 @@ class Translator:
     # the rest; a project extends or replaces them with VARIABLE_NAMES in its
     # config.py (Translator(..., variable_names=...))
     VARIABLE_NAMES = {'Id': 'pqrs', '_＝_': 'pqrs', 'ℕ': 'nmkl', 'ℤ': 'klmn',
-                      'function': 'fgh', 'type': 'ABCD', '': 'xyzuvw'}
+                      'function': 'fgh', 'type': 'ABCD', '': 'xyzuvw',
+                      # in the logic of Informath: hypotheses, and propositions
+                      'proof': ['h', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7', 'h8', 'h9'],
+                      'prop': 'RSTPQ'}
 
     def type_key(self, t):
         """The key of a type in VARIABLE_NAMES: its short Agda name, 'function', 'type', or ''."""
         if t is None:
             return ''
+        if self.logic and self.is_prop_type(t):
+            return 'proof'
+        if self.logic and self.ends_in_prop(t):
+            return 'prop'
         if t[0] == 'pi':
             return 'type' if self.is_kind(t) else 'function'
         if self.is_universe(t):
@@ -200,6 +280,8 @@ class Translator:
         return v
 
     env_names = set()
+    lambda_vars = set()   # the variables of the lambdas of the declaration
+    unknown_params = []   # projections whose parameters could not be found (all translators)
     declaring = None      # the short name of the constant being declared
 
     def name_candidates(self, t):
@@ -237,6 +319,12 @@ class Translator:
     # ---- types of bound variables (binders), and terms
     def binder_type(self, t, ctx):
         """The Dedukti type of a variable of the Agda type t."""
+        if self.is_prop_sort(t):
+            return 'Prop'
+        if self.logic and t[0] == 'pi' and self.is_prop_type(t):
+            return 'Proof %s' % paren(self.prop(t, ctx))
+        if self.is_record_type(t):
+            return 'Str %s' % paren(self.term(t, ctx))
         if self.is_universe(t):
             return 'Set'
         if t[0] == 'pi':
@@ -272,22 +360,32 @@ class Translator:
     def term(self, t, ctx):
         k = t[0]
         if k == 'var':
-            return self.app(self.var(t[1], ctx), t[2], ctx)
+            return self.app(self.var(t[1], ctx), t[2], ctx, t)
         if k in ('def', 'con'):
+            if t[1] in self.mapping:
+                name, keep = self.mapping[t[1]]
+                elims = t[2] if keep else [e for e in t[2] if not (e[0] == 'app' and e[1] != 'v')]
+                return self.app(name, elims, ctx, t)
             if self.is_universe(t):
                 return 'UU'
-            return self.app(self.names(t[1]), t[2], ctx)
+            return self.app(self.names(t[1]), t[2], ctx, t)
         if k == 'lam':
             _, h, x, body = t
             v = self.binder(x, ctx)
+            # in the logic of Informath, the variables of the lambdas of a
+            # proof are distinct (two cases assuming r would be one line)
+            if self.logic:
+                while v in self.lambda_vars:
+                    v = self.fresh(re.sub(r'\d+$', '', v) or 'x', set(ctx) | self.lambda_vars)
+                self.lambda_vars.add(v)
             # a lambda over a level is dropped with the level
             if self.is_level_lambda(t):
                 return self.term(body, dict(ctx, **{self.var(x, ctx): 'level'}))
             return '%s => %s' % (v, self.term(self.rename(body, x, v), dict(ctx, **{v: 'elem'})))
         if k == 'pi':
-            return self.set(t, ctx)
+            return self.prop(t, ctx) if self.logic and self.is_prop_type(t) else self.set(t, ctx)
         if k == 'sort':
-            return 'UU'
+            return 'Prop' if self.is_prop_sort(t) else 'UU'
         if k == 'lit':
             return t[1].strip('"')
         if k == 'level':
@@ -297,19 +395,91 @@ class Translator:
     def is_level_lambda(self, t):
         return False
 
-    def app(self, head, elims, ctx):
+    def app(self, head, elims, ctx, src=None):
         out = head
-        for e in elims:
+        for i, e in enumerate(elims):
             if e[0] == 'proj':
-                out = '%s %s' % (self.names(e[1]), paren(out))
+                # a projection of a structure: its parameters, which Agda leaves
+                # out, from the type of the projected term (act M is act L M)
+                params = []
+                f = self.env.get(e[1], {})
+                rec = self.field_record(e[1])
+                if rec and self.records.get(rec) and src is not None:
+                    rt = self.type_of(src[:2] + [elims[:i]])
+                    if rt and rt[0] == 'def' and rt[1] == rec:
+                        params = [paren(self.arg(a[2], ctx)) for a in rt[2] if a[0] == 'app' and not self.is_level(a[2], ctx)]
+                    else:
+                        self.unknown_params.append('%s in %s' % (short(e[1]), self.declaring))
+                out = ' '.join([self.names(e[1])] + params + [paren(out)])
             elif not self.is_level(e[2], ctx):
                 out = '%s %s' % (out, paren(self.arg(e[2], ctx)))
         return out
 
     def arg(self, a, ctx):
+        if self.logic and a[0] == 'pi' and self.is_prop_type(a):
+            return self.prop(a, ctx)
         if a[0] == 'pi' or self.is_universe(a):
             return self.set(a, ctx)
         return self.term(a, ctx)
+
+    # ---- the types of terms, for the parameters of projections
+    def field_record(self, f):
+        """The record of a field (its qualified name less the last part)."""
+        r = f.rsplit('.', 1)[0]
+        return r if r in self.records else None
+
+    def type_of(self, t):
+        """The Agda type of a term, where it can be found: a variable's from
+        its binder, a constant's from its declaration, instantiated by the
+        arguments and projections applied."""
+        k = t[0]
+        if k == 'var':
+            ty = self.types.get(self.var(t[1], {}))
+        elif k == 'def':
+            ty = self.env.get(t[1], {}).get('type')
+        else:
+            return None
+        cur = [k, t[1], []]
+        for e in t[2] if len(t) > 2 else []:
+            if ty is None:
+                return None
+            if e[0] == 'app':
+                if ty[0] != 'pi':
+                    return None
+                ty = self.subst(ty[4], ty[2], e[2])
+            else:
+                rec = self.field_record(e[1])
+                if not rec or ty[0] != 'def' or ty[1] != rec:
+                    return None
+                ft = self.env.get(e[1], {}).get('type')
+                for a in ty[2]:
+                    if a[0] != 'app' or ft is None or ft[0] != 'pi':
+                        continue
+                    ft = self.subst(ft[4], ft[2], a[2])
+                if ft is None or ft[0] != 'pi':
+                    return None
+                ty = self.subst(ft[4], ft[2], cur)
+            cur = [cur[0], cur[1], cur[2] + [e]]
+        return ty
+
+    def subst(self, t, x, s):
+        """t with the term s for the variable x."""
+        if x in ('_', ''):
+            return t
+        def go(u):
+            if isinstance(u, list) and u:
+                if u[0] == 'var' and len(u) >= 3 and u[1] == x:
+                    es = [go(w) for w in u[2]]
+                    if s[0] in ('var', 'def', 'con'):
+                        return [s[0], s[1], list(s[2]) + es]
+                    return s if not es else ['other', 'applied']
+                if u[0] == 'lam' and u[2] == x:
+                    return u
+                if u[0] == 'pi' and u[2] == x:
+                    return u[:3] + [go(u[3]), u[4]]
+                return [go(w) for w in u]
+            return u
+        return go(t)
 
     # ---- variables in terms
     def occurs(self, x, t):
@@ -359,6 +529,7 @@ class Translator:
                 continue
             v = self.binder(x, ctx, dom)
             bt = self.binder_type(dom, ctx)
+            self.declare(v, dom)
             parts.append('(%s : %s)' % (v, bt))
             if n > params:
                 i += 1
@@ -366,7 +537,13 @@ class Translator:
                     hidden.append(i)
             ctx[v] = 'type' if self.is_kind(dom) else ('proof' if self.is_prop_family(dom) else 'elem')
             t = self.rename(cod, x, v)
-        if self.is_universe(t):
+        if self.is_prop_sort(t):
+            res = 'Prop'
+        elif self.logic and self.is_prop_type(t):
+            res = 'Proof %s' % paren(self.prop(t, ctx))
+        elif self.is_record_type(t):
+            res = 'Str %s' % paren(self.term(t, ctx))
+        elif self.is_universe(t):
             # a family of the PROPOSITIONS (Id) is a predicate
             res = 'Prop' if self.declaring in self.propositions else 'Set'
         elif self.is_prop_type(t):

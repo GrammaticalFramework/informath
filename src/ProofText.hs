@@ -56,8 +56,13 @@ proofDemoFile env pieces =
 -- one that fails
 proofDemoPieces :: Env -> Module -> Module -> [GUnit -> String] -> Maybe (Exp -> String) -> [(Exp, String)]
 proofDemoPieces env base (MJmts proofs) informalizes trees =
-    [(t, oneProof env dkmap theorems informalizes trees t e) | (t, e) <- concatMap proved proofs]
+    [(t, oneProof env (dkmap, defs) theorems informalizes trees t e) | (t, e) <- concatMap proved proofs]
  where
+   -- the definitions of the base and of the module, unfolded where a proof
+   -- uses a defined proposition as an implication or a universal statement
+   -- (a lambda proving subset X Z, a hypothesis h : subset X Y applied to x)
+   defs = M.union (identDefs base) (identDefs (MJmts proofs))
+
    -- the constants of the base and of the module itself: a lemma stated in
    -- the module and used in a later proof is a rule with premisses, not a
    -- hypothesis, and its type says which of its arguments are premisses
@@ -87,8 +92,8 @@ proofDemoPieces env base (MJmts proofs) informalizes trees =
        (EIdent f, _:_) -> f == identProof
        _ -> False
 
-oneProof :: Env -> M.Map QIdent Exp -> S.Set QIdent -> [GUnit -> String] -> Maybe (Exp -> String) -> Exp -> Exp -> String
-oneProof env dkmap theorems lins trees typ exp = unlines $ intersperse "\n\n" (
+oneProof :: Env -> (M.Map QIdent Exp, M.Map QIdent Exp) -> S.Set QIdent -> [GUnit -> String] -> Maybe (Exp -> String) -> Exp -> Exp -> String
+oneProof env (dkmap, defs) theorems lins trees typ exp = unlines $ intersperse "\n\n" (
     [ "\\subsection*{" ++ verbatimInline (printTree typ) ++ "}" ] ++
     [ prls (\(depth, ln) -> prlu lin depth (dkline2unitline env theorems (labelsUsed (textLines pls)) ln)) (textLines pls) | lin <- lins ] ++
     [ proofTree latex (rawLines pls) (lineNumber pls) | Just latex <- [trees] ] ++
@@ -106,7 +111,7 @@ oneProof env dkmap theorems lins trees typ exp = unlines $ intersperse "\n\n" (
        else []) ++
     ["\\clearpage"])
   where
-    pls = proofLines env dkmap typ exp
+    pls = proofLines env dkmap defs typ exp
 
 -- | The lines of a proof text, before they are put into words
 data ProofLines = ProofLines {
@@ -133,8 +138,8 @@ data DkHypo =
 -- shows except the words: Informath's grammar is not used, and the lines are
 -- the same as in the natural language proof text, with the same numbers,
 -- premisses and indentation (dkline2unitline puts a line into words)
-proofLines :: Env -> M.Map QIdent Exp -> Exp -> Exp -> ProofLines
-proofLines env dkmap typ exp = ProofLines {
+proofLines :: Env -> M.Map QIdent Exp -> M.Map QIdent Exp -> Exp -> Exp -> ProofLines
+proofLines env dkmap defs typ exp = ProofLines {
     textLines = [(indentation ln, ln) | ln <- unitlines],
     rawLines = rawlines,
     termLines = linesterm,
@@ -143,7 +148,7 @@ proofLines env dkmap typ exp = ProofLines {
   where
     term = collapseRewriting $
              showOnly (proofProfile (showTable (symbolTable env)) dkmap)
-                    (typeAnnotate dkmap [] typ exp)
+                    (typeAnnotate dkmap defs [] typ exp)
     (rawlines, linesterm, renumbering) = term2linesMap term
     -- the variables of implicit types are not introduced, and neither are
     -- the hypotheses of the statement that the proof does not use
@@ -484,8 +489,8 @@ introducedBinders binds =
 -- universal statement, which are functions in proofs translated from Lean
 -- (Proof (if A B) is Proof A -> Proof B, Proof (not A) is Proof A -> Proof
 -- false, and Proof (forall A P) is (x : Elem A) -> Proof (P x)).
-abstractionTypes :: [QIdent] -> QIdent -> Exp -> Maybe (Exp, Exp)
-abstractionTypes bound x typ = case typ of
+abstractionTypes :: M.Map QIdent Exp -> [QIdent] -> QIdent -> Exp -> Maybe (Exp, Exp)
+abstractionTypes defs bound x typ = case typ of
   EFun h val -> do
     ty <- hypo2type h
     return (ty, subst (zip (hypo2vars h) [EIdent x]) bound val)
@@ -496,33 +501,84 @@ abstractionTypes bound x typ = case typ of
       return (EApp (EIdent identElem) k, proof (subst [(bind2ident b, EIdent x)] bound pbody))
     (EIdent c, [k, pred]) | c == identPi ->
       return (EApp (EIdent identElem) k, proof (EApp pred (EIdent x)))
-    _ -> Nothing
+    -- a defined proposition (subset X Y), unfolded: proofs from Agda prove
+    -- it by a lambda as Agda unfolds it
+    _ -> unfoldProp defs prop >>= abstractionTypes defs bound x . proof
   _ -> Nothing
  where
    proof = EApp (EIdent identProof)
 
-typeAnnotate :: M.Map QIdent Exp -> [(QIdent, Exp)] -> Exp -> Exp -> Exp
-typeAnnotate mo cont typ exp = case exp of
+-- | The definitions of the constants that are not proofs, for unfolding
+identDefs :: Module -> M.Map QIdent Exp
+identDefs (MJmts jmts) = M.fromList
+  [(c, e) | JDef c (MTExp t) (MEExp e) <- jmts, not (headedBy identProof (snd (splitType t)))]
+
+-- | A proposition headed by a defined constant, with its definition applied to its arguments
+unfoldProp :: M.Map QIdent Exp -> Exp -> Maybe Exp
+unfoldProp defs prop = case splitApp prop of
+  (EIdent c, args) | Just d <- M.lookup c defs -> Just (foldl beta d args)
+  _ -> Nothing
+ where
+   beta f a = case f of
+     EAbs b body -> subst [(bind2ident b, a)] [] body
+     _ -> EApp f a
+
+-- | The type of a hypothesis or constant applied to n arguments, as a
+-- function type of at least n hypotheses where its type allows: a proof of
+-- an implication, a negation or a universal statement, or of a defined
+-- proposition that unfolds to one, is a function (h2 : Proof (subset Y Z)
+-- applied to x and a proof of x in Y); unfolded only as far as needed
+asFunType :: M.Map QIdent Exp -> Int -> Exp -> Exp
+asFunType defs n typ
+  | n <= 0 = typ
+  | otherwise = case typ of
+      EFun h r -> EFun h (asFunType defs (n - 1) r)
+      EApp (EIdent p) prop | p == identProof -> case splitApp prop of
+        (EIdent c, [a, b]) | c == identImpl -> EFun (HExp (proof a)) (asFunType defs (n - 1) (proof b))
+        (EIdent c, [a]) | c == identNot -> EFun (HExp (proof a)) (proof (EIdent identFalse))
+        (EIdent c, [k, EAbs b pbody]) | c == identPi ->
+          EFun (HVarExp (bind2ident b) (EApp (EIdent identElem) k)) (asFunType defs (n - 1) (proof pbody))
+        (EIdent c, [k, pred]) | c == identPi ->
+          let x = QIdent "x_" in
+          EFun (HVarExp x (EApp (EIdent identElem) k)) (asFunType defs (n - 1) (proof (EApp pred (EIdent x))))
+        _ -> maybe typ (asFunType defs n . proof) (unfoldProp defs prop)
+      _ -> typ
+ where
+   proof = EApp (EIdent identProof)
+
+typeAnnotate :: M.Map QIdent Exp -> M.Map QIdent Exp -> [(QIdent, Exp)] -> Exp -> Exp -> Exp
+typeAnnotate mo defs cont typ exp = case exp of
   EApp _ _ -> case splitApp exp of
     (EIdent fun, args) ->
       let
-        (hs, body) = splitType (look fun)
-        vars = [case hypo2topvars h of {v:_ -> v; [] -> QIdent "_"} | h <- hs] -- one var per hypo, aligned 1:1 with args
-        apptyp = subst (zip vars args) (map fst cont) body
-        newargs = [typeAnnotate mo cont (subst (zip vars args) (map fst cont) ty) arg | (h, arg) <- zip hs args, Just ty <- [hypo2type h]]
+        -- the type of each argument and of the application, the arguments
+        -- substituted one by one; a type that is a proof of an implication,
+        -- a universal statement or a defined proposition becomes a function
+        -- type where more arguments follow (andEr A B h a, where B is not A)
+        -- (a partial application is typed as the full one, as Dedukti
+        -- translated from Lean leaves arguments out)
+        inst ty as = case as of
+          [] -> ([], snd (splitType ty))
+          a : rest -> case asFunType defs 1 ty of
+            EFun h r ->
+              let (tys, res) = inst (subst [(v, a) | v <- hypo2topvars h] (map fst cont) r) rest
+              in (maybe typ id (hypo2type h) : tys, res)
+            t -> ([], t)
+        (argtys, apptyp) = inst (look fun) args
+        newargs = [typeAnnotate mo defs cont ty arg | (ty, arg) <- zip argtys args]
       in ETyped (foldl EApp (EIdent fun) newargs) (expected apptyp)
   EIdent fun -> ETyped exp (expected (look fun))
   EAbs bind body -> 
     let
       bindvar = bind2var bind
-      (argtyp, bodytyp) = case abstractionTypes (map fst cont) bindvar typ of
+      (argtyp, bodytyp) = case abstractionTypes defs (map fst cont) bindvar typ of
         Just ts -> ts
-        _ -> error ("incorrect type of abstraction " ++ printTree exp)
+        _ -> error ("incorrect type of abstraction " ++ printTree exp ++ " : " ++ printTree typ)
       vartyp = case bind of
         BTyped _ ty -> ty
         BVar _ -> argtyp
     in EAbs (BTyped bindvar vartyp)
-            (typeAnnotate mo ((bindvar, vartyp): cont) bodytyp body)
+            (typeAnnotate mo defs ((bindvar, vartyp): cont) bodytyp body)
 
  where
    look fun = case lookup fun cont of
@@ -571,7 +627,9 @@ proofProfile :: M.Map QIdent Profile -> M.Map QIdent Exp -> QIdent -> Profile
 proofProfile given types f = case M.lookup f given of
   Just prof -> prof
   _ -> case M.lookup f types of
-    Just ty -> PermProfile [i | (i, h) <- zip [1 ..] (fst (splitType ty)), isProofHypo h]
+    -- and the arguments beyond its type's hypotheses (andEr A B c a, where B is not A)
+    Just ty -> let hs = fst (splitType ty) in
+      PermProfile ([i | (i, h) <- zip [1 ..] hs, isProofHypo h] ++ [length hs + 1 .. length hs + 30])
     _ -> NoProfile
  where
    -- a premiss is an argument that yields a proof: not only Proof A, but
