@@ -187,7 +187,22 @@ def by_constructor(tr, d, dn, ty, c, ctx, xs, env):
         if tr.ends_in_prop(env[f]['type']) or tr.is_prop_type(strip_pis(env[f]['type'])):
             continue
         ps = [paren(tr.arg(p, ctx)) for p in params]
-        rules.append('[%s] %s --> %s' % (', '.join(xs), ' '.join([tr.names(f)] + ps + [lhs]), tr.term(a, ctx)))
+        # a field that is a function (perp): applied to variables on both sides
+        ft = env[f]['type']
+        for _ in range(len(params) + 1):
+            ft = ft[4] if ft[0] == 'pi' else ft
+        vs = []
+        while ft[0] == 'pi':
+            v = next(c for c in ['x', 'y', 'z', 'u', 'v', 'w'] + ['x%d' % i for i in range(9)]
+                     if c not in xs and c not in vs and c not in ctx)
+            vs.append(v)
+            ft = ft[4]
+        for v in vs:
+            a = tr.subst(a[3], a[2], ['var', v, []]) if a[0] == 'lam' else \
+                ([a[0], a[1], list(a[2]) + [['app', 'v', ['var', v, []]]]] if a[0] in ('var', 'def', 'con') else a)
+        actx = dict(ctx, **{v: 'elem' for v in vs})
+        lhs_f = ' '.join([tr.names(f)] + ps + [lhs] + vs)
+        rules.append('[%s] %s --> %s' % (', '.join(xs + vs), lhs_f, tr.term(a, actx)))
     if not rules:
         return None
     return 'def %s : %s.\n%s.' % (dn, ty, '\n'.join(rules))

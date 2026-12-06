@@ -444,8 +444,10 @@ class Translator:
                 ty = None
                 continue
             dom, a = ty[3], e[2]
-            if dom[0] == 'pi' and self.ends_in_prop(dom) and a[0] in ('var', 'def', 'con') and \
-                    (always or a[0] in ('def', 'con')):
+            # a predicate (always for exists), or a function given as a
+            # constant partly applied (mappingBy X Y (glue g h U))
+            if dom[0] == 'pi' and not self.is_kind(dom) and a[0] in ('var', 'def', 'con') and \
+                    ((always and self.ends_in_prop(dom)) or a[0] in ('def', 'con')):
                 a = self.eta(a, dom)
             out.append([e[0], e[1], a])
             ty = ty[4]
