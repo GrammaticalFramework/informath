@@ -379,6 +379,23 @@ def logic_entry(entry, d):
                 break
 
 
+def rules_only(nd):
+    """The rules of natural deduction as declarations, without their
+    definitions and rewrite rules: they are rules, cited in the margin of a
+    proof text, not theorems that a line names ("by iffI, ...")."""
+    nd = re.sub(r'\(;.*?;\)', '', nd, flags=re.S)
+    out = []
+    for st in re.split(r'\.\s*\n', nd):
+        st = ' '.join(st.split())
+        if not st or st.startswith('['):
+            continue
+        st = re.sub(r'^def ', '', st)
+        st = re.sub(r'\s*:=.*$', '', st)
+        st = re.sub(r'\s*\[.*$', '', st)
+        out.append(st + '.')
+    return '\n'.join(out) + '\n'
+
+
 def hidden_positions(env, names):
     """Dedukti name -> the positions (1-based, levels not counted) of its
     hidden arguments, for every definition and constructor of the export."""
@@ -550,7 +567,7 @@ def main():
     # and the other constants of the prelude, for the proof texts
     tr = translator(env, names)
     if tr.logic:
-        nd = open(os.path.join(HERE, '..', '..', 'share', 'nd.dk')).read()
+        nd = rules_only(open(os.path.join(HERE, '..', '..', 'share', 'nd.dk')).read())
         prelude = []
         for d in order.get('Informath.Logic', []):
             if d['name'] in MAPPING or is_generated(d) or d['kind'] not in ('postulate', 'function'):
