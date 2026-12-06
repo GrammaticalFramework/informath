@@ -344,6 +344,8 @@ class Translator:
 
     def set(self, t, ctx):
         """A type in the position of a set (an argument of a type former)."""
+        if self.is_prop_sort(t):
+            return 'Prop'
         if self.is_universe(t):
             return 'UU'
         if t[0] == 'pi':
@@ -362,6 +364,8 @@ class Translator:
         if k == 'var':
             return self.app(self.var(t[1], ctx), t[2], ctx, t)
         if k in ('def', 'con'):
+            if self.logic:
+                t = [k, t[1], self.eta_args(t)]
             if t[1] in self.mapping:
                 name, keep = self.mapping[t[1]]
                 elims = t[2] if keep else [e for e in t[2] if not (e[0] == 'app' and e[1] != 'v')]
@@ -421,6 +425,51 @@ class Translator:
         if a[0] == 'pi' or self.is_universe(a):
             return self.set(a, ctx)
         return self.term(a, ctx)
+
+    # ---- predicates as λs
+    def eta_args(self, t):
+        """The arguments of a constant, a predicate among them eta-expanded
+        where Agda has contracted it (Exists Obj R is exists Obj (x => R x),
+        setOf X Bijective is setOf X (f => Bijective f)): always for the
+        constants of the mapping (exists), and for a constant otherwise (a
+        predicate variable stays, read by the FUNCTION_FORMS of the project)."""
+        d = self.env.get(t[1])
+        if not d:
+            return t[2]
+        ty, out = d['type'], []
+        always = t[1] in self.mapping
+        for e in t[2]:
+            if e[0] != 'app' or ty is None or ty[0] != 'pi':
+                out.append(e)
+                ty = None
+                continue
+            dom, a = ty[3], e[2]
+            if dom[0] == 'pi' and self.ends_in_prop(dom) and a[0] in ('var', 'def', 'con') and \
+                    (always or a[0] in ('def', 'con')):
+                a = self.eta(a, dom)
+            out.append([e[0], e[1], a])
+            ty = ty[4]
+        return out
+
+    def eta(self, a, dom):
+        used = set()
+        def names(u):
+            if isinstance(u, list):
+                if len(u) >= 2 and u[0] in ('var', 'lam', 'pi') and isinstance(u[1 if u[0] == 'var' else 2], str):
+                    used.add(u[1 if u[0] == 'var' else 2])
+                for w in u:
+                    names(w)
+        names(a)
+        xs, d = [], dom
+        cands = [c for c in 'xyzuvw' + 'abcdefg']
+        while d[0] == 'pi':
+            x = next(c for c in cands if c not in used and c not in xs)
+            xs.append(x)
+            d = d[4]
+        body = [a[0], a[1], list(a[2]) + [['app', 'v', ['var', x, []]] for x in xs]]
+        for x in reversed(xs):
+            body = ['lam', 'v', x, body]
+        return body
 
     # ---- the types of terms, for the parameters of projections
     def field_record(self, f):
@@ -512,7 +561,7 @@ class Translator:
         return go(t)
 
     # ---- declarations
-    def decl_type(self, t, ctx=None, params=0):
+    def decl_type(self, t, ctx=None, params=0, hints=None):
         """An Agda type as a Dedukti declaration type: its leading binders as
         binders, (A : Set) -> (x : Elem A) -> Elem B; and the hidden argument
         positions among those kept (1-based), and the context.  The first
@@ -523,6 +572,9 @@ class Translator:
         while t[0] == 'pi':
             _, h, x, dom, cod = t
             n += 1
+            # an anonymous binder named as the clause names its variable
+            if x in ('_', '') and hints and n <= len(hints) and hints[n - 1]:
+                x = hints[n - 1]
             if self.is_level_type(dom):
                 ctx[self.var(x, ctx)] = 'level'
                 t = cod

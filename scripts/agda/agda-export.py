@@ -157,6 +157,16 @@ def clause_ctx(tr, clause):
     return ctx
 
 
+def clause_names(d):
+    """The names of the variables of a definition by one clause of variables,
+    in the order of its arguments (Agda's type leaves the binders of its
+    non-dependent arrows anonymous: NotIn : Obj -> Obj -> Prop, NotIn a b = ...)."""
+    cs = [complete(c) for c in d.get('clauses', []) if c.get('body') is not None]
+    if len(cs) != 1 or not all(p[1][0] == 'var' for p in cs[0]['pats']):
+        return None
+    return [p[1][1] for p in cs[0]['pats']]
+
+
 def translator(env, names, propositions=()):
     """The translator of the export, with the mapping and the structures."""
     tr = Translator(env, names, propositions, VARIABLE_NAMES)
@@ -300,7 +310,7 @@ def export(module, env, defs, names, propositions=()):
         tr.declaring = short(d['name'])
         tr.lambda_vars = set()
         try:
-            ty, hidden, _ = tr.decl_type(d['type'])
+            ty, hidden, _ = tr.decl_type(d['type'], hints=clause_names(d) if tr.logic else None)
             if hidden:
                 hides.append('#HIDE %s %s' % (dn, ' '.join(map(str, hidden))))
             k = d['kind']

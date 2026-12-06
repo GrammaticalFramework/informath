@@ -508,6 +508,37 @@ abstractionTypes defs bound x typ = case typ of
  where
    proof = EApp (EIdent identProof)
 
+-- | Whether two types are the same with all definitions unfolded (at most
+-- a bounded number of unfoldings, as a check)
+sameUnfolded :: M.Map QIdent Exp -> Exp -> Exp -> Bool
+sameUnfolded defs a b = canon 0 (unfoldAll 200 a) == canon 0 (unfoldAll 200 b)
+ where
+   -- the bound variables named by their depth, for comparison up to their names
+   canon :: Int -> Exp -> Exp
+   canon k e = case e of
+     EAbs bnd body ->
+       let v = QIdent ("_b" ++ show k)
+       in EAbs (BVar v) (canon (k + 1) (subst [(bind2ident bnd, EIdent v)] [] body))
+     EApp f x -> EApp (canon k f) (canon k x)
+     _ -> e
+   unfoldAll :: Int -> Exp -> Exp
+   unfoldAll n e = snd (go n e)
+   go :: Int -> Exp -> (Int, Exp)
+   go n e | n <= 0 = (0, e)
+   go n e = case splitApp e of
+     (EIdent c, args) | Just d <- M.lookup c defs ->
+       go (n - 1) (foldl beta d args)
+     (f, args@(_:_)) ->
+       let (n1, f') = go n f
+           (n2, args') = mapAccumL go n1 args
+       in (n2, foldl EApp f' args')
+     _ -> case e of
+       EAbs b body -> let (n1, body') = go n body in (n1, EAbs (BVar (bind2ident b)) body')
+       _ -> (n, e)
+   beta f a = case f of
+     EAbs b body -> subst [(bind2ident b, a)] [] body
+     _ -> EApp f a
+
 -- | The definitions of the constants that are not proofs, for unfolding
 identDefs :: Module -> M.Map QIdent Exp
 identDefs (MJmts jmts) = M.fromList
@@ -566,7 +597,11 @@ typeAnnotate mo defs cont typ exp = case exp of
             t -> ([], t)
         (argtys, apptyp) = inst (look fun) args
         newargs = [typeAnnotate mo defs cont ty arg | (ty, arg) <- zip argtys args]
-      in ETyped (foldl EApp (EIdent fun) newargs) (expected apptyp)
+        -- a hypothesis applied (h x, of h : for all x, R x) cites itself:
+        -- its line is the first premiss, so that the line is a conclusion
+        -- even when the other arguments are objects, which are not premisses
+        self = [ETyped (EIdent fun) (look fun) | not (null args), Just _ <- [lookup fun cont]]
+      in ETyped (foldl EApp (EIdent fun) (self ++ newargs)) (expected apptyp)
   EIdent fun -> ETyped exp (expected (look fun))
   EAbs bind body -> 
     let
@@ -591,7 +626,13 @@ typeAnnotate mo defs cont typ exp = case exp of
    -- is what it proves here
    expected t = case (t, typ) of
      (EFun _ _, _) | isProofType typ -> typ
+     -- what the context expects, where it is the same proposition folded
+     -- (x in setOf X R, where the rule gives x in the Hilbert term that
+     -- setOf X R unfolds to)
+     _ | t /= typ && isProofType typ && isProofType t && size typ < size t && sameUnfolded defs typ t -> typ
      _ -> t
+   size :: Exp -> Int
+   size e = length (printTree e)
    isProofType t = case splitApp t of
      (EIdent f, [_]) -> f == identProof
      _ -> False
@@ -812,6 +853,8 @@ term2linesMap proof = (raw, lns, relines)
          [line l | l <- introLines, headedBy identElem (formula (step l))] ++
          [lastline bodyLines | not (null bodyLines)],
          [line l | l <- introLines, headedBy identProof (formula (step l))])
+   -- an object (or a proposition) is not a premiss, and has no lines
+   ETyped _ t | not (headedBy identProof (snd (splitType t))) -> ([], [], [])
    _ ->
      let ls = ps n cont arg
      in (ls, [lastline ls | not (null ls)], [])
