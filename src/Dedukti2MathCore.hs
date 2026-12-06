@@ -428,6 +428,9 @@ exp2exp exp = case specialDedukti2Informath callBacks exp of
 exp2term :: Exp -> GTerm
 exp2term exp = case specialDedukti2Informath callBacks exp of
   Just (expr, "Term") -> fg expr
+  -- a proposition built with the connectives and quantifiers (the body of a
+  -- set given by a property): as a formula
+  _ | Just f <- exp2formulaM exp -> GFormulaTerm f
   _ -> case exp of
     EIdent ident@(QIdent s) -> case lookupConstant s of  ---- TODO: more high level 
       Just ("Const", c) -> GConstTerm (fgTree c)
@@ -456,6 +459,33 @@ exp2term exp = case specialDedukti2Informath callBacks exp of
       _ -> error ("not argument type from exp2term: " ++ printTree exp)
      
     _ -> error ("not yet exp2term: " ++ printTree exp)
+
+-- | A proposition built with the connectives and quantifiers, as a formula,
+-- if its atoms are formulas too (In_ x A, Eqt Obj x y, a predicate applied);
+-- a quantifier keeps its set, which bareQuantifiers drops if it is implicit
+exp2formulaM :: Exp -> Maybe GFormula
+exp2formulaM exp = case splitApp exp of
+  (EIdent (QIdent c), args) -> case (stripConstant c, args) of
+    ("and", [a, b]) -> GAndFormula <$> sub a <*> sub b
+    ("or", [a, b]) -> GOrFormula <$> sub a <*> sub b
+    ("if", [a, b]) -> GIfFormula <$> sub a <*> sub b
+    ("iff", [a, b]) -> GIffFormula <$> sub a <*> sub b
+    ("not", [a]) -> GNotFormula <$> sub a
+    ("forall", [k, EAbs b body]) -> GAllInFormula (bind2coreIdent b) (exp2term k) <$> sub body
+    ("exists", [k, EAbs b body]) -> GExistInFormula (bind2coreIdent b) (exp2term k) <$> sub body
+    _ -> Nothing
+  _ -> Nothing
+ where
+  sub e = case exp2formulaM e of
+    Just f -> Just f
+    Nothing -> atom e
+  atom e = case splitApp e of
+    (EIdent i@(QIdent s), es@(_:_)) -> case lookupConstant s of
+      Just (cat, _) | S.member cat symbolicCats -> Just (funListFormula i es)
+      Just _ -> Nothing
+      _ | stripConstant s `elem` ["and", "or", "if", "iff", "not", "forall", "exists", "false"] -> Nothing
+      _ -> Just (GAppPredicateFormula (GIdentPredicate (ident2ident i)) (GListTerm (map exp2term es)))
+    _ -> Nothing
 
 -- | The arguments of a constant as terms. A lambda is split into its
 -- variables and body for a macro defined by its symbol alone (a binder macro,

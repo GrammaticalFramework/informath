@@ -27,6 +27,15 @@ fun
   OrFormula : Formula -> Formula -> Formula ;
   IfFormula : Formula -> Formula -> Formula ;
   IffFormula : Formula -> Formula -> Formula ;
+
+  -- quantified formulas, and a formula as a term: the body of a set given by
+  -- a property, \{y \in X \mid \exists x . x \in A \wedge f(x) = y\},
+  -- read from a proposition that is an argument of a constant
+  AllInFormula : Ident -> Term -> Formula -> Formula ;
+  ExistInFormula : Ident -> Term -> Formula -> Formula ;
+  AllFormula : Ident -> Formula -> Formula ;
+  ExistFormula : Ident -> Formula -> Formula ;
+  FormulaTerm : Formula -> Term ;
   
   ElemDeclaration : [Term] -> Term -> Declaration ;
   FunctionDeclaration : Ident -> Term -> Term -> Declaration ;

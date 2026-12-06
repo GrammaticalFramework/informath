@@ -253,6 +253,8 @@ bareQuantifiersWith nouns kinds t = case t of
   GCoreAllProp k x p | implicit k -> case bare p of
     GBareAllProp (GListIdent ys) q -> GBareAllProp (GListIdent (x : ys)) q
     q -> GBareAllProp (GListIdent [x]) q
+  GAllInFormula x a f | implicit (GExpKind (GTermExp a)) -> GAllFormula x (bare f)
+  GExistInFormula x a f | implicit (GExpKind (GTermExp a)) -> GExistFormula x (bare f)
   GCoreExistProp k x p | implicit k -> case bare p of
     GBareExistProp (GListIdent ys) q -> GBareExistProp (GListIdent (x : ys)) q
     q -> GBareExistProp (GListIdent [x]) q

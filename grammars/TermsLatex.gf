@@ -25,6 +25,12 @@ lin
   OrFormula a b = infixl 2 "\\vee" a b ;
   IfFormula a b = infixr 1 "\\Rightarrow" a b ;
   IffFormula a b = infixn 0 "\\Leftrightarrow" a b ;
+
+  AllInFormula x a f = mkPrec 0 ("\\forall" ++ x ++ "\\in" ++ top a ++ "." ++ top f) ;
+  ExistInFormula x a f = mkPrec 0 ("\\exists" ++ x ++ "\\in" ++ top a ++ "." ++ top f) ;
+  AllFormula x f = mkPrec 0 ("\\forall" ++ x ++ "." ++ top f) ;
+  ExistFormula x f = mkPrec 0 ("\\exists" ++ x ++ "." ++ top f) ;
+  FormulaTerm f = constant (top f) ** {isNumber = False} ;  -- an argument in braces or parentheses
   
   ElemDeclaration es e = {s = es.s ++ "\\in" ++ top e ; isPl = es.isPl} ;
   FunctionDeclaration f a b = {s = f ++ ":" ++ top a ++ "\\rightarrow" ++ top b ; isPl = False} ;

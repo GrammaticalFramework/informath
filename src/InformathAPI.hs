@@ -322,11 +322,19 @@ checkNLGSemantics env (MJmts jmts) = do
 implicitKinds :: Env -> [GKind]
 -- no bare quantifiers with -roundtrip-safe: they have no semantics yet (F13)
 implicitKinds env | isFlag "-roundtrip-safe" env = []
-implicitKinds env = [DMC.cleanup (DMC.exp2kind k) |
+implicitKinds env = concat [[DMC.cleanup (DMC.exp2kind k)] ++ asTerm k |
   not (isFlag "-show-implicit-hypotheses" env),
   s <- implicitTypes (symbolTable env),
   Right t <- [pExp (myLexer s)],
   k <- annotateDkIdents env t]
+ where
+  -- the set of an implicit type as a term, as the quantifiers of formulas
+  -- inside terms have it (\exists x \in Obj . ...), which bareQuantifiers
+  -- compares as a kind
+  asTerm :: Exp -> [GKind]
+  asTerm k = case k of
+    EApp _ x -> [DMC.cleanup (GExpKind (GTermExp (DMC.exp2term x)))]
+    _ -> []
 
 -- | When just converting form Dk to another formalism, no GF is needed.
 dummyGenResult :: Jmt -> GenResult
