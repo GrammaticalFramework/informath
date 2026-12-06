@@ -504,6 +504,13 @@ abstractionTypes defs bound x typ = case typ of
     -- a defined proposition (subset X Y), unfolded: proofs from Agda prove
     -- it by a lambda as Agda unfolds it
     _ -> unfoldProp defs prop >>= abstractionTypes defs bound x . proof
+  -- an element of a set of functions (Elem (Arr Nat Obj), where Agda's
+  -- function type is an argument of a type former): a function
+  EApp (EIdent e) set | e == identElem -> case splitApp set of
+    (EIdent (QIdent "Arr"), [a, b]) -> return (EApp (EIdent identElem) a, EApp (EIdent identElem) b)
+    (EIdent (QIdent "Pi"), [a, EAbs b body]) ->
+      return (EApp (EIdent identElem) a, EApp (EIdent identElem) (subst [(bind2ident b, EIdent x)] bound body))
+    _ -> Nothing
   _ -> Nothing
  where
    proof = EApp (EIdent identProof)
@@ -830,6 +837,9 @@ term2linesMap proof = (raw, lns, relines)
  -- premisses of the rule (eigenvariables), the lines of its hypotheses are not
  psArg :: Int -> [QIdent] -> Maybe (Int, Int) -> Exp -> Exp -> ([Line Exp], [Int], [Int])
  psArg n cont c concl arg = case arg of
+   -- a function given as an argument (h (n => a), of h : for all families
+   -- ...): an object, not a proof, no lines
+   EAbs _ _ | ETyped _ t <- snd (splitAbs arg), not (headedBy identProof (snd (splitType t))) -> ([], [], [])
    EAbs _ _ ->
      let (binds, body) = splitAbs arg
          cont' = cont ++ map bind2ident binds
