@@ -436,6 +436,9 @@ exp2term exp = case specialDedukti2Informath callBacks exp of
 
     EApp (EAbs bind body) arg -> --- in case this appears: body[arg/x]
       GBetaRedexTerm (bind2coreIdent bind) (exp2term body) (exp2term arg)
+    -- the type of the elements of a set, in a formula (a function type
+    -- Elem A -> Elem B, an argument of a constant): the set A, not Elem(A)
+    EApp (EIdent f) x | isElemIdent f -> exp2term x
     EApp _ _ -> case splitApp exp of
       (fun, args) -> case fun of
         EIdent ident@(QIdent n) | elem n digitFuns -> case getNumber fun args of
