@@ -226,7 +226,7 @@ class Translator:
     # keyed by the short Agda name of the type, 'function', 'type', or '' for
     # the rest; a project extends or replaces them with VARIABLE_NAMES in its
     # config.py (Translator(..., variable_names=...))
-    VARIABLE_NAMES = {'Id': 'pqrs', '_＝_': 'pqrs', 'ℕ': 'nmkl', 'ℤ': 'klmn',
+    VARIABLE_NAMES = {'Id': 'pqrs', '_＝_': 'pqrs', 'ℕ': 'nmkl', 'Nat': 'nmkl', 'ℤ': 'klmn',
                       'function': 'fgh', 'type': 'ABCD', '': 'xyzuvw',
                       # in the logic of Informath: hypotheses, and propositions
                       'proof': ['h', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7', 'h8', 'h9'],

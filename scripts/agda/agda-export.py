@@ -157,14 +157,65 @@ def clause_ctx(tr, clause):
     return ctx
 
 
+def by_constructor(tr, d, dn, ty, c, ctx, xs, env):
+    """A definition whose body is a structure's constructor applied to its
+    fields (compositionLaw E = mkLawOfComposition (mappings E E) ... p), as
+    rocq-export.py and lean-export.py have it: the constant declared, with a
+    rewrite rule for each field that is not a proof (lawSet (compositionLaw
+    E) --> mappings E E), which Informath reads as "the set of the law ... is
+    ...". The structure's parameters are those of the definition's type."""
+    body = c['body']
+    if not tr.records or body[0] != 'con':
+        return None
+    cd = env.get(body[1], {})
+    rec = cd.get('data')
+    if rec not in tr.records:
+        return None
+    fields = env[rec].get('fields', [])
+    args = [e[2] for e in body[2] if e[0] == 'app']
+    if len(args) != len(fields):
+        return None
+    # the parameters: the arguments of the record in the definition's result type
+    t = d['type']
+    while t[0] == 'pi':
+        t = t[4]
+    params = [a[2] for a in t[2] if a[0] == 'app'] if t[0] == 'def' and t[1] == rec else []
+    lhs = ' '.join([dn] + xs)
+    lhs = '(%s)' % lhs if xs else lhs
+    rules = []
+    for f, a in zip(fields, args):
+        if tr.ends_in_prop(env[f]['type']) or tr.is_prop_type(strip_pis(env[f]['type'])):
+            continue
+        ps = [paren(tr.arg(p, ctx)) for p in params]
+        rules.append('[%s] %s --> %s' % (', '.join(xs), ' '.join([tr.names(f)] + ps + [lhs]), tr.term(a, ctx)))
+    if not rules:
+        return None
+    return 'def %s : %s.\n%s.' % (dn, ty, '\n'.join(rules))
+
+
+def strip_pis(t):
+    while t[0] == 'pi':
+        t = t[4]
+    return t
+
+
 def clause_names(d):
     """The names of the variables of a definition by one clause of variables,
     in the order of its arguments (Agda's type leaves the binders of its
     non-dependent arrows anonymous: NotIn : Obj -> Obj -> Prop, NotIn a b = ...)."""
     cs = [complete(c) for c in d.get('clauses', []) if c.get('body') is not None]
-    if len(cs) != 1 or not all(p[1][0] == 'var' for p in cs[0]['pats']):
+    if not cs:
         return None
-    return [p[1][1] for p in cs[0]['pats']]
+    if len(cs) == 1 and all(p[1][0] == 'var' for p in cs[0]['pats']):
+        return [p[1][1] for p in cs[0]['pats']]
+    # by pattern matching: a position that is a variable in every clause,
+    # named as the first clause names it (composite L x n: L, x; n is matched)
+    n = min(len(c['pats']) for c in cs)
+    out = []
+    for i in range(n):
+        ps = [c['pats'][i][1] for c in cs]
+        out.append(ps[0][1] if all(p[0] == 'var' for p in ps) else None)
+    return out
 
 
 def translator(env, names, propositions=()):
@@ -242,6 +293,9 @@ def function(tr, d, dn, ty, env=None, proofs=None):
         # the clause's variables are its telescope (its patterns may leave
         # out the hidden ones: left-unit = refl)
         xs = [v for v, k in ctx.items() if k != 'level']
+        by_ctor = by_constructor(tr, d, dn, ty, c, ctx, xs, env)
+        if by_ctor:
+            return by_ctor
         return 'def %s : %s :=\n  %s%s.' % (dn, ty, ''.join('%s => ' % x for x in xs), tr.term(c['body'], ctx))
     rules = []
     for c in cs:
