@@ -548,7 +548,7 @@ class Translator:
         """t with the variable x named v (the Dedukti name chosen for it); the
         JSON names variables by their Agda names, which the translation keeps
         unless they clash, so that renaming is rare."""
-        if v == self.var(x, {}) or x in ('_', ''):
+        if v == self.var(x, {}) or x == '':
             return t
         def go(u):
             if isinstance(u, list):
