@@ -539,7 +539,7 @@ class Translator:
                 return True
             if t and t[0] in ('lam',) and t[2] == x:
                 return False
-            if t and t[0] == 'pi' and t[2] == x:
+            if t and t[0] == 'pi' and t[2] == x and x != '_':
                 return self.occurs(x, t[3])
             return any(self.occurs(x, u) for u in t[1:])
         return False
@@ -556,7 +556,9 @@ class Translator:
                     return ['var', v] + [go(w) for w in u[2:]]
                 if u and u[0] == 'lam' and u[2] == x:
                     return u
-                if u and u[0] == 'pi' and u[2] == x:
+                # (a pi named _ is not dependent: it binds nothing, and a _
+                # in its body is the variable of a lambda named _ outside)
+                if u and u[0] == 'pi' and u[2] == x and x != '_':
                     return u[:3] + [go(u[3]), u[4]]
                 return [go(w) for w in u]
             return u
