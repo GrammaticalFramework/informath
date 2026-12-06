@@ -46,11 +46,17 @@ convertArg callbacks arg = case arg of
   (_, Right exp) -> callExp callbacks exp ---- ??
 
 specialDedukti2Informath :: CallBacks -> Exp -> Maybe (Expr, SCat)
-specialDedukti2Informath callbacks exp = case lambdaFlatten exp of
-  (EIdent (QIdent s), args) -> case lookupConstantFull s of
+specialDedukti2Informath callbacks exp = case splitApp exp of
+  (EIdent (QIdent s), plain) -> case lookupConstantFull s of
     -- only when fully applied: an unapplied 'not' (Injective not) has no tree of its category
     Just (cat, fun, argcats, _) | S.member cat mainCats && length args >= length argcats ->
       return (mkApp (mkCId fun) (map (convertArg callbacks) (zip argcats args)), cat)
+     where
+      -- a lambda argument is split into its variables and body only for a
+      -- function that binds variables (an Ident argument: \exists! x. P);
+      -- otherwise it is one argument (times_Term : Term -> Term -> Term
+      -- applied to x => f x, a function as a factor)
+      args = if elem "Ident" argcats then snd (lambdaFlatten exp) else map Right plain
     _ -> Nothing
   _ -> Nothing
 
