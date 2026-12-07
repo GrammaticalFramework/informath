@@ -333,7 +333,15 @@ exp2kind exp = case specialDedukti2Informath callBacks exp of
  Just (expr, "Kind") -> fg expr
  Just (expr, "Exp") -> GExpKind (fg expr)
  _ -> case exp of
+    -- an element of a set of functions (Agda's function type as the set of
+    -- a quantifier): a function, "a family indexed by N"
+    EApp (EIdent f) (EApp (EApp (EIdent (QIdent "Arr")) a) b) | f == identElem ->
+      GFunKind (GListArgKind [GKindArgKind (exp2kind (EApp (EIdent identElem) a))])
+               (exp2kind (EApp (EIdent identElem) b))
     EApp (EIdent f) x | f == identElem -> GElemKind (exp2kind x)
+    -- the set of functions itself as a kind (the set of a quantifier)
+    EApp (EApp (EIdent (QIdent "Arr")) a) b ->
+      exp2kind (EApp (EIdent identElem) exp)
     -- a structure of a kind is of that kind: Str GroupS, a group
     EApp f x | isStructureKind f -> exp2kind x
     EApp _ _ -> case splitApp exp of
