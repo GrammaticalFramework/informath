@@ -287,6 +287,8 @@ sem env t = case t of
     GCoreAndProp (sem env (GAdjProp a exp)) (sem env (GAdjProp b exp))
   GAdjProp adj (GBothAndExp x y) ->
     GCoreAndProp (sem env (GAdjProp adj x)) (sem env (GAdjProp adj y))
+  GNoun1Prop noun (GBothAndExp x y) ->
+    GCoreAndProp (sem env (GNoun1Prop noun x)) (sem env (GNoun1Prop noun y))
 
   GAdjProp adj exp -> case sem env adj of
     GAndAdj (GListAdj adjs)  ->
@@ -305,6 +307,14 @@ sem env t = case t of
       (GOrExp (GListExp exps)) ->
         GOrProp (GListProp [GAdjProp sa exp | exp <- exps])
       sexp -> GAdjProp sa sexp
+
+  -- "x and y are A's", "x or y is an A", as MathCore2Informath.groupProps makes it
+  GNoun1Prop noun exp -> case sem env exp of
+    GAndExp (GListExp exps) ->
+      GAndProp (GListProp [GNoun1Prop (sem env noun) x | x <- exps])
+    GOrExp (GListExp exps) ->
+      GOrProp (GListProp [GNoun1Prop (sem env noun) x | x <- exps])
+    sexp -> GNoun1Prop (sem env noun) sexp
 
   GAdjCCollProp adj (GListExp [x, y]) -> GAdjCProp adj (sem env x) (sem env y)
   ---- TODO: AdjCColl properly implemented in Dedukti

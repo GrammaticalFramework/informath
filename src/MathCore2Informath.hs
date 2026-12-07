@@ -461,8 +461,8 @@ aggregateHyposWith safe = aggregateHyposWithL safe False
 
 aggregateHyposWithL :: Bool -> Bool -> [GHypo] -> [GHypo]
 aggregateHyposWithL safe keep
-  | safe = pairProps . attachProps . groupVars . nounKinds . concatMap (splitVars . oneConjunction)
-  | otherwise = pairProps . attachProps . groupVars . foldl reorderVar [] . nounKinds . concatMap (splitVars . oneConjunction)
+  | safe = pairProps . samePredicate . attachProps . groupVars . nounKinds . concatMap (splitVars . oneConjunction)
+  | otherwise = pairProps . samePredicate . attachProps . groupVars . foldl reorderVar [] . nounKinds . concatMap (splitVars . oneConjunction)
  where
    -- a hypothesis that is a conjunction is "both A and B", as the semantics
    -- reads a conjunction with "and" as several hypotheses (semHypo)
@@ -478,6 +478,8 @@ aggregateHyposWithL safe keep
        GAdjProp adj (GBothAndExp x y)
      GAndProp (GListProp [_, _]) | GAdjProp (GAndAdj (GListAdj [a, b])) e <- aggregate p ->
        GAdjProp (GBothAndAdj a b) e
+     GAndProp (GListProp [_, _]) | GNoun1Prop noun (GAndExp (GListExp [x, y])) <- aggregate p ->
+       GNoun1Prop noun (GBothAndExp x y)
      GAndProp (GListProp [a, b]) -> GBothAndProp a b
      GAndProp (GListProp (a : bs@(_ : _))) -> GBothAndProp a (GAndProp (GListProp bs))
      _ -> p
@@ -605,6 +607,34 @@ aggregateHyposWithL safe keep
      GPropVarHypo _ p | not keep -> Just p
      _ -> Nothing
 
+   -- consecutive hypotheses that predicate the same noun or adjective of
+   -- different subjects as one: "assume that $f$ and $g$ are mappings";
+   -- also labelled ones, whose labels varless drops, unless they are kept;
+   -- the semantics splits the subjects into hypotheses in the same order (semHypo)
+   samePredicate :: [GHypo] -> [GHypo]
+   samePredicate hs = case hs of
+     h : rest | Just p <- propOfHypo h, Just same <- samePred p ->
+       let (qs, rest') = spanProps same rest
+       in case qs of
+            [] -> h : samePredicate rest
+            _ -> GPropHypo (aggregate (GAndProp (GListProp (p : qs)))) : samePredicate rest'
+     h : rest -> h : samePredicate rest
+     [] -> []
+   samePred :: GProp -> Maybe (GProp -> Bool)
+   samePred p = case p of
+     GNoun1Prop n _ -> Just (\q -> case q of
+       GNoun1Prop m _ -> m == n
+       _ -> False)
+     GAdjProp a _ -> Just (\q -> case q of
+       GAdjProp b _ -> b == a
+       _ -> False)
+     _ -> Nothing
+   spanProps :: (GProp -> Bool) -> [GHypo] -> ([GProp], [GHypo])
+   spanProps same hs = case hs of
+     h : rest | Just q <- propOfHypo h, same q ->
+       let (qs, rest') = spanProps same rest in (q : qs, rest')
+     _ -> ([], hs)
+
    pairProps :: [GHypo] -> [GHypo]
    pairProps hs = case hs of
      -- not after a negation, which scoped would make "both not A and B",
@@ -646,6 +676,13 @@ getAdjArgs :: [GProp] -> GAdj -> Maybe ([GExp], [GProp])
 getAdjArgs props a = case props of
   GAdjProp b y : pp | a == b -> do
     (exps, ps) <- getAdjArgs pp a
+    return (y : exps, ps)
+  _ -> return ([], props)
+
+getNoun1Args :: [GProp] -> GNoun1 -> Maybe ([GExp], [GProp])
+getNoun1Args props n = case props of
+  GNoun1Prop m y : pp | n == m -> do
+    (exps, ps) <- getNoun1Args pp n
     return (y : exps, ps)
   _ -> return ([], props)
 
@@ -708,6 +745,10 @@ groupProps conj = groups where
         _ -> case getAdjArgs pp a of
           Just (exps@(_:_), ps) -> (GAdjProp a (expConj conj (GListExp (x:exps)))) : groups ps
           _ -> p : groups pp
+    -- "x and y are A's"
+    p@(GNoun1Prop n x) : pp -> case getNoun1Args pp n of
+      Just (exps@(_:_), ps) -> GNoun1Prop n (expConj conj (GListExp (x:exps))) : groups ps
+      _ -> p : groups pp
     p@(GFormulaProp (GEquationFormula (GBinaryEquation lt a b))) : pp ->
       case getEquations pp b of
         Just (eqs, ps) | conj == "and" -> (GFormulaProp (GEquationFormula (GChainEquation lt a eqs))) : groups ps
