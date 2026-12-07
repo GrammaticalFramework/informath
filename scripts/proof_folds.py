@@ -503,6 +503,12 @@ def latex_html(t):
     t = re.sub(r'\\verb#(.*?)#', lambda m: '<code>%s</code>' % m.group(1), t)
     t = re.sub(r'\\texttt\{((?:[^{}]|\{[^{}]*\})*)\}', lambda m: '<code>%s</code>' % m.group(1).replace('\\_', '_'), t)
     t = re.sub(r'\\textbf\{([^{}$]*)\}', r'<b>\1</b>', t)
+    return bullet_lists(t)
+
+
+def bullet_lists(t):
+    """The bullet lists of a text (RunInformath -bullet-lists) as HTML lists,
+    which MathJax does not render; as readingHtml in src/HtmlDoc.hs."""
     t = t.replace('\\begin{itemize}', '<ul>').replace('\\end{itemize}', '</ul>')
     return re.sub(r'\\item\b\s*', '<li>', t)
 
