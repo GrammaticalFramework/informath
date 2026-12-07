@@ -122,8 +122,8 @@ term ctx t = case t of
   Var i es -> arr ["var", s (at i), elims es]
   Def f es -> arr ["def", s (prettyShow f), elims es]
   Con c _ es -> arr ["con", s (prettyShow (conName c)), elims es]
-  Lam ai b -> arr ["lam", hid (getHiding ai), s (absName b), term (under b) (unAbs b)]
-  Pi a b -> arr ["pi", hid (getHiding a), s (if isAbs b then absName b else "_"), term ctx (unEl (unDom a)),
+  Lam ai b -> arr ["lam", hid (getHiding ai), s (bound b), term (under b) (unAbs b)]
+  Pi a b -> arr ["pi", hid (getHiding a), s (if isAbs b then bound b else "_"), term ctx (unEl (unDom a)),
                  term (under b) (unEl (unAbs b))]
   Sort so -> arr ["sort", s (prettyShow so)]
   Lit l -> arr ["lit", s (prettyShow l)]
@@ -132,9 +132,15 @@ term ctx t = case t of
   _ -> arr ["other", s (prettyShow t)]
   where
     at i = if i < length ctx then ctx !! i else "_v" ++ show i
-    -- a binder (Abs) extends the context, a non-dependent one (NoAbs) does not
+    -- a binder (Abs) extends the context, a non-dependent one (NoAbs) does not;
+    -- a name already in the context is renamed, so that a variable of the
+    -- body never names the wrong binder (an instance of a lemma can put a
+    -- bound x of the lemma around a free x of the context)
     under :: Abs a -> [String]
-    under b = if isAbs b then absName b : ctx else ctx
+    under b = if isAbs b then bound b : ctx else ctx
+    bound :: Abs a -> String
+    bound b = let x = absName b in
+      if x `notElem` ctx then x else head [ y | i <- [1 :: Int ..], let y = x ++ show i, y `notElem` ctx ]
     isAbs :: Abs a -> Bool
     isAbs b = case b of
       Abs{} -> True
