@@ -38,6 +38,8 @@ import Agda.Syntax.Common.Pretty (prettyShow)
 import Agda.Syntax.Position (rStart, posLine)
 import Agda.Syntax.Abstract.Name (qnameName, nameBindingSite)
 import Agda.Syntax.TopLevelModuleName (TopLevelModuleName)
+import Agda.TypeChecking.Free (Free, allFreeVars)
+import qualified Data.IntSet as IntSet
 
 data Opts = Opts { optEnabled :: Bool, optDir :: FilePath }
 
@@ -133,14 +135,18 @@ term ctx t = case t of
   where
     at i = if i < length ctx then ctx !! i else "_v" ++ show i
     -- a binder (Abs) extends the context, a non-dependent one (NoAbs) does not;
-    -- a name already in the context is renamed, so that a variable of the
-    -- body never names the wrong binder (an instance of a lemma can put a
-    -- bound x of the lemma around a free x of the context)
-    under :: Abs a -> [String]
+    -- a binder is renamed when its body uses a variable of the context with
+    -- the same name, which it would capture (an instance of a lemma can put
+    -- a bound x of the lemma around a free x of the context)
+    under :: Free a => Abs a -> [String]
     under b = if isAbs b then bound b : ctx else ctx
-    bound :: Abs a -> String
+    bound :: Free a => Abs a -> String
     bound b = let x = absName b in
-      if x `notElem` ctx then x else head [ y | i <- [1 :: Int ..], let y = x ++ show i, y `notElem` ctx ]
+      if not (captures x b) then x
+      else head [ y | i <- [1 :: Int ..], let y = x ++ show i, y `notElem` ctx ]
+    captures :: Free a => String -> Abs a -> Bool
+    captures x b = isAbs b && x `elem` ctx &&
+      or [ ctx !! (j - 1) == x | j <- IntSet.toList (allFreeVars (unAbs b)), j >= 1, j - 1 < length ctx ]
     isAbs :: Abs a -> Bool
     isAbs b = case b of
       Abs{} -> True
