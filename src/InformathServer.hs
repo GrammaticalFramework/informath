@@ -38,10 +38,10 @@ import Environment
 import InformathAPI (readEnv, envWithFlags, fullGrammarFile, engGrammarFile, constantTableFile, informathRootVar,
                      mkLanguage, reachableGFFunctions, readGFGrammar, freshExportDir)
 import FormalismFilter (checkFormalismSource)
-import BuildConstantTable (SymbolTable, buildSymbolTable, backConstantTable, constantTable,
+import BuildConstantTable (SymbolTable, buildSymbolTable, backConstantTable, constantTable, builtinSet,
                            tryParseConstantTableEntry, symbolTableErrors, deduktiFunctions)
 import Dedukti.PrintDedukti (printTree)
-import InformathAPI (parseDeduktiModuleErrorFree, parseDeduktiModule, baseConstantFile)
+import InformathAPI (parseDeduktiModuleErrorFree, parseDeduktiModule, baseConstantFile, unknownWordsInTex)
 import Dedukti.AbsDedukti
 import Dedukti.ErrM (pattern Ok, pattern Bad)
 
@@ -57,8 +57,8 @@ import System.IO (hPutStrLn, stderr)
 import System.FilePath ((</>))
 import Control.Concurrent (threadDelay)
 import Control.Monad (forever)
-import Data.List (isPrefixOf, isInfixOf, nub)
-import Data.Char (toLower, isSpace)
+import Data.List (isPrefixOf, isInfixOf, nub, intercalate)
+import Data.Char (toLower, isSpace, isLower, isUpper)
 import Data.IORef
 import System.Directory (listDirectory, removeDirectoryRecursive)
 import Text.JSON (encode, toJSObject, showJSON)
@@ -232,6 +232,24 @@ tableDescription t = unlines $
 moduleJmts :: Module -> [Jmt]
 moduleJmts (MJmts jmts) = jmts
 
+-- | The words of a constant's name: its last part (after __), split at _ and
+-- before capitals (minFac: min fac), in lower case.
+nameWords :: String -> [String]
+nameWords name = words (map toLower (split (lastPart name)))
+ where
+  lastPart s = case breakOn "__" s of
+    (_, Just rest) -> lastPart rest
+    (a, Nothing) -> a
+  breakOn sep s = case s of
+    [] -> ([], Nothing)
+    _ | sep `isPrefixOf` s -> ([], Just (drop (length sep) s))
+    c : rest -> let (a, b) = breakOn sep rest in (c : a, b)
+  split s = case s of
+    a : b : rest | isLower a && isUpper b -> a : ' ' : split (b : rest)
+    '_' : rest -> ' ' : split rest
+    c : rest -> c : split rest
+    [] -> []
+
 -- | For a tooltip: the comment at the beginning of the module, the number of its
 -- declarations (lines that start with a name and a colon), and its path.
 baseDescription :: MenuBase -> String
@@ -277,6 +295,7 @@ handleRequest server req = do
       b : _ -> answer 200 "text/plain" (baseText b)
       [] -> answer 404 "text/plain" ("not in the base module menu: " ++ param "name" ++ "\n")
     (m, "/check-entries") | elem m ["GET", "POST"] -> withTables checkRequest
+    (m, "/draft-entries") | elem m ["GET", "POST"] -> withTables draftRequest
     (m, "/run") | elem m ["GET", "POST"] -> withTables runRequest
     _ -> return (answer 404 "text/plain" ("not found: " ++ reqMethod req ++ " " ++ path ++ "\n"))
  where
@@ -397,6 +416,77 @@ handleRequest server req = do
         Right consistency -> answer 200 "text/plain" (unlines (report ++ ["", "All " ++ show (length rs) ++
                                 " entries can be parsed. Against the Dedukti input:"] ++
                                 (if null consistency then ["no problems"] else consistency)))
+
+  -- POST /draft-entries: for Dedukti input, drafts of entries for the constants
+  -- that have none in the chosen tables and entries (theorems excepted): the first
+  -- phrase made of the constant's name and type that the grammar parses, else a
+  -- comment to edit; for text input, the words that are not in the grammar
+  draftRequest chosen = do
+    env <- reqEnv [] chosen entries
+    let input = filter (/= '\r') (param "input")
+        format = param "format"
+    (drafts, notes) <- case format of
+      f | elem f ["tex", "txt", "md"] -> do
+        let ws = unknownWordsInTex env input
+        _ <- evaluate (length ws)
+        return ("", if null ws then "All words of the input are in the grammar."
+                    else "Words of the input that are not in the grammar: " ++
+                         unwords [w ++ (if k > 1 then " (" ++ show k ++ ")" else "") | (w, k) <- ws] ++
+                         "\n(entries cannot add words; they map Dedukti constants to the words of the grammar)")
+      "dk" -> case parseDeduktiModuleErrorFree input of
+        Nothing -> return ("", "The Dedukti input cannot be parsed.")
+        Just mo -> do
+          let st = symbolTable env
+              missing = [(c, typ) | (c, typ@(_, res)) <- deduktiFunctions mo,
+                                    M.notMember c (constantTable st), S.notMember c (builtinSet st),
+                                    not ("Proof" `isPrefixOf` printTree res)]
+          ds <- mapM (draftEntry env) missing
+          let ok = length [() | (True, _) <- ds]
+          return (unlines (map snd ds),
+                  if null missing then "All constants of the input (theorems excepted) have entries."
+                  else show (length missing) ++ " constants without entries: " ++ show ok ++
+                       " drafts can be parsed, " ++ show (length missing - ok) ++
+                       " are comments to edit (# lines). Edit the drafts and Check them.")
+      _ -> return ("", "Drafts are made for Dedukti input; for text input, the words not in the grammar are listed.")
+    return (answer 200 "application/json" (encode (toJSObject [("entries", showJSON drafts), ("notes", showJSON notes)])))
+
+  -- a draft: whether it can be parsed, and its lines (the type of the constant as a comment, then the entry)
+  draftEntry env (c, (hypos, res)) = do
+    let name = printTree c
+        n = length hypos
+        -- (isTriangular: triangular)
+        phrase = unwords (case nameWords name of
+                            w : ws@(_ : _) | elem w ["is", "has"] -> ws
+                            ws -> ws)
+        resS = printTree res
+        args k = case k of
+          1 -> "#1"
+          _ -> intercalate ", " ["#" ++ show i | i <- [1 .. k - 1]] ++ " and #" ++ show k
+        candidates
+          | resS == "Prop" = case n of
+              0 -> [phrase]
+              1 -> ["#1 is " ++ phrase, "#1 is a " ++ phrase, "#1 " ++ phrase ++ "s"]
+              2 -> ["#1 and #2 are " ++ phrase, "#1 is " ++ phrase ++ " to #2", "#1 " ++ phrase ++ "s #2", "#1 " ++ phrase ++ " #2",
+                    "#1 is a " ++ phrase ++ " of #2"]
+              k -> [args k ++ " are " ++ phrase]
+          | "Elem" `isPrefixOf` resS = case n of
+              0 -> [phrase, "the " ++ phrase]
+              k -> ["the " ++ phrase ++ " of " ++ args k]
+          | elem resS ["Set", "Type"] = case n of
+              0 -> [phrase]
+              k -> [phrase ++ " of " ++ args k, "the " ++ phrase ++ " of " ++ args k]
+          | otherwise = []
+        entryLine cand = name ++ " : \"" ++ cand ++ "\""
+        typeComment = "# " ++ name ++ " : " ++ intercalate " -> " (map printTree hypos ++ [resS])
+    parsed <- mapM (\cand -> do
+                     r <- try (evaluate (case tryParseConstantTableEntry (grammar env) (symbolTableLang env) (entryLine cand) of
+                                           Ok _ -> True
+                                           Bad _ -> False))
+                     return (cand, either (\e -> const False (e :: SomeException)) id r)) candidates
+    return $ case [cand | (cand, True) <- parsed] of
+      cand : _ -> (True, typeComment ++ "\n" ++ entryLine cand)
+      [] -> (False, typeComment ++ "\n# " ++ entryLine (if null candidates then "..." else head candidates) ++
+                    "   <- edit: the grammar cannot parse this")
 
   runRequest chosen = do
     rs <- if null entries then return [] else entryResults

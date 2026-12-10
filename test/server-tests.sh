@@ -97,5 +97,7 @@ status info 200 $U/info
 status base-module 200 "$U/base-module?name=natdedrules.dk"
 status search 200 "$U/symboltables?q=prime"
 status check-entries 200 $U/check-entries --data-urlencode entries@$OUT/entries.dkgf
+curl -s $U/draft-entries --data-urlencode format=dk --data-urlencode 'input=perfect : Elem Nat -> Prop.' >$OUT/draft.json
+if grep -q 'perfect : \\"#1 is perfect\\"' $OUT/draft.json; then pass "draft-entries"; else fail "draft-entries: $(cat $OUT/draft.json)"; fi
 
 if [ $failures = 0 ]; then echo "all server tests passed"; else echo "$failures server tests FAILED"; exit 1; fi

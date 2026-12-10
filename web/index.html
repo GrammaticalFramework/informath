@@ -133,6 +133,7 @@
       <textarea id="entries" spellcheck="false" placeholder="constant : form | form ...   (see Example)"></textarea>
       <div class="small-actions">
         <button id="check">Check</button>
+        <button id="draft" title="for Dedukti input: drafts of entries for its constants that have none; for text: the words not in the grammar">Draft entries</button>
         <button id="example-entries">Example</button>
         <button id="clear-entries">Clear</button>
         <span>Check parses each entry with the grammar, and with Dedukti input, checks the table against it</span>
@@ -347,6 +348,21 @@ $("example-entries").onclick = () => {
   $("input").value = exampleInput;
   $("checkout").textContent = "Loaded example entries and a Dedukti input that uses them: Run it with and without the entries (Clear) to compare.";
   updateCmd();
+};
+$("draft").onclick = async () => {
+  $("checkout").textContent = "drafting...";
+  const body = new URLSearchParams({ entries: $("entries").value, symboltables: chosenTables().join(","),
+                                     base: chosenBases().join(","), format: $("format").value, input: $("input").value });
+  const r = await fetch("draft-entries", { method: "POST", body });
+  if (!r.ok) { $("checkout").textContent = await r.text(); return; }
+  const d = await r.json();
+  if (d.entries) {
+    const old = $("entries").value;
+    $("entries").value = old + (old && !old.endsWith("\n") ? "\n" : "") + (old ? "\n" : "") +
+      "# drafts for the constants without entries (edit them, then Check)\n" + d.entries;
+    updateCmd();
+  }
+  $("checkout").textContent = d.notes;
 };
 $("clear-entries").onclick = () => { $("entries").value = ""; $("checkout").textContent = ""; updateCmd(); };
 $("entries").oninput = updateCmd;
