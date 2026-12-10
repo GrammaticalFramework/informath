@@ -48,6 +48,15 @@
   #hits td { padding: 2px 8px; border-bottom: 1px solid #f0f0f2; vertical-align: top; white-space: pre-wrap; }
   #hits td.where { color: var(--muted); white-space: nowrap; }
   #hits mark { background: #fde68a; }
+  .tablecols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .tablecols { grid-template-columns: 1fr; } }
+  #entries { height: 180px; }
+  .small-actions { display: flex; gap: 8px; margin-top: 6px; align-items: center; }
+  .small-actions button { font: 13px system-ui, sans-serif; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+  .small-actions span { color: var(--muted); font-size: 12px; }
+  #checkout { margin: 8px 0 0; font-size: 12px; white-space: pre-wrap; max-height: 300px; overflow: auto; }
+  #checkout:empty { display: none; }
+  #checkout .bad { color: var(--err); }
 </style>
 </head>
 <body>
@@ -100,12 +109,27 @@
 </main>
 <section id="tables">
   <h2>Symbol tables</h2>
-  <div class="menu" id="menu"></div>
-  <div class="search">
-    <input type="text" id="q" placeholder="search the chosen tables: a constant, a word, a GF function..." spellcheck="false">
-    <span id="hitcount"></span>
+  <div class="tablecols">
+    <div>
+      <div class="menu" id="menu"></div>
+      <div class="search">
+        <input type="text" id="q" placeholder="search the chosen tables: a constant, a word, a GF function..." spellcheck="false">
+        <span id="hitcount"></span>
+      </div>
+      <div id="hits"></div>
+    </div>
+    <div>
+      <label for="entries">Your entries <span style="text-transform:none;letter-spacing:0">(added after the chosen tables, overriding them, in every Run)</span></label>
+      <textarea id="entries" spellcheck="false" placeholder="constant : form | form ...   (see Example)"></textarea>
+      <div class="small-actions">
+        <button id="check">Check</button>
+        <button id="example-entries">Example</button>
+        <button id="clear-entries">Clear</button>
+        <span>Check parses each entry with the grammar, and with Dedukti input, checks the table against it</span>
+      </div>
+      <pre id="checkout"></pre>
+    </div>
   </div>
-  <div id="hits"></div>
 </section>
 <script>
 const $ = id => document.getElementById(id);
@@ -156,6 +180,7 @@ function langArgs() {
   return informalize ? ["-to-lang=" + l] : ["-from-lang=" + l];
 }
 function allArgs() { return argList().concat(langArgs()); }
+function entryCount() { return $("entries").value.split("\n").filter(l => l.trim() && !l.startsWith("#")).length; }
 let defaultTables = [];
 function chosenTables() { return [...document.querySelectorAll("#menu input:checked")].map(c => c.value); }
 function tableArgs() {
@@ -165,8 +190,9 @@ function tableArgs() {
 function updateCmd() {
   const f = $("format").value;
   const formalism = { lean: "lean", v: "rocq", agda: "agda" }[f];
+  const n = entryCount();
   $("cmd").textContent = "RunInformath " + (formalism ? ["-from-formalism=" + formalism] : []).concat(allArgs(), tableArgs()).join(" ") +
-    (f === "stdin" ? " < input" : " input." + f);
+    (f === "stdin" ? " < input" : " input." + f) + (n ? "   (+ your " + n + (n === 1 ? " entry)" : " entries)") : "");
   for (const b of $("chips").children) b.classList.toggle("on", argList().includes(b.textContent));
 }
 for (const c of chips) {
@@ -192,7 +218,7 @@ async function run() {
   const t0 = performance.now();
   $("time").textContent = "running...";
   const body = new URLSearchParams({ args: allArgs().join(" "), format: $("format").value, input: $("input").value,
-                                     symboltables: chosenTables().join(",") });
+                                     symboltables: chosenTables().join(","), entries: $("entries").value });
   try {
     const r = await fetch("run", { method: "POST", body });
     const text = await r.text();
@@ -259,6 +285,51 @@ function search() {
   }, 200);
 }
 $("q").oninput = search;
+
+// symbol table entries typed in on the page
+const exampleEntries =
+`# An entry: a Dedukti constant, a colon, and its forms, separated by |
+# The first form is the main one; the others are synonyms and symbolic forms.
+# Lines starting with # are comments (or directives such as #DROP, #MACRO).
+
+# A function of the grammar, as -find-gf finds it for a word:
+nonneg : nonnegative_Adj
+
+# An example phrase in quotes, parsed with the grammar; #1, #2 are the arguments:
+coprime : "#1 and #2 are coprime"
+perfect : "#1 is perfect"
+
+# A form in $...$ is LaTeX, used in formulas; it is printed as a macro,
+# which -to-latex-doc defines:
+cube : "the cube of #1" | $#1^{3}$
+`;
+const exampleInput =
+`nonneg : Elem Int -> Prop.
+coprime : Elem Nat -> Elem Nat -> Prop.
+perfect : Elem Nat -> Prop.
+cube : Elem Int -> Elem Int.
+cube_square : (x : Elem Int) -> Proof (Eq (cube x) (times x (pow x 2))).
+coprime_succ : (n : Elem Nat) -> Proof (coprime n (succ n)).
+six_perfect : Proof (perfect 6).
+`;
+$("example-entries").onclick = () => {
+  $("entries").value = exampleEntries;
+  $("format").value = "dk";
+  $("input").value = exampleInput;
+  $("checkout").textContent = "Loaded example entries and a Dedukti input that uses them: Run it with and without the entries (Clear) to compare.";
+  updateCmd();
+};
+$("clear-entries").onclick = () => { $("entries").value = ""; $("checkout").textContent = ""; updateCmd(); };
+$("entries").oninput = updateCmd;
+$("check").onclick = async () => {
+  $("checkout").textContent = "checking...";
+  const body = new URLSearchParams({ entries: $("entries").value, symboltables: chosenTables().join(","),
+                                     format: $("format").value, input: $("input").value });
+  const r = await fetch("check-entries", { method: "POST", body });
+  const t = await r.text();
+  $("checkout").innerHTML = t.split("\n").map(l => /BAD:|^    |cannot|^no entry|MISMATCH|OUT OF RANGE/.test(l)
+    ? '<span class="bad">' + esc(l) + "</span>" : esc(l)).join("\n");
+};
 // the descriptions of the flags, from -help, as tooltips of the flag buttons
 fetch("help").then(r => r.text()).then(t => {
   $("help").textContent = t;

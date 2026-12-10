@@ -1127,6 +1127,8 @@ tryParseSymbolTable env ls = map tryParse ils
   where
     -- the blank lines skipped, the others numbered as in the file
     ils = [(i, l) | (i, l) <- zip [1..] ls, not (all isSpace l)]
+    -- comments and directives (# lines) are not parsed
+    tryParse (i, s) | take 1 s == "#" = if isFlag "-keep-ok-entries" env then s else unwords ["#line", show i, "OK:", s]
     tryParse (i, s) = case tryParseConstantTableEntry (grammar env) (fromLang env) s of
       Ok _ | isFlag "-keep-ok-entries" env -> s
       Ok _ -> unwords ["#line", show i, "OK:", s]

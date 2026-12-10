@@ -48,7 +48,8 @@ are refused with status 400; Agda, Lean and Rocq source is sent as input instead
 | `GET /` | the web page, `web/index.html` (read at each request, so it can be edited while the server runs) |
 | `GET /help` | `RunInformath -help` |
 | `GET /info` | JSON: the languages, the flags allowed in requests, the symbol table menu, the time limit, the warnings of the grammar check |
-| `POST /run` or `GET /run` | form fields `args`, `format`, `input`, optionally `symboltables` |
+| `POST /run` or `GET /run` | form fields `args`, `format`, `input`, optionally `symboltables` and `entries` |
+| `POST /check-entries` | form fields `entries`, `symboltables`, `format`, `input`: the entries parsed one by one, and the table checked against the input if it is Dedukti |
 | `GET /symboltables?q=...&tables=...` | JSON: the lines of the tables (default all in the menu) that contain `q`, case ignored; at most 1000, with the total count |
 
 `format` is the suffix that the input file would have on the command line: `dk`, `tex` (or `txt`, `md`),
@@ -65,6 +66,15 @@ removed afterwards. If the export fails, the answer has the messages of Agda, Le
 the default tables, and the tables are read in the order of the menu, later entries overriding earlier ones.
 Each combination is built when it is first asked for and then kept: the first request with
 the 27,000 lines of the Mathlib definitions takes about 0.3 seconds, and later ones are as fast as the others.
+
+`entries` are symbol table lines typed in on the page, in the syntax of `.dkgf` files. They are added after the
+chosen tables, so they override them, and they are not kept: a request with entries builds its table anew.
+Each entry is first parsed with the grammar, as with `-try-symboltable`; if some cannot be, the request is refused
+(status 400) with the report. `/check-entries` gives the report without running anything, and if all entries
+can be parsed, it also checks the whole table against the Dedukti input, as `RunInformath <file>.dkgf` checks
+a table against the base module: the constants of the input (not theorems) that have no entry, a `#i` beyond
+the arguments of a constant, and forms whose types do not fit the constant's. The page's Example button loads
+some entries with a Dedukti input that uses them.
 
 ```
 curl localhost:8080/run --data-urlencode format=dk --data-urlencode args=-to-lang=Fre \
@@ -112,5 +122,4 @@ with the chosen symbol table. The HTTP library is `httpd-shed`, which GF also us
 
 ## Not yet
 
-- Symbol table entries typed in on the page, parsed and checked (as with `-try-symboltable`) and added to the chosen tables.
 - A choice of base modules as well (needed by `-typecheck` and `-proof-text` with other theories than the default).

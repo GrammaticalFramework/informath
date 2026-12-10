@@ -1,3 +1,4 @@
+{-# LANGUAGE PatternSynonyms #-}
 -- | The server mode of RunInformath: RunInformath -server reads the grammar, the
 -- base module and the symbol tables once, and then answers HTTP requests, each
 -- of which is like a command line: flags, an input format (the suffix of the
@@ -8,11 +9,14 @@
 --   GET  /help        RunInformath -help
 --   GET  /info        the languages, the flags allowed in requests and the symbol table menu, in JSON
 --   POST /run         form fields args, format, input, and optionally symboltables (a comma-separated
---                     list of names in the menu, used instead of the default tables like -symboltables);
+--                     list of names in the menu, used instead of the default tables like -symboltables)
+--                     and entries (symbol table lines, added after them, if they can all be parsed);
 --                     the same as GET /run?args=...&format=...&input=...
 --   GET  /symboltables?tables=...&q=...
 --                     the lines of the named tables (default: all in the menu) that contain q
 --                     (case ignored; all lines if q is empty), at most 1000, in JSON
+--   POST /check-entries   form fields entries, symboltables, format, input: the entries parsed one
+--                     by one, and the table checked against the input if it is Dedukti
 --
 -- The flags that build the environment (-base, -grammar, -symboltables, ...)
 -- are given when the server is started, except -from-lang, whose morphology is
@@ -32,7 +36,11 @@ import Environment
 import InformathAPI (readEnv, envWithFlags, fullGrammarFile, engGrammarFile, constantTableFile, informathRootVar,
                      mkLanguage, reachableGFFunctions, readGFGrammar, freshExportDir)
 import FormalismFilter (checkFormalismSource)
-import BuildConstantTable (SymbolTable, buildSymbolTable, backConstantTable)
+import BuildConstantTable (SymbolTable, buildSymbolTable, backConstantTable, constantTable,
+                           tryParseConstantTableEntry, symbolTableErrors, deduktiFunctions)
+import Dedukti.PrintDedukti (printTree)
+import InformathAPI (parseDeduktiModuleErrorFree)
+import Dedukti.ErrM (pattern Ok, pattern Bad)
 
 import Network.Shed.Httpd
 import Network.URI (uriPath, uriQuery)
@@ -47,7 +55,7 @@ import System.FilePath ((</>))
 import Control.Concurrent (threadDelay)
 import Control.Monad (forever)
 import Data.List (isPrefixOf, isInfixOf, nub)
-import Data.Char (toLower)
+import Data.Char (toLower, isSpace)
 import Data.IORef
 import System.Directory (listDirectory, removeDirectoryRecursive)
 import Text.JSON (encode, toJSObject, showJSON)
@@ -125,7 +133,8 @@ informathServer help adjustArgs run runFormalism args0 = do
         Nothing -> let st = buildSymbolTable gr (symbolTableLang env)
                                 (concat [tableLines t | t <- menu, elem (tableName t) chosen])
                    in (M.insert chosen st m, st))
-      -- the environment of a request: its flags, its tables, and the tables of an export (not kept)
+      -- the environment of a request: its flags, its tables, and the lines of
+      -- more tables (of an export, typed in on the page), not kept
       requestEnv fs chosen extra = do
         let env1 = envWithFlags env (adjustArgs fs ++ args)
             env2 = if flagHasValue "-from-lang" fs
@@ -134,10 +143,9 @@ informathServer help adjustArgs run runFormalism args0 = do
                    else env1
             chosen' = if null chosen then defaultNames else chosen
             withTable st = env2 {symbolTable = st, reachableFunctions = reachableGFFunctions (backConstantTable st)}
-        if not (null extra) then do
-          more <- mapM readFile extra
+        if not (null extra) then
           return $ withTable (buildSymbolTable gr (symbolTableLang env)
-                     (concat [tableLines t | t <- menu, elem (tableName t) chosen'] ++ concatMap lines more))
+                     (concat [tableLines t | t <- menu, elem (tableName t) chosen'] ++ extra))
         else if chosen' == defaultNames then return env2
         else fmap withTable (tableOf chosen')
       server = ServerState root port help allowed seconds menu defaultNames env requestEnv run runFormalism warnings
@@ -225,6 +233,7 @@ handleRequest server req = do
     ("GET", "/help") -> return (answer 200 "text/plain" (unlines (serverHelpText server)))
     ("GET", "/info") -> return (answer 200 "application/json" info)
     ("GET", "/symboltables") -> withTables (\chosen -> return (answer 200 "application/json" (search chosen)))
+    ("POST", "/check-entries") -> withTables checkRequest
     (m, "/run") | elem m ["GET", "POST"] -> withTables runRequest
     _ -> return (answer 404 "text/plain" ("not found: " ++ reqMethod req ++ " " ++ path ++ "\n"))
  where
@@ -275,7 +284,65 @@ handleRequest server req = do
          ("matches", showJSON [toJSObject [("table", showJSON n), ("line", showJSON i), ("text", showJSON l)] |
                                  (n, i, l) <- take 1000 hits])])
 
+  -- the symbol table entries typed in on the page, added after the chosen tables
+  entries = lines (filter (/= '\r') (param "entries"))
+
+  -- each entry line parsed: Nothing if it is all right, else the error
+  entryResults = do
+    let env = startEnv server
+    rs <- sequence [do r <- try (evaluate (case tryParseConstantTableEntry (grammar env) (symbolTableLang env) l of
+                                    Ok _ -> Nothing
+                                    Bad m -> Just m))
+                       let r' = either (\e -> Just (errorMessage e)) id r
+                       _ <- evaluate (maybe 0 length r')
+                       return (i, l, r')
+                   | (i, l) <- zip [1 :: Int ..] entries, not (all isSpace l), take 1 l /= "#"]
+    return rs
+  entryReport rs = [unwords ["line", show i, maybe "OK:" (const "BAD:") r, l] ++ maybe "" (\m -> "\n    " ++ m) r |
+                    (i, l, r) <- rs]
+
+  -- POST /check-entries: the entries parsed one by one, and if all are all right, the whole
+  -- table checked against the Dedukti input (if it is Dedukti), as with RunInformath <file>.dkgf
+  checkRequest chosen = do
+    rs <- entryResults
+    let bad = [r | (_, _, Just r) <- rs]
+        report = entryReport rs
+    if null rs then return (answer 200 "text/plain" "no entries\n")
+    else if not (null bad) then
+      return (answer 200 "text/plain" (unlines (report ++ ["", show (length bad) ++ " of " ++ show (length rs) ++
+                                                         " entries cannot be parsed with the grammar."])))
+    else do
+      checked <- try (do
+        env <- requestEnvironment server [] chosen entries
+        _ <- evaluate (M.size (constantTable (symbolTable env)))
+        let consistency = case (param "format", parseDeduktiModuleErrorFree (param "input")) of
+              -- (a constant whose type is a Proof is a theorem, whose name is only a label)
+              ("dk", Just mo) ->
+                 let theorems = [printTree c | (c, (_, res)) <- deduktiFunctions mo, "Proof" `isPrefixOf` printTree res]
+                 in [case words m of
+                       "MISSING" : "IN" : "TABLE:" : c -> "no entry for " ++ unwords c ++ " (its name is shown as it is)"
+                       _ -> m
+                    | m <- symbolTableErrors mo (grammar env) (symbolTable env),
+                      case words m of
+                        "MISSING" : "IN" : "TABLE:" : c -> notElem (unwords c) theorems
+                        _ -> True]
+              ("dk", Nothing) -> ["(the Dedukti input cannot be parsed, so the entries are not checked against it)"]
+              _ -> ["(with Dedukti input, the entries would also be checked against its declarations)"]
+        _ <- evaluate (length (concat consistency))
+        return consistency)
+      return $ case checked of
+        Left e -> answer 200 "text/plain" (unlines (report ++ ["", "the table cannot be built: " ++ errorMessage e]))
+        Right consistency -> answer 200 "text/plain" (unlines (report ++ ["", "All " ++ show (length rs) ++
+                                " entries can be parsed. Against the Dedukti input:"] ++
+                                (if null consistency then ["no problems"] else consistency)))
+
   runRequest chosen = do
+    rs <- if null entries then return [] else entryResults
+    if any (\(_, _, r) -> r /= Nothing) rs
+      then return (answer 400 "text/plain" (unlines ("the symbol table entries cannot all be parsed:" : entryReport rs)))
+      else runRequest' chosen
+
+  runRequest' chosen = do
     let args = words (param "args")
         bad = [a | a <- args, not ("-" `isPrefixOf` a) || notElem (takeWhile (/= '=') a) allowed]
         format = filter (/= '.') (param "format")
@@ -288,7 +355,7 @@ handleRequest server req = do
       else if elem format formalismFormats then runFormalismRequest chosen args format input
       else do
         result <- try (timeout (seconds * 1000000) (do
-                    env <- requestEnvironment server args chosen []
+                    env <- requestEnvironment server args chosen entries
                     out <- runner server env args mfile input
                     _ <- evaluate (length out)
                     return out))
@@ -319,7 +386,9 @@ handleRequest server req = do
       let file = dir </> (name ++ "." ++ format)
       writeFile file input
       result <- try (timeout (seconds * 1000000) (do
-                  let mkEnv tables fs = requestEnvironment server fs chosen tables
+                  let mkEnv tables fs = do
+                        more <- mapM readFile tables
+                        requestEnvironment server fs chosen (concatMap lines more ++ entries)
                   out <- formalismRunner server mkEnv formalism file (args ++ ["-export-dir=" ++ dir])
                   _ <- evaluate (length out)
                   return out)) `finally` removeDirectoryRecursive dir
