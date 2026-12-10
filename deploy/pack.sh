@@ -21,6 +21,21 @@ trap 'rm -rf "$TMP"' EXIT
 mkdir "$TMP/informath"
 git archive HEAD | tar -x -C "$TMP/informath"
 cp share/InformathFull.pgf share/InformathEng.pgf "$TMP/informath/share/"
+# the generated modules, which git does not keep either: src/Informath.hs (from the
+# grammar, by make), the parsers and printers of Dedukti, Agda, Lean, Rocq (by BNFC)
+MODULES=$(awk '/other-modules:/ {f = 1; next}
+               f && /^ *[A-Z][A-Za-z0-9.]*,? *$/ {gsub(/[ ,]/, ""); print; next}
+               f {f = 0}' informath.cabal | sort -u)
+for m in $MODULES; do
+  for d in app src src/typetheory; do
+    f=$d/$(echo "$m" | tr . /).hs
+    if [ -f "$f" ]; then
+      [ -f "$TMP/informath/$f" ] || { mkdir -p "$(dirname "$TMP/informath/$f")"; cp "$f" "$TMP/informath/$f"; }
+      break
+    fi
+  done
+done
+[ -f "$TMP/informath/src/Informath.hs" ] || { echo "missing src/Informath.hs: build it with make" >&2; exit 1; }
 mkdir -p "$TMP/informath/tables"
 for t in "$@"; do
   case "$t" in
