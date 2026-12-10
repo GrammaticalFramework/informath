@@ -53,7 +53,7 @@ import Control.Concurrent (forkIO, newEmptyMVar, putMVar, takeMVar)
 import System.Exit (ExitCode(..))
 import System.Directory (getTemporaryDirectory, removeFile, createDirectoryIfMissing, listDirectory, doesFileExist)
 import System.IO (openTempFile, hClose, hPutStr, stderr, hGetContents)
-import System.FilePath ((</>), takeBaseName, dropExtension)
+import System.FilePath ((</>), takeBaseName, takeFileName, dropExtension)
 import Control.Exception (try, evaluate, SomeException, IOException, onException)
 import Control.Monad (foldM, forM)
 import System.Timeout (timeout)
@@ -629,7 +629,7 @@ exportFromFormalism root formalism file dir = do
     Left e -> error ("-from-formalism needs python3: " ++ show e)
     Right (code, out, err) ->
       if code /= ExitSuccess
-      then error ("export of " ++ file ++ " failed: " ++ script ++ "\n" ++
+      then error ("export of " ++ takeFileName file ++ " failed:\n" ++
                   unlines (reverse (take 40 (reverse (lines (out ++ err))))))
       else hPutStr stderr (out ++ err)
   -- the module is named after the file (Agda: its module name, ending with it)

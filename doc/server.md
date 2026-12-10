@@ -53,7 +53,7 @@ are refused with status 400; Agda, Lean and Rocq source is sent as input instead
 | `POST /run` or `GET /run` | form fields `args`, `format`, `input`, optionally `symboltables`, `entries` and `base` |
 | `GET /macros`, `POST /macros` | `symboltables`, `entries`: the LaTeX macros of the tables and entries, in JSON, for KaTeX |
 | `GET /katex/...` | KaTeX (`web/katex/`): `katex.min.js`, `katex.min.css` and the fonts, no other files |
-| `POST /draft-entries` | form fields `input`, `format`, `symboltables`, `base`, `entries`: JSON with drafts of entries for the constants of a Dedukti input that have none (theorems excepted), and notes; for text input, the words that are not in the grammar |
+| `POST /draft-entries` | form fields `input`, `format`, `symboltables`, `base`, `entries`: JSON with drafts of entries for the constants of a Dedukti, Agda, Lean or Rocq input that have none (theorems excepted), and notes; for text input, the words that are not in the grammar |
 | `POST /check-entries` | form fields `entries`, `symboltables`, `format`, `input`: the entries parsed one by one, and the table checked against the input if it is Dedukti |
 | `GET /base-module?name=...` | the text of a base module in the menu |
 | `GET /symboltables?q=...&tables=...` | JSON: the lines of the tables (default all in the menu) that contain `q`, case ignored; at most 1000, with the total count |
@@ -101,7 +101,9 @@ math" checkbox switches back to the raw text; code, JSON and LaTeX documents are
 The page's Draft entries button asks for drafts: for each constant without an entry, phrases made of its
 name (split at `__`, `_` and capitals, without a leading "is" or "has") and type ("#1 is perfect", "#1 and #2 are
 coprime", "the cube of #1", ...) are parsed with the grammar, and the first that can be is the draft; if none can,
-the draft is a comment to edit. The page's Example button loads
+the draft is a comment to edit. For Agda, Lean and Rocq input (by POST only), the drafts are made for its export to
+Dedukti, with the constants named as in the export (Agda's `even` is `even_`) and with the symbol tables that the
+export gives. The page's Example button loads
 some entries with a Dedukti input that uses them.
 
 ```

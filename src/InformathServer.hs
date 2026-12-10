@@ -41,7 +41,8 @@ import FormalismFilter (checkFormalismSource)
 import BuildConstantTable (SymbolTable, buildSymbolTable, backConstantTable, constantTable, builtinSet, macroTable,
                            tryParseConstantTableEntry, symbolTableErrors, deduktiFunctions)
 import Dedukti.PrintDedukti (printTree)
-import InformathAPI (parseDeduktiModuleErrorFree, parseDeduktiModule, baseConstantFile, unknownWordsInTex)
+import InformathAPI (parseDeduktiModuleErrorFree, parseDeduktiModule, baseConstantFile, unknownWordsInTex,
+                     exportFromFormalism, readDeduktiModule, fromFormalismConversion)
 import Dedukti.AbsDedukti
 import Dedukti.ErrM (pattern Ok, pattern Bad)
 
@@ -449,7 +450,10 @@ handleRequest server req = do
   -- that have none in the chosen tables and entries (theorems excepted): the first
   -- phrase made of the constant's name and type that the grammar parses, else a
   -- comment to edit; for text input, the words that are not in the grammar
-  draftRequest chosen = do
+  draftRequest chosen
+    | elem (param "format") formalismFormats =
+        draftFormalismRequest chosen (param "format") (filter (/= '\r') (param "input"))
+    | otherwise = do
     env <- reqEnv [] chosen entries
     let input = filter (/= '\r') (param "input")
         format = param "format"
@@ -463,20 +467,37 @@ handleRequest server req = do
                          "\n(entries cannot add words; they map Dedukti constants to the words of the grammar)")
       "dk" -> case parseDeduktiModuleErrorFree input of
         Nothing -> return ("", "The Dedukti input cannot be parsed.")
-        Just mo -> do
-          let st = symbolTable env
-              missing = [(c, typ) | (c, typ@(_, res)) <- deduktiFunctions mo,
-                                    M.notMember c (constantTable st), S.notMember c (builtinSet st),
-                                    not ("Proof" `isPrefixOf` printTree res)]
-          ds <- mapM (draftEntry env) missing
-          let ok = length [() | (True, _) <- ds]
-          return (unlines (map snd ds),
-                  if null missing then "All constants of the input (theorems excepted) have entries."
-                  else show (length missing) ++ " constants without entries: " ++ show ok ++
-                       " drafts can be parsed, " ++ show (length missing - ok) ++
-                       " are comments to edit (# lines). Edit the drafts and Check them.")
-      _ -> return ("", "Drafts are made for Dedukti input; for text input, the words not in the grammar are listed.")
-    return (answer 200 "application/json" (encode (toJSObject [("entries", showJSON drafts), ("notes", showJSON notes)])))
+        Just mo -> draftsFor env mo
+      _ -> return ("", "Drafts are made for Dedukti, Agda, Lean and Rocq input; for text input, the words not in the grammar are listed.")
+    return (draftAnswer drafts notes)
+
+  draftAnswer drafts notes =
+    answer 200 "application/json" (encode (toJSObject [("entries", showJSON drafts), ("notes", showJSON notes)]))
+
+  -- for Agda, Lean and Rocq input: the drafts for its export to Dedukti, with
+  -- the names as they are after the conversion (Agda's even: even_), and with
+  -- the symbol tables that the export gives
+  draftFormalismRequest chosen format input = withFormalismSource format input (\formalism dir file -> do
+    (dk, tables) <- exportFromFormalism (serverRoot server) formalism file dir
+    more <- mapM readFile tables
+    env <- reqEnv [] chosen (concatMap lines more ++ entries)
+    mo <- readDeduktiModule [dk]
+    (drafts, notes) <- draftsFor env (fromFormalismConversion env formalism mo)
+    return (draftAnswer drafts (notes ++ "\n(the constants as they are named in the export to Dedukti)")))
+
+  -- the drafts for the constants of a module without entries, and a note about them
+  draftsFor env mo = do
+    let st = symbolTable env
+        missing = [(c, typ) | (c, typ@(_, res)) <- deduktiFunctions mo,
+                              M.notMember c (constantTable st), S.notMember c (builtinSet st),
+                              not ("Proof" `isPrefixOf` printTree res)]
+    ds <- mapM (draftEntry env) missing
+    let ok = length [() | (True, _) <- ds]
+    return (unlines (map snd ds),
+            if null missing then "All constants of the input (theorems excepted) have entries."
+            else show (length missing) ++ " constants without entries: " ++ show ok ++
+                 " drafts can be parsed, " ++ show (length missing - ok) ++
+                 " are comments to edit (# lines). Edit the drafts and Check them.")
 
   -- a draft: whether it can be parsed, and its lines (the type of the constant as a comment, then the entry)
   draftEntry env (c, (hypos, res)) = do
@@ -539,10 +560,6 @@ handleRequest server req = do
     if not (null bad)
       then return (answer 400 "text/plain" ("not allowed in a request: " ++ unwords bad ++
                                            "\nallowed flags: " ++ unwords allowed ++ "\n"))
-      -- (only by POST, which browsers always send with an Origin, while a GET can come
-      -- from another page without one, if the browser does not give Sec-Fetch-Site)
-      else if elem format formalismFormats && reqMethod req /= "POST" then
-        return (answer 405 "text/plain" "Agda, Lean and Rocq input can only be sent by POST\n")
       else if elem format formalismFormats then runFormalismRequest chosen args format input
       else do
         result <- try (timeout (seconds * 1000000) (do
@@ -559,7 +576,17 @@ handleRequest server req = do
 
   -- Agda, Lean or Rocq source text: checked, written in a fresh directory, and
   -- exported and read as with -from-formalism; the directory is removed afterwards
-  runFormalismRequest chosen args format input = do
+  runFormalismRequest chosen args format input = withFormalismSource format input (\formalism dir file -> do
+    let mkEnv tables fs = do
+          more <- mapM readFile tables
+          reqEnv fs chosen (concatMap lines more ++ entries)
+    out <- formalismRunner server mkEnv formalism file (args ++ ["-export-dir=" ++ dir])
+    return (answer 200 (if elem "-to-html-doc" args then "text/html" else "text/plain") out))
+
+  -- the source text checked, written in a fresh directory, and given to k with the
+  -- formalism, the directory and the file, within the time limit; the directory is
+  -- removed afterwards
+  withFormalismSource format input k = do
     let formalism = if format == "v" then "rocq" else format
         problems = checkFormalismSource formalism input
         seconds = timeLimit server
@@ -568,7 +595,11 @@ handleRequest server req = do
           m : _ -> m
           [] -> "Input"
         name = if formalism == "agda" then agdaModule else "Input"
-    if not (null problems) then
+    -- (only by POST, which browsers always send with an Origin, while a GET can come
+    -- from another page without one, if the browser does not give Sec-Fetch-Site)
+    if reqMethod req /= "POST" then
+      return (answer 405 "text/plain" "Agda, Lean and Rocq input can only be sent by POST\n")
+    else if not (null problems) then
       return (answer 400 "text/plain" (unlines ("the input is refused, as exporting it could run programs:" : problems)))
     else if elem '.' name || elem '/' name then
       return (answer 400 "text/plain" ("use a module name without dots: " ++ name ++ "\n"))
@@ -577,18 +608,15 @@ handleRequest server req = do
       let file = dir </> (name ++ "." ++ format)
       writeFile file input
       result <- try (timeout (seconds * 1000000) (do
-                  let mkEnv tables fs = do
-                        more <- mapM readFile tables
-                        reqEnv fs chosen (concatMap lines more ++ entries)
-                  out <- formalismRunner server mkEnv formalism file (args ++ ["-export-dir=" ++ dir])
-                  _ <- evaluate (length out)
-                  return out)) `finally` removeDirectoryRecursive dir
+                  r <- k formalism dir file
+                  _ <- evaluate (length (resBody r))
+                  return r)) `finally` removeDirectoryRecursive dir
       return $ case result of
         -- the messages of the export without the name of the temporary directory
         -- (on macOS, the temporary directory is also written under /private)
         Left e -> answer 500 "text/plain" (replace (dir ++ "/") "" (replace ("/private" ++ dir ++ "/") "" (errorMessage e)))
         Right Nothing -> answer 503 "text/plain" ("time limit of " ++ show seconds ++ " seconds exceeded\n")
-        Right (Just out) -> answer 200 (if elem "-to-html-doc" args then "text/html" else "text/plain") out
+        Right (Just r) -> r
 
 replace :: String -> String -> String -> String
 replace old new s = case s of

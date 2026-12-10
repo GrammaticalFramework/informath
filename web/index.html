@@ -103,7 +103,7 @@
     <label for="args">Flags</label>
     <input type="text" id="args" placeholder="e.g. -variations -to-formalism=lean" spellcheck="false">
     <div class="chips" id="chips"></div>
-    <label for="input">Input <span class="examples">&nbsp; examples: <a data-ex="dk">Dedukti</a><a data-ex="tex">text</a><a data-ex="lean">Lean</a><a data-ex="rocq">Rocq</a></span></label>
+    <label for="input">Input <span class="examples">&nbsp; examples: <a data-ex="dk">Dedukti</a><a data-ex="tex">text</a><a data-ex="lean">Lean</a><a data-ex="rocq">Rocq</a><a data-ex="agda">Agda</a></span></label>
     <textarea id="input" spellcheck="false"></textarea>
     <div class="pos" id="pos"></div>
     <div class="actions">
@@ -183,6 +183,19 @@ Definition double (n : nat) : nat := n + n.
 
 Theorem double_le : forall n : nat, n <= double n.
 Proof. intro n. unfold double. lia. Qed.
+`},
+  agda: { format: "agda", input:
+`module Even where
+
+open import Agda.Builtin.Nat
+
+-- everything used must be defined here or imported (Agda.Builtin, Agda's standard library)
+data even : Nat → Set where
+  even-zero : even zero
+  even-suc-suc : (n : Nat) → even n → even (suc (suc n))
+
+two-even : even 2
+two-even = even-suc-suc 0 even-zero
 `}
 };
 // common flags as toggles; the rest are typed in the flags field

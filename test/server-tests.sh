@@ -97,6 +97,10 @@ status info 200 $U/info
 status base-module 200 "$U/base-module?name=natdedrules.dk"
 status search 200 "$U/symboltables?q=prime"
 status check-entries 200 $U/check-entries --data-urlencode entries@$OUT/entries.dkgf
+printf 'def isSmall (n : Nat) : Prop := n < 10\n' >$OUT/draft.lean
+curl -s $U/draft-entries --data-urlencode format=lean --data-urlencode input@$OUT/draft.lean >$OUT/draft-lean.json
+if grep -q 'isSmall : \\"#1 is small\\"' $OUT/draft-lean.json; then pass "draft-entries-lean"; else fail "draft-entries-lean: $(cat $OUT/draft-lean.json)"; fi
+status draft-formalism-by-get 405 -G $U/draft-entries --data-urlencode format=lean --data-urlencode input@$OUT/draft.lean
 status katex 200 $U/katex/katex.min.js
 status katex-font 200 $U/katex/fonts/KaTeX_Main-Regular.woff2
 status katex-other-file 404 --path-as-is $U/katex/fonts/../../../Makefile
