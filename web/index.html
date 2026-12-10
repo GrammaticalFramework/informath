@@ -211,7 +211,7 @@ two-even = even-suc-suc 0 even-zero
 // common flags as toggles; the rest are typed in the flags field
 const chips = ["-variations", "-json", "-to-formalism=lean", "-to-formalism=agda", "-to-formalism=rocq",
                "-to-formalism=dedukti", "-to-symbolic-latex", "-to-latex-doc", "-to-html-doc", "-bullet-lists",
-               "-trees", "-typecheck", "-proof-text", "-proof-statements", "-formalize", "-find-gf"];
+               "-trees", "-typecheck", "-proof-text", "-proof-text-with-statements", "-formalize", "-find-gf"];
 
 function argList() { return $("args").value.split(/\s+/).filter(a => a); }
 function langArgs() {

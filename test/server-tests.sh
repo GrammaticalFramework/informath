@@ -63,8 +63,8 @@ same natural test/natural.tex -- format=tex input@test/natural.tex
 same sigma test/sigma.dktex -- format=dktex input@test/sigma.dktex
 same proof-text -proof-text -base=test/natdedrules.dk -add-symboltables=test/natdrop.dkgf test/natdedproofs.dk -- \
   format=dk args=-proof-text base=natdedrules.dk symboltables=baseconstants.dkgf,natdrop.dkgf input@test/natdedproofs.dk
-same proof-statements -proof-text -proof-statements -base=test/natdedrules.dk -add-symboltables=test/natdrop.dkgf test/natdedproofs.dk -- \
-  format=dk "args=-proof-text -proof-statements" base=natdedrules.dk symboltables=baseconstants.dkgf,natdrop.dkgf input@test/natdedproofs.dk
+same proof-statements -proof-text-with-statements -base=test/natdedrules.dk -add-symboltables=test/natdrop.dkgf test/natdedproofs.dk -- \
+  format=dk args=-proof-text-with-statements base=natdedrules.dk symboltables=baseconstants.dkgf,natdrop.dkgf input@test/natdedproofs.dk
 printf 'coprime : "#1 and #2 are coprime"\nperfect : "#1 is perfect"\n' >$OUT/entries.dkgf
 printf 'coprime : Elem Nat -> Elem Nat -> Prop.\nperfect : Elem Nat -> Prop.\nc : (n : Elem Nat) -> Proof (coprime n (succ n)).\np : Proof (perfect 6).\n' >$OUT/entries-input.dk
 same entries -add-symboltables=$OUT/entries.dkgf $OUT/entries-input.dk -- \

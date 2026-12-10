@@ -769,7 +769,7 @@ dropInstanceHypotheses (MJmts jmts) = MJmts (map drop jmts)
 proofTextDocument :: Env -> [String] -> String
 proofTextDocument = proofDemoFile
 
--- | With -proof-statements: a LaTeX document of all the declarations, in order,
+-- | With -proof-text-with-statements: a LaTeX document of all the declarations, in order,
 -- each with its name and its reading in the output language, and the proof texts
 -- (by name) after the statements of the theorems.
 proofStatementsDocument :: Env -> [Jmt] -> [(String, String)] -> String
@@ -1343,7 +1343,7 @@ showProofDemo env base mo = proofDemo env base mo (proofLinearizers env) (proofT
 showProofDemoSafe :: Env -> Module -> Module -> IO String
 showProofDemoSafe env base mo = do
   pieces <- showProofDemoPieces env base mo
-  return $ if isFlag "-proof-statements" env
+  return $ if isFlag "-proof-text-with-statements" env
            then proofStatementsDocument env (moduleJmtList mo) [(c, s) | (QIdent c, s) <- pieces]
            else proofDemoFile env (map snd pieces)
 
