@@ -283,13 +283,13 @@ $("run").onclick = run;
 
 // rendered math: the $...$ of text output with KaTeX, with the macros of the tables and entries
 let lastOutput = null, macroCache = {};
-const codeFlags = ["-to-lean", "-to-agda", "-to-rocq", "-to-dedukti", "-json", "-to-latex-doc", "-to-html-doc",
-                   "-dedukti-tokens", "-find-gf", "-to-gf"];
+// the flags whose output is code, data or a whole LaTeX document: shown raw
+const codeFlags = ["-to-formalism", "-formalize", "-json", "-to-latex-doc", "-to-html-doc", "-dedukti-tokens",
+                   "-find-gf", "-trees", "-parse-only", "-unknown-words", "-unknown-idents"];
 function mathOutput(text) {
   const t = text.trimStart();
   return typeof katex !== "undefined" && text.includes("$") && !t.startsWith("{") && !t.startsWith("[") &&
-    !text.includes("\\documentclass") && !allArgs().some(a => codeFlags.some(f => a.startsWith(f))) &&
-    !["lean", "v", "agda"].includes($("format").value) || false;
+    !text.includes("\\documentclass") && !allArgs().some(a => codeFlags.some(f => a.startsWith(f)));
 }
 async function macros() {
   const key = chosenTables().join(",") + "\n" + $("entries").value;
