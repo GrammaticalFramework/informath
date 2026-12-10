@@ -39,7 +39,7 @@ A request can give any other flag of `RunInformath -help`, such as `-to-lang`, `
 `-to-formalism`, `-variations`, `-json` or `-proof-text`. It can also give `-from-lang`:
 the morphology of each language is built the first time a request uses it.
 Flags that read or write files or run exports (`-from-formalism`, `-export-dir`, `-loop`, ...)
-are refused with status 400.
+are refused with status 400; Agda, Lean and Rocq source is sent as input instead (below).
 
 ## The requests
 
@@ -52,8 +52,14 @@ are refused with status 400.
 | `GET /symboltables?q=...&tables=...` | JSON: the lines of the tables (default all in the menu) that contain `q`, case ignored; at most 1000, with the total count |
 
 `format` is the suffix that the input file would have on the command line: `dk`, `tex` (or `txt`, `md`),
-`dktex`, `gft`, `dkgf` or `json`. With `stdin`, or no format, the input is standard input, as with
-`-formalize`, `-find-gf`, `-linearize` or plain Dedukti.
+`dktex`, `gft`, `dkgf`, `json`, or `agda`, `lean`, `v` (Rocq). With `stdin`, or no format, the input is
+standard input, as with `-formalize`, `-find-gf`, `-linearize` or plain Dedukti.
+
+With `agda`, `lean` or `v`, the input is written in a fresh temporary directory (an Agda file named
+after its `module` line, the others `Input`) and read as with `-from-formalism`: exported to Dedukti
+by `scripts/<formalism>/`, with the symbol table of the export added to the chosen tables, and with
+the same flags as a `.dk` file (`-proof-text`, `-to-html-doc`, `-to-formalism`, ...). The directory is
+removed afterwards. If the export fails, the answer has the messages of Agda, Lean or Rocq.
 
 `symboltables` is a comma-separated list of names in the menu (file names). Like `-symboltables`, it replaces
 the default tables, and the tables are read in the order of the menu, later entries overriding earlier ones.
@@ -68,10 +74,39 @@ curl localhost:8080/run --data-urlencode format=dk --data-urlencode args=-to-lan
 The answer is `text/plain`, or `text/html` with `-to-html-doc`. An error, such as a Dedukti parse error,
 has status 500 and the message, and a request over the time limit has status 503.
 
+## Safety
+
+Exporting Agda, Lean or Rocq source means elaborating it, and elaboration can run programs.
+So the server has three safeguards:
+
+1. **A check of the source** (`src/FormalismFilter.hs`). The input is refused (status 400, with the
+   lines and reasons) if it contains, anywhere, also in comments and strings:
+   - Lean: `#eval`, `run_cmd`, `run_elab`, `run_meta`, `run_tac`, `initialize`, the commands that define
+     syntax and elaborators (`elab`, `macro`, `syntax`, ...), `unsafe`, `implemented_by`, `extern`, `init`,
+     `native_decide` and `native`, the elaborator attributes, `include_str`; and any `import` other than of `Init`.
+     Without the Lean library, the file cannot reach the elaborator, so it cannot define new commands or tactics.
+   - Rocq: `Load`, `Declare ML Module` and `Add ML Path` (the token `ML`), `LoadPath`, `Redirect`, `Extraction`,
+     `Cd`, `Drop`; and any `Require` other than of the standard library (`From Stdlib Require Import Lia`,
+     `Require Import Stdlib.Arith`; also `Coq` and `Corelib`).
+   - Agda: `--allow-exec`, without which type checking cannot run programs.
+
+   A keyword is always written as the same token, so it cannot be hidden; a false alarm in a comment
+   only means that the comment must be changed. But this is a denylist: it lowers the risk, and does not
+   prove the input harmless.
+2. **Only the server's own page.** A request whose `Host` header is not `localhost:<port>` or `127.0.0.1:<port>`
+   (DNS rebinding), or whose `Origin` header is another site's, gets status 403: another web page open in
+   the browser could otherwise send requests to the server.
+3. **The time limit kills the export.** The export runs in a process group of its own, which is interrupted
+   at the time limit, with the Lean, Rocq or Agda process that the script started.
+
+The server listens on localhost only. Offering it to other people would need more: running the exports
+in a sandbox, such as a container.
+
 ## Code
 
 `src/InformathServer.hs` is the server. To run a request, it calls `runText` of `app/RunInformath.hs`, the
-same function that the command line uses on the contents of its input file. It calls `runText` with the
+same function that the command line uses on the contents of its input file, or for Agda, Lean and Rocq
+`fromFormalism`, as `-from-formalism` does. It calls `runText` with the
 environment of the request, `envWithFlags` of `src/InformathAPI.hs` applied to the request's flags,
 with the chosen symbol table. The HTTP library is `httpd-shed`, which GF also uses.
 

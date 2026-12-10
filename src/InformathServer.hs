@@ -18,7 +18,11 @@
 -- are given when the server is started, except -from-lang, whose morphology is
 -- built when it is first asked for; flags that read or write files or
 -- that run other programs on files (-from-formalism, -export-dir, -loop) are
--- not allowed in requests. The symbol tables of a request are chosen from a menu
+-- not allowed in requests; but Agda, Lean and Rocq source text can be sent
+-- (formats agda, lean, v), which is exported as with -from-formalism, if it
+-- passes the check of FormalismFilter. Only requests from the server's own
+-- page are accepted (the Host and Origin headers), so that another web page
+-- open in the browser cannot send any. The symbol tables of a request are chosen from a menu
 -- given when the server is started (-symboltable-menu, default the tables in share/),
 -- and each combination is built when it is first asked for.
 
@@ -26,7 +30,8 @@ module InformathServer (informathServer, serverHelp) where
 
 import Environment
 import InformathAPI (readEnv, envWithFlags, fullGrammarFile, engGrammarFile, constantTableFile, informathRootVar,
-                     mkLanguage, reachableGFFunctions, readGFGrammar)
+                     mkLanguage, reachableGFFunctions, readGFGrammar, freshExportDir)
+import FormalismFilter (checkFormalismSource)
 import BuildConstantTable (SymbolTable, buildSymbolTable, backConstantTable)
 
 import Network.Shed.Httpd
@@ -34,7 +39,7 @@ import Network.URI (uriPath, uriQuery)
 import Network.Socket (tupleToHostAddress)
 import qualified Codec.Binary.UTF8.String as UTF8
 
-import Control.Exception (SomeException, try, evaluate)
+import Control.Exception (SomeException, try, evaluate, finally)
 import System.Timeout (timeout)
 import System.Environment (getEnv)
 import System.IO (hPutStrLn, stderr)
@@ -44,7 +49,7 @@ import Control.Monad (forever)
 import Data.List (isPrefixOf, isInfixOf, nub)
 import Data.Char (toLower)
 import Data.IORef
-import System.Directory (listDirectory)
+import System.Directory (listDirectory, removeDirectoryRecursive)
 import Text.JSON (encode, toJSObject, showJSON)
 import PGF (PGF, languages, showLanguage, buildMorpho, functions, showCId)
 import qualified Data.Set as S
@@ -68,17 +73,21 @@ serverHelp = [
 fixedFlags :: [String]
 fixedFlags = words
   "-base -symboltables -add-symboltables -grammar -symboltable-lang -check-constant-table \
-  \-server -port -timeout -symboltable-menu -from-formalism -export-dir -proof-timeout -proof-all-steps -loop -help"
+  \-server -port -timeout -symboltable-menu -from-formalism -export-dir -loop -help"
 
 -- | A symbol table of the menu: its name (the file name), path, and lines.
 data MenuTable = MenuTable { tableName :: String, tablePath :: FilePath, tableLines :: [String] }
 
 type Runner = Env -> [String] -> Maybe (FilePath, String) -> String -> IO String
 
--- | The help text, a function that adjusts the flags (as main does), the function
--- that runs a request, and the command line flags.
-informathServer :: [String] -> ([String] -> [String]) -> Runner -> [String] -> IO ()
-informathServer help adjustArgs run args0 = do
+-- | -from-formalism: with a function that makes the environment from the symbol
+-- tables of the export and the flags, the formalism, the source file, the flags.
+type FormalismRunner = ([FilePath] -> [String] -> IO Env) -> String -> FilePath -> [String] -> IO String
+
+-- | The help text, a function that adjusts the flags (as main does), the functions
+-- that run a request and a request of a formalism, and the command line flags.
+informathServer :: [String] -> ([String] -> [String]) -> Runner -> FormalismRunner -> [String] -> IO ()
+informathServer help adjustArgs run runFormalism args0 = do
   root <- getEnv informathRootVar
   -- the full grammar, unless another one is given, so that all its languages can be asked for
   let args = [a | a <- args0, not (any (`isPrefixOf` a) ["-port", "-timeout", "-symboltable-menu"])] ++
@@ -116,16 +125,22 @@ informathServer help adjustArgs run args0 = do
         Nothing -> let st = buildSymbolTable gr (symbolTableLang env)
                                 (concat [tableLines t | t <- menu, elem (tableName t) chosen])
                    in (M.insert chosen st m, st))
-      requestEnv fs chosen = do
+      -- the environment of a request: its flags, its tables, and the tables of an export (not kept)
+      requestEnv fs chosen extra = do
         let env1 = envWithFlags env (adjustArgs fs ++ args)
             env2 = if flagHasValue "-from-lang" fs
                    then let l = mkLanguage gr (argValue "-from-lang" english fs)
                         in env1 {fromLang = l, morpho = morphos M.! l}
                    else env1
-        if null chosen || chosen == defaultNames then return env2 else do
-          st <- tableOf chosen
-          return env2 {symbolTable = st, reachableFunctions = reachableGFFunctions (backConstantTable st)}
-      server = ServerState root help allowed seconds menu defaultNames env requestEnv run warnings
+            chosen' = if null chosen then defaultNames else chosen
+            withTable st = env2 {symbolTable = st, reachableFunctions = reachableGFFunctions (backConstantTable st)}
+        if not (null extra) then do
+          more <- mapM readFile extra
+          return $ withTable (buildSymbolTable gr (symbolTableLang env)
+                     (concat [tableLines t | t <- menu, elem (tableName t) chosen'] ++ concatMap lines more))
+        else if chosen' == defaultNames then return env2
+        else fmap withTable (tableOf chosen')
+      server = ServerState root port help allowed seconds menu defaultNames env requestEnv run runFormalism warnings
   _ <- initServerBind port (tupleToHostAddress (127, 0, 0, 1)) (handle server)
   hPutStrLn stderr ("RunInformath server at http://localhost:" ++ show port ++ "/")
   forever (threadDelay 1000000000)
@@ -135,14 +150,16 @@ informathServer help adjustArgs run args0 = do
 
 data ServerState = ServerState {
   serverRoot :: FilePath,
+  serverPort :: Int,
   serverHelpText :: [String],
   allowedFlags :: [String],
   timeLimit :: Int,
   tableMenu :: [MenuTable],
   defaultTables :: [String],
   startEnv :: Env,
-  requestEnvironment :: [String] -> [String] -> IO Env,
+  requestEnvironment :: [String] -> [String] -> [FilePath] -> IO Env,
   runner :: Runner,
+  formalismRunner :: FormalismRunner,
   serverWarnings :: [String]
   }
 
@@ -168,10 +185,21 @@ grammarWarnings root args gr = do
 validFlags :: [String] -> [String]
 validFlags help = [takeWhile (/= '=') o | o@('-':_) : _ <- map words help]
 
+-- | Any error in answering a request is an answer with status 500.
 handle :: ServerState -> Request -> IO Response
 handle server req = do
+  r <- try (handleRequest server req >>= \resp -> evaluate (length (resBody resp)) >> return resp)
+  case r of
+    Right resp -> return resp
+    Left e -> do
+      hPutStrLn stderr ("error: " ++ show (e :: SomeException))
+      return (answer 500 "text/plain" (errorMessage e))
+
+handleRequest :: ServerState -> Request -> IO Response
+handleRequest server req = do
   hPutStrLn stderr (reqMethod req ++ " " ++ path ++ " " ++ take 200 (show [(k, v) | (k, v) <- params, k /= "input"]))
   case (reqMethod req, path) of
+    _ | not ownPage -> return (answer 403 "text/plain" "only requests from the server's own page are accepted\n")
     ("GET", p) | elem p ["/", "/index.html"] -> do
       page <- readFile (serverRoot server </> "web" </> "index.html")
       return (answer 200 "text/html" page)
@@ -182,11 +210,19 @@ handle server req = do
     _ -> return (answer 404 "text/plain" ("not found: " ++ reqMethod req ++ " " ++ path ++ "\n"))
  where
   path = uriPath (reqURI req)
+  -- the Host (if given) must be the server itself, against DNS rebinding, and the
+  -- Origin (which browsers give with a POST) its own page, against other pages
+  ownHosts = [h ++ ":" ++ show (serverPort server) | h <- ["localhost", "127.0.0.1"]]
+  -- (httpd-shed leaves the \r of the line in the value)
+  header h = lookup h [(map toLower k, trim v) | (k, v) <- reqHeaders req]
+  trim = reverse . dropWhile (`elem` " \r\t") . reverse . dropWhile (== ' ')
+  ownPage = maybe True (`elem` ownHosts) (header "host") &&
+            maybe True (`elem` ["http://" ++ h | h <- ownHosts]) (header "origin")
   params = formArguments (drop 1 (uriQuery (reqURI req))) ++
            (if reqMethod req == "POST" then formArguments (reqBody req) else [])
   -- a + is a space in form encoding, which queryToArguments leaves as it is
-  formArguments s = [(k, UTF8.decodeString v) |
-                     (k, v) <- queryToArguments (map (\c -> if c == '+' then ' ' else c) s)]
+  -- (its unEscapeString decodes the UTF-8 of %-escapes)
+  formArguments s = queryToArguments (map (\c -> if c == '+' then ' ' else c) s)
   param k = maybe "" id (lookup k params)
   allowed = allowedFlags server
   menu = tableMenu server
@@ -229,16 +265,59 @@ handle server req = do
     if not (null bad)
       then return (answer 400 "text/plain" ("not allowed in a request: " ++ unwords bad ++
                                            "\nallowed flags: " ++ unwords allowed ++ "\n"))
+      else if elem format formalismFormats then runFormalismRequest chosen args format input
       else do
         result <- try (timeout (seconds * 1000000) (do
-                    env <- requestEnvironment server args chosen
+                    env <- requestEnvironment server args chosen []
                     out <- runner server env args mfile input
                     _ <- evaluate (length out)
                     return out))
         return $ case result of
-          Left e -> answer 500 "text/plain" ("error: " ++ show (e :: SomeException) ++ "\n")
+          Left e -> answer 500 "text/plain" (errorMessage e)
           Right Nothing -> answer 503 "text/plain" ("time limit of " ++ show seconds ++ " seconds exceeded\n")
           Right (Just out) -> answer 200 (if elem "-to-html-doc" args then "text/html" else "text/plain") out
+
+  formalismFormats = ["agda", "lean", "v"]
+
+  -- Agda, Lean or Rocq source text: checked, written in a fresh directory, and
+  -- exported and read as with -from-formalism; the directory is removed afterwards
+  runFormalismRequest chosen args format input = do
+    let formalism = if format == "v" then "rocq" else format
+        problems = checkFormalismSource formalism input
+        seconds = timeLimit server
+        -- an Agda file is named after its module
+        agdaModule = case [m | l <- lines input, ["module", m, "where"] <- [words l]] of
+          m : _ -> m
+          [] -> "Input"
+        name = if formalism == "agda" then agdaModule else "Input"
+    if not (null problems) then
+      return (answer 400 "text/plain" (unlines ("the input is refused, as exporting it could run programs:" : problems)))
+    else if elem '.' name || elem '/' name then
+      return (answer 400 "text/plain" ("use a module name without dots: " ++ name ++ "\n"))
+    else do
+      dir <- freshExportDir name
+      let file = dir </> (name ++ "." ++ format)
+      writeFile file input
+      result <- try (timeout (seconds * 1000000) (do
+                  let mkEnv tables fs = requestEnvironment server fs chosen tables
+                  out <- formalismRunner server mkEnv formalism file (args ++ ["-export-dir=" ++ dir])
+                  _ <- evaluate (length out)
+                  return out)) `finally` removeDirectoryRecursive dir
+      return $ case result of
+        -- the messages of the export without the name of the temporary directory
+        Left e -> answer 500 "text/plain" (replace (dir ++ "/") "" (errorMessage e))
+        Right Nothing -> answer 503 "text/plain" ("time limit of " ++ show seconds ++ " seconds exceeded\n")
+        Right (Just out) -> answer 200 (if elem "-to-html-doc" args then "text/html" else "text/plain") out
+
+replace :: String -> String -> String -> String
+replace old new s = case s of
+  [] -> []
+  c : rest | old `isPrefixOf` s -> new ++ replace old new (drop (length old) s)
+           | otherwise -> c : replace old new rest
+
+-- | The message of an error, without the call stack of the Haskell code.
+errorMessage :: SomeException -> String
+errorMessage e = "error: " ++ unlines (takeWhile (not . ("CallStack (from" `isPrefixOf`)) (lines (show e)))
 
 answer :: Int -> String -> String -> Response
 answer code typ body =

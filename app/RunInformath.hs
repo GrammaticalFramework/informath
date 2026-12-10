@@ -27,14 +27,14 @@ main = do
   case invalidArgs xx of
     xs@(_:_) -> putStrLn ("invalid arguments: " ++ unwords xs ++ "; see -help")
     _ | elem "-server" xx && not (elem "-help" xx) ->
-          informathServer (helpMsg4 ++ serverHelpMsg) htmlLanguageArgs runText [x | x <- xx, x /= "-server"]
+          informathServer (helpMsg4 ++ serverHelpMsg) htmlLanguageArgs runText fromFormalism [x | x <- xx, x /= "-server"]
     _ ->  main4 xx
 
 main4 :: [String] -> IO ()
 main4 args0 = if elem "-help" args0 then mapM_ putStrLn (helpMsg4 ++ serverHelpMsg) else
   case (argValue "-from-formalism" "NONE" args, inputFileArg args) of
     ("NONE", _) -> readEnv args >>= \env -> runWith env args
-    (formalism, Just (file, _)) -> fromFormalism formalism file args
+    (formalism, Just (file, _)) -> fromFormalism (\_ as -> readEnv as) formalism file args >>= putLines
     _ -> putStrLn "-from-formalism needs a source file"
  where
   args = htmlLanguageArgs args0
@@ -49,8 +49,10 @@ htmlLanguageArgs args0 =
 -- scripts/<formalism>/, its identifiers are converted by the #CONV lines read
 -- backwards, and the Dedukti is processed as a .dk file would be; with the symbol
 -- tables made by the export (-hide.dkgf), into -export-dir or a temporary directory.
-fromFormalism :: String -> FilePath -> [String] -> IO ()
-fromFormalism formalism file args = do
+-- The environment is made by the function given, from these tables and the flags
+-- (readEnv on the command line, the environment of the request in the server).
+fromFormalism :: ([FilePath] -> [String] -> IO Env) -> String -> FilePath -> [String] -> IO String
+fromFormalism mkEnv formalism file args = do
   root <- getEnv "INFORMATH_ROOT"
   dir <- if flagHasValue "-export-dir" args then return (argValue "-export-dir" "." args)
          else freshExportDir file
@@ -61,7 +63,7 @@ fromFormalism formalism file args = do
       proofFlags = if proofsWanted && not (any (`elem` args) pflags) then pflags else []
       args1 = addSymbolTableFlags tables
                 ([a | a <- args, a /= file, takeWhile (/= '=') a /= "-from-formalism"] ++ proofFlags)
-  env0 <- readEnv args1
+  env0 <- mkEnv tables args1
   mo <- readDeduktiModule [dk]
   let conv = fromFormalismConversion env0 formalism
       mo' = conv mo
@@ -84,13 +86,13 @@ fromFormalism formalism file args = do
       writeFile f (printTree mo')
       return f
     hPutStrLn stderr ("-from-formalism: " ++ dk' ++ (if null tables then "" else " with " ++ unwords tables))
-    runWith env (args1 ++ [dk'])
+    readFile dk' >>= runText env args1 (Just (dk', "dk"))
 
 -- | With -proof-text, the proof texts of the theorems; with -to-html-doc, an HTML
 -- document of the declarations and their proofs. The proofs are the proof terms
 -- of the export (<M>-proofs.dk), or its tactic proofs (<M>-tactics.json, Rocq and
 -- Lean) as proof units by scripts/<formalism>/<formalism>-tactic-units.py.
-fromFormalismProofs :: Env -> String -> FilePath -> FilePath -> FilePath -> (Module -> Module) -> Module -> [String] -> IO ()
+fromFormalismProofs :: Env -> String -> FilePath -> FilePath -> FilePath -> (Module -> Module) -> Module -> [String] -> IO String
 fromFormalismProofs env formalism file dir stem conv (MJmts jmts) args = do
   root <- getEnv "INFORMATH_ROOT"
   let mod = takeBaseName stem
@@ -128,10 +130,9 @@ fromFormalismProofs env formalism file dir stem conv (MJmts jmts) args = do
         intro = "Informalized by RunInformath from " ++ takeFileName file ++ " (-from-formalism=" ++ formalism ++
                 "): its declarations exported to Dedukti, read in " ++ intercalate ", " (map languageNameOf (htmlLanguages args)) ++
                 " and as formulas, and the proofs of its theorems as proof texts."
-    page <- htmlDocument env title intro (Just formalism) sources (M.fromList proofs)
-              (includedDefs env jmts)
-    putStr page
-  else putStr (proofTextDocument env (map snd proofs))
+    htmlDocument env title intro (Just formalism) sources (M.fromList proofs)
+      (includedDefs env jmts)
+  else return (proofTextDocument env (map snd proofs))
  where
   languageNameOf = H.languageName
 
@@ -145,11 +146,12 @@ runWith env args = case inputFileArg args of
   Just (file, suffix) -> readFile file >>= runText env args (Just (file, suffix)) >>= putLines
   Nothing | elem "-loop" args -> loopInformath env
   Nothing -> getContents >>= runText env args Nothing >>= putLines
- where
-  -- line by line, so that the lines before an error are printed
-  putLines s = case break (== '\n') s of
-    (l, _:rest) -> putStrLn l >> putLines rest
-    (l, []) -> putStr l
+
+-- | Output line by line, so that the lines before an error are printed.
+putLines :: String -> IO ()
+putLines s = case break (== '\n') s of
+  (l, _:rest) -> putStrLn l >> putLines rest
+  (l, []) -> putStr l
 
 -- | The work of RunInformath on an input text, which is the contents of a file
 -- (its name and suffix given) or of standard input, as the output text.

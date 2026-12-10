@@ -47,12 +47,14 @@ import qualified Data.Set as S
 import Text.JSON (JSValue)
 import qualified Text.JSON as J
 import System.Environment(getEnv)
-import System.Process (readProcessWithExitCode)
+import System.Process (readProcessWithExitCode, createProcess, proc, CreateProcess(..), StdStream(..),
+                       waitForProcess, interruptProcessGroupOf, terminateProcess)
+import Control.Concurrent (forkIO, newEmptyMVar, putMVar, takeMVar)
 import System.Exit (ExitCode(..))
 import System.Directory (getTemporaryDirectory, removeFile, createDirectoryIfMissing, listDirectory, doesFileExist)
-import System.IO (openTempFile, hClose, hPutStr, stderr)
+import System.IO (openTempFile, hClose, hPutStr, stderr, hGetContents)
 import System.FilePath ((</>), takeBaseName, dropExtension)
-import Control.Exception (try, evaluate, SomeException)
+import Control.Exception (try, evaluate, SomeException, IOException, onException)
 import Control.Monad (foldM, forM)
 import System.Timeout (timeout)
 import qualified HtmlDoc as H
@@ -621,13 +623,15 @@ exportFromFormalism root formalism file dir = do
     Nothing -> error ("-from-formalism: not available: " ++ formalism ++ ". Available values: " ++
                       unwords (map fst sourceFormalisms))
   createDirectoryIfMissing True dir
-  res <- try (readProcessWithExitCode "python3" [script, file, "-out=" ++ dir] "")
-           :: IO (Either SomeException (ExitCode, String, String))
+  res <- try (readProcessGroup "python3" [script, file, "-out=" ++ dir])
+           :: IO (Either IOException (ExitCode, String, String))
   case res of
     Left e -> error ("-from-formalism needs python3: " ++ show e)
-    Right (code, out, err) -> do
-      hPutStr stderr (out ++ err)
-      if code /= ExitSuccess then error ("export of " ++ file ++ " failed: " ++ script) else return ()
+    Right (code, out, err) ->
+      if code /= ExitSuccess
+      then error ("export of " ++ file ++ " failed: " ++ script ++ "\n" ++
+                  unlines (reverse (take 40 (reverse (lines (out ++ err))))))
+      else hPutStr stderr (out ++ err)
   -- the module is named after the file (Agda: its module name, ending with it)
   let stem = takeBaseName file
   files <- listDirectory dir
@@ -637,6 +641,23 @@ exportFromFormalism root formalism file dir = do
   let hide = dropExtension dk ++ "-hide.dkgf"
   hasHide <- doesFileExist hide
   return (dk, [hide | hasHide])
+
+-- | Run a program as readProcessWithExitCode does, in a process group of its own:
+-- if this is interrupted (as by the time limit of the server), the whole group
+-- is, also the programs that it started (the export script runs Lean, Rocq or Agda).
+readProcessGroup :: FilePath -> [String] -> IO (ExitCode, String, String)
+readProcessGroup cmd args = do
+  (_, Just hout, Just herr, ph) <- createProcess (proc cmd args)
+    {std_in = NoStream, std_out = CreatePipe, std_err = CreatePipe, create_group = True}
+  let run = do
+        errVar <- newEmptyMVar
+        _ <- forkIO (hGetContents herr >>= \e -> evaluate (length e) >> putMVar errVar e)
+        out <- hGetContents hout
+        _ <- evaluate (length out)
+        err <- takeMVar errVar
+        code <- waitForProcess ph
+        return (code, out, err)
+  run `onException` (interruptProcessGroupOf ph >> terminateProcess ph)
 
 -- | A fresh directory for an export, in the temporary directory.
 freshExportDir :: FilePath -> IO FilePath

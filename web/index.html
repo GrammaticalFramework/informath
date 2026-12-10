@@ -52,7 +52,7 @@
 <body>
 <header>
   <h1>RunInformath</h1>
-  <span>translations between Dedukti, natural language and formalisms; the options are those of the command line</span>
+  <span>translations between Dedukti, Agda, Lean, Rocq and natural language; the options are those of the command line</span>
 </header>
 <div id="warnings"></div>
 <main>
@@ -67,6 +67,9 @@
           <option value="gft">GF trees (.gft)</option>
           <option value="dkgf">Symbol table (.dkgf), with -try-symboltable</option>
           <option value="json">Tactic proof units (.json), with -tactic-proof</option>
+          <option value="lean">Lean 4 (.lean): exported and informalized, as -from-formalism=lean</option>
+          <option value="v">Rocq (.v): exported and informalized, as -from-formalism=rocq</option>
+          <option value="agda">Agda (.agda): exported and informalized, as -from-formalism=agda</option>
           <option value="stdin">Standard input (no file): -formalize, -find-gf, ...</option>
         </select>
       </div>
@@ -78,7 +81,7 @@
     <label for="args">Flags</label>
     <input type="text" id="args" placeholder="e.g. -variations -to-formalism=lean" spellcheck="false">
     <div class="chips" id="chips"></div>
-    <label for="input">Input <span class="examples">&nbsp; examples: <a data-ex="dk">Dedukti</a><a data-ex="tex">text</a></span></label>
+    <label for="input">Input <span class="examples">&nbsp; examples: <a data-ex="dk">Dedukti</a><a data-ex="tex">text</a><a data-ex="lean">Lean</a><a data-ex="rocq">Rocq</a></span></label>
     <textarea id="input" spellcheck="false"></textarea>
     <div class="actions">
       <button id="run">Run</button>
@@ -118,6 +121,23 @@ prop60 : Proof (forall Nat (n => Eq (plus n 0) n)).
   tex: { format: "tex", input:
 `every natural number is even or odd .
 $0$ is even .
+`},
+  lean: { format: "lean", input:
+`/-- The double of a number. -/
+def double (n : Nat) : Nat := n + n
+
+theorem double_eq (n : Nat) : double n = 2 * n := by
+  unfold double; omega
+
+theorem exists_bigger (n : Nat) : ∃ m, n < m := ⟨n + 1, Nat.lt_succ_self n⟩
+`},
+  rocq: { format: "v", input:
+`From Stdlib Require Import Lia.
+
+Definition double (n : nat) : nat := n + n.
+
+Theorem double_le : forall n : nat, n <= double n.
+Proof. intro n. unfold double. lia. Qed.
 `}
 };
 // common flags as toggles; the rest are typed in the flags field
@@ -128,7 +148,7 @@ const chips = ["-variations", "-json", "-to-formalism=lean", "-to-formalism=agda
 function argList() { return $("args").value.split(/\s+/).filter(a => a); }
 function langArgs() {
   const l = $("lang").value;
-  const informalize = ["dk", "gft", "dktex"].includes($("format").value);
+  const informalize = ["dk", "gft", "dktex", "lean", "v", "agda"].includes($("format").value);
   // LaTeX is the symbolic notation of MathCore: an output only, by -to-symbolic-latex
   if (l === "Latex") return informalize && !argList().includes("-to-symbolic-latex") ? ["-to-symbolic-latex"] : [];
   if (!l || l === "Eng" || argList().some(a => a.startsWith("-to-lang") || a.startsWith("-from-lang"))) return [];
@@ -143,7 +163,9 @@ function tableArgs() {
 }
 function updateCmd() {
   const f = $("format").value;
-  $("cmd").textContent = "RunInformath " + allArgs().concat(tableArgs()).join(" ") + (f === "stdin" ? " < input" : " input." + f);
+  const formalism = { lean: "lean", v: "rocq", agda: "agda" }[f];
+  $("cmd").textContent = "RunInformath " + (formalism ? ["-from-formalism=" + formalism] : []).concat(allArgs(), tableArgs()).join(" ") +
+    (f === "stdin" ? " < input" : " input." + f);
   for (const b of $("chips").children) b.classList.toggle("on", argList().includes(b.textContent));
 }
 for (const c of chips) {

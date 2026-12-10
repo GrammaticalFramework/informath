@@ -57,6 +57,7 @@ executable RunInformath
     ProofText
     NLGCheck
     InformathServer
+    FormalismFilter
 
   hs-source-dirs:      app src src/typetheory
   ghc-options:         -O2
