@@ -100,7 +100,10 @@ first is selected at once. The cursor's line and column are shown under the inpu
 Text output is shown with its formulas (`$...$`) rendered by KaTeX, which the server serves itself from
 `web/katex/` (version and license in its README), so the page needs nothing from the internet. The macros of
 the chosen symbol tables and of your entries (`\Natural`, `\divides`, ...) are given to KaTeX. The "rendered
-math" checkbox switches back to the raw text; code, JSON and LaTeX documents are always shown raw.
+math" checkbox switches back to the raw text. LaTeX documents (`-to-latex-doc`, `-proof-text`) are shown as
+a page: their sections, tables (the proof texts), lists and paragraphs as HTML, with the formulas by KaTeX
+and the macros of the document's `\newcommand`s; `prooftree`s, which KaTeX cannot draw, stay as LaTeX.
+Code (`-to-formalism`, `-formalize`, ...) and JSON are always shown raw.
 
 The page's Draft entries button asks for drafts: for each constant without an entry, phrases made of its
 name (split at `__`, `_` and capitals, without a leading "is" or "has") and type ("#1 is perfect", "#1 and #2 are

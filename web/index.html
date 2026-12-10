@@ -31,7 +31,17 @@
   .copied { color: #1e7b34; font-size: 13px; }
   .mathtoggle { float: right; font-weight: normal; color: var(--muted); font-size: 13px; }
   #output.rendered { white-space: pre-wrap; font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.6; }
-  #output.rendered code { font-size: 13px; }
+  #output.rendered code, .latexdoc code { font-size: 13px; }
+  .latexdoc { font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.5;
+              padding: 4px 16px; overflow-x: auto; }
+  .latexdoc table { border-collapse: collapse; margin: 6px 0 14px; }
+  .latexdoc td { padding: 3px 10px; vertical-align: top; }
+  .latexdoc td:first-child { text-align: right; color: var(--muted); }
+  .latexdoc td:last-child { color: var(--muted); font-size: 14px; }
+  .latexdoc tr:nth-child(odd) { background: #f6f7f9; }
+  .latexdoc h2, .latexdoc h3, .latexdoc h4 { font-family: system-ui, sans-serif; margin: 18px 0 6px; }
+  .latexdoc hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+  .latexdoc pre { font-size: 13px; }
   .pos { color: var(--muted); font-size: 12px; text-align: right; height: 14px; }
   a.loc { color: var(--err); text-decoration: underline; cursor: pointer; font-weight: 600; }
   #output { margin: 0; min-height: 340px; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; white-space: pre-wrap; overflow: auto; }
@@ -121,7 +131,7 @@
   </section>
   <section>
     <label>Output <span id="time"></span>
-      <span class="mathtoggle" title="formulas ($...$) rendered with KaTeX, with the macros of the chosen symbol tables and your entries; off: the raw text"><input type="checkbox" id="rendermath" checked> rendered math</span></label>
+      <span class="mathtoggle" title="formulas rendered with KaTeX, with the macros of the chosen symbol tables and your entries, and LaTeX documents (-to-latex-doc, -proof-text) as a page; off: the raw text"><input type="checkbox" id="rendermath" checked> rendered math</span></label>
     <div id="outbox"><pre id="output"></pre></div>
   </section>
 </main>
@@ -267,7 +277,7 @@ async function run() {
       $("outbox").appendChild(f);
     } else {
       $("outbox").innerHTML = '<pre id="output"></pre>';
-      if (r.ok) { lastOutput = { text, math: mathOutput(text) }; await showOutput(); }
+      if (r.ok) { lastOutput = { text, kind: outputKind(text) }; await showOutput(); }
       else { lastOutput = null; showLocations($("output"), text); }
       $("output").classList.toggle("error", !r.ok);
     }
@@ -281,15 +291,18 @@ async function run() {
 }
 $("run").onclick = run;
 
-// rendered math: the $...$ of text output with KaTeX, with the macros of the tables and entries
+// rendered math: the formulas of text output with KaTeX, with the macros of the tables and
+// entries; and LaTeX documents (-to-latex-doc, -proof-text) as HTML, with their own macros
 let lastOutput = null, macroCache = {};
-// the flags whose output is code, data or a whole LaTeX document: shown raw
-const codeFlags = ["-to-formalism", "-formalize", "-json", "-to-latex-doc", "-to-html-doc", "-dedukti-tokens",
+// the flags whose output is code or data: shown raw
+const codeFlags = ["-to-formalism", "-formalize", "-json", "-to-html-doc", "-dedukti-tokens",
                    "-find-gf", "-trees", "-parse-only", "-unknown-words", "-unknown-idents"];
-function mathOutput(text) {
+// "doc" (a LaTeX document), "text" (text with formulas), or null (shown raw)
+function outputKind(text) {
   const t = text.trimStart();
-  return typeof katex !== "undefined" && text.includes("$") && !t.startsWith("{") && !t.startsWith("[") &&
-    !text.includes("\\documentclass") && !allArgs().some(a => codeFlags.some(f => a.startsWith(f)));
+  if (typeof katex === "undefined" || allArgs().some(a => codeFlags.some(f => a.startsWith(f)))) return null;
+  if (text.includes("\\begin{document}")) return "doc";
+  return text.includes("$") && !t.startsWith("{") && !t.startsWith("[") ? "text" : null;
 }
 async function macros() {
   const key = chosenTables().join(",") + "\n" + $("entries").value;
@@ -303,34 +316,166 @@ async function macros() {
   }
   return macroCache[key];
 }
-// the text between formulas: a few LaTeX text commands as HTML, the rest as it is
-function textHtml(t) {
-  return esc(t)
-    .replace(/\\textbf\{([^{}]*)\}/g, "<b>$1</b>")
-    .replace(/\\(?:emph|textit)\{([^{}]*)\}/g, "<i>$1</i>")
-    .replace(/\\(?:texttt|detokenize)\{([^{}]*)\}/g, "<code>$1</code>")
-    .replace(/\\_/g, "_");
+
+// LaTeX to HTML: the commands that Informath's output has; others are shown as they are
+// the argument in braces at s[i] == "{": [its text, the index after it]
+function braced(s, i) {
+  let depth = 0;
+  for (let j = i; j < s.length; j++) {
+    if (s[j] === "\\") { j++; continue; }
+    if (s[j] === "{") depth++;
+    else if (s[j] === "}" && --depth === 0) return [s.slice(i + 1, j), j + 1];
+  }
+  return [s.slice(i + 1), s.length];
 }
-async function showOutput() {
-  const out = $("output");
-  if (!out || !lastOutput) return;
-  if (!lastOutput.math || !$("rendermath").checked) {
-    out.classList.remove("rendered"); out.textContent = lastOutput.text; return;
+// the end of a formula beginning at i (after its opening delimiter), or -1
+function mathEnd(s, i, close) {
+  for (let j = i; j < s.length; j++) {
+    if (s.startsWith(close, j)) return j;
+    if (s[j] === "\\") j++;
   }
-  const ms = await macros(), html = [];
-  // $$...$$ and $...$, not \$
-  const re = /\$\$([\s\S]+?)\$\$|\$((?:\\.|[^$\\])+?)\$/g;
+  return -1;
+}
+const delimiters = [["$$", "$$", true], ["\\[", "\\]", true], ["$", "$", false], ["\\(", "\\)", false]];
+// s split at sep (& or \\) outside formulas and braces
+function splitTop(s, sep) {
+  const parts = [];
+  let start = 0, depth = 0;
+  for (let i = 0; i < s.length; i++) {
+    const d = delimiters.find(([open]) => s.startsWith(open, i));
+    if (d && !(sep === "\\\\" && d[0] === "\\[")) {
+      const e = mathEnd(s, i + d[0].length, d[1]);
+      if (e >= 0) { i = e + d[1].length - 1; continue; }
+    }
+    if (depth === 0 && s.startsWith(sep, i)) { parts.push(s.slice(start, i)); start = i + sep.length; i += sep.length - 1; continue; }
+    if (s[i] === "\\") { i++; continue; }
+    if (s[i] === "{") depth++;
+    if (s[i] === "}") depth--;
+  }
+  parts.push(s.slice(start));
+  return parts;
+}
+// LaTeX commands that KaTeX lacks (\congruent has \mbox)
+const katexMacros = { "\\mbox": "\\text{#1}" };
+const inlineTags = { textbf: "b", emph: "i", textit: "i", texttt: "code", mbox: "span", text: "span", textrm: "span" };
+function inlineHtml(s, ms) {
+  const out = [];
   let i = 0;
-  for (const m of lastOutput.text.matchAll(re)) {
-    if (m.index > 0 && lastOutput.text[m.index - 1] === "\\") continue;
-    html.push(textHtml(lastOutput.text.slice(i, m.index)));
-    html.push(katex.renderToString(m[1] || m[2], { displayMode: !!m[1], throwOnError: false,
-                                                   macros: Object.assign({}, ms), strict: false }));
-    i = m.index + m[0].length;
+  while (i < s.length) {
+    const d = delimiters.find(([open]) => s.startsWith(open, i));
+    if (d && !(d[0] === "$" && s[i - 1] === "\\")) {
+      const e = mathEnd(s, i + d[0].length, d[1]);
+      if (e >= 0) {
+        out.push(katex.renderToString(s.slice(i + d[0].length, e), { displayMode: d[2], throwOnError: false,
+                                                                     macros: Object.assign({}, katexMacros, ms), strict: false }));
+        i = e + d[1].length;
+        continue;
+      }
+    }
+    if (s[i] === "\\") {
+      const m = s.slice(i).match(/^\\([A-Za-z]+\*?)/);
+      if (m) {
+        const name = m[1], after = i + m[0].length;
+        if (inlineTags[name] && s[after] === "{") {
+          const [arg, next] = braced(s, after);
+          out.push("<" + inlineTags[name] + ">" + inlineHtml(arg, ms) + "</" + inlineTags[name] + ">");
+          i = next; continue;
+        }
+        if (name === "detokenize" && s[after] === "{") {
+          const [arg, next] = braced(s, after);
+          out.push("<code>" + esc(arg) + "</code>"); i = next; continue;
+        }
+        if ((name === "hspace*" || name === "hspace") && s[after] === "{") {
+          const [arg, next] = braced(s, after);
+          out.push('<span style="display:inline-block;width:' + esc(arg).replace(/[^0-9.a-z]/g, "") + '"></span>');
+          i = next; continue;
+        }
+        out.push(esc(m[0])); i = after; continue;
+      }
+      if (s[i + 1] === "\\") { out.push("<br>"); i += 2; continue; }
+      if ("_&%$#{} ".includes(s[i + 1])) { out.push(esc(s[i + 1])); i += 2; continue; }
+    }
+    if (s[i] === "~") { out.push("&nbsp;"); i++; continue; }
+    if (s[i] === "{" || s[i] === "}") { i++; continue; }
+    out.push(esc(s[i])); i++;
   }
-  html.push(textHtml(lastOutput.text.slice(i)));
-  out.classList.add("rendered");
-  out.innerHTML = html.join("");
+  return out.join("");
+}
+// the macros that a document defines with \newcommand
+function docMacros(text) {
+  const ms = {};
+  for (const line of text.split("\n")) {
+    const m = line.match(/^\s*\\newcommand\{(\\[A-Za-z]+)\}(?:\[\d+\])?(\{.*\})\s*$/);
+    if (m) ms[m[1]] = braced(m[2], 0)[0];
+  }
+  return ms;
+}
+// a document: its body by blocks (headings, tables, lists, verbatim, paragraphs)
+function latexDocHtml(text, ms) {
+  const b = text.indexOf("\\begin{document}"), e = text.lastIndexOf("\\end{document}");
+  const lines = text.slice(b + "\\begin{document}".length, e < 0 ? text.length : e).split("\n");
+  const out = [], para = [];
+  const flush = () => { if (para.join("").trim()) out.push("<p>" + inlineHtml(para.join("\n"), ms) + "</p>"); para.length = 0; };
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i], t = line.trim();
+    const env = t.match(/^\\begin\{([a-z*]+)\}/);
+    if (env) {
+      flush();
+      const body = [];
+      let j = i + 1;
+      while (j < lines.length && !lines[j].trim().startsWith("\\end{" + env[1] + "}")) body.push(lines[j++]);
+      i = j;
+      const inner = body.join("\n");
+      if (env[1] === "tabular") {
+        const rows = splitTop(inner, "\\\\").filter(r => r.trim());
+        out.push("<table>" + rows.map(r => "<tr>" + splitTop(r, "&").map(c =>
+          "<td>" + inlineHtml(c.trim(), ms) + "</td>").join("") + "</tr>").join("") + "</table>");
+      } else if (env[1] === "itemize" || env[1] === "enumerate") {
+        const tag = env[1] === "itemize" ? "ul" : "ol";
+        const items = inner.split(/\\item\b/).slice(1);
+        out.push("<" + tag + ">" + items.map(it => "<li>" + inlineHtml(it.trim(), ms) + "</li>").join("") + "</" + tag + ">");
+      } else {
+        // verbatim, prooftree (which KaTeX cannot draw) and others: as they are
+        out.push("<pre>" + esc((env[1] === "verbatim" ? "" : line + "\n") + inner +
+                               (env[1] === "verbatim" ? "" : "\n\\end{" + env[1] + "}")) + "</pre>");
+      }
+      continue;
+    }
+    const sec = t.match(/^\\(sub)*section\*?\{/);
+    if (sec) {
+      flush();
+      const [title] = braced(t, t.indexOf("{"));
+      const level = Math.min(2 + (sec[0].match(/sub/g) || []).length, 5);
+      out.push("<h" + level + ">" + inlineHtml(title, ms) + "</h" + level + ">");
+      continue;
+    }
+    if (/^\\(newcommand|clearpage|newpage|batchmode|usepackage|setlength|documentclass|maketitle)\b/.test(t)) {
+      if (/^\\(clearpage|newpage)/.test(t)) { flush(); out.push("<hr>"); }
+      continue;
+    }
+    if (!t) { flush(); continue; }
+    para.push(line);
+  }
+  flush();
+  return out.join("\n").replace(/(<hr>\s*)+$/, "");
+}
+
+async function showOutput() {
+  if (!lastOutput || !$("output")) return;
+  const kind = $("rendermath").checked ? lastOutput.kind : null;
+  if (!kind) {
+    $("outbox").innerHTML = '<pre id="output"></pre>';
+    $("output").textContent = lastOutput.text;
+    return;
+  }
+  const ms = await macros();
+  if (kind === "doc") {
+    $("outbox").innerHTML = '<div id="output" class="latexdoc"></div>';
+    $("output").innerHTML = latexDocHtml(lastOutput.text, Object.assign({}, ms, docMacros(lastOutput.text)));
+  } else {
+    $("outbox").innerHTML = '<pre id="output" class="rendered"></pre>';
+    $("output").innerHTML = inlineHtml(lastOutput.text, ms);
+  }
 }
 $("rendermath").onchange = showOutput;
 $("input").onkeydown = e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run(); };
