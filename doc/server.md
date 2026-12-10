@@ -71,8 +71,8 @@ Each combination is built when it is first asked for and then kept: the first re
 the 27,000 lines of the Mathlib definitions takes about 0.3 seconds, and later ones are as fast as the others.
 
 `base` is a comma-separated list of names in the base module menu. Like `-base`, it replaces the default
-base module: the modules are read as one, in the order of the menu. The base module is used by `-typecheck`,
-`-proof-text`, `-check-nlg-semantics` and the check of the entries. Each module is parsed when first used.
+base module: the modules are read as one, in the order of the menu. The base module is used by `-typecheck`
+and `-proof-text`, and in the proof texts of Agda, Lean and Rocq input, where the export's rules are added to it. Each module is parsed when first used.
 
 `entries` are symbol table lines typed in on the page, in the syntax of `.dkgf` files. They are added after the
 chosen tables, so they override them, and they are not kept: a request with entries builds its table anew.
