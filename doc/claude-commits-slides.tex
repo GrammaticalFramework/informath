@@ -44,7 +44,7 @@
 \newcommand{\how}{\par\textcolor{gfblue}{\textbf{Prompt and interaction}}\par}
 \newcommand{\what}{\par\textcolor{gfblue}{\textbf{Outcome}}\par}
 
-\title{Two Hundred and Nineteen Commits}
+\title{Two Hundred and Sixty-Three Commits}
 \subtitle{What Claude Code has contributed to Informath, July--December 2026}
 \author{Aarne Ranta}
 \date{December 2026}
@@ -56,7 +56,7 @@
 \begin{frame}{This talk}
   \begin{itemize}
     \item Informath: over 1,000 commits since 2024, almost all by hand.
-    \item \textbf{219} of them are co-authored by Claude (Claude Code, Anthropic's
+    \item \textbf{263} of them are co-authored by Claude (Claude Code, Anthropic's
           coding agent, working in a terminal in my checkout).
     \item For each task: \textbf{why} it was needed, the \textbf{prompt and
           interaction}, and the \textbf{outcome} --- including what is still wrong.
@@ -68,11 +68,11 @@
   \vspace{0.2em}
   \footnotesize
   These slides were themselves drafted by Claude from those sources
-  (\commit{35d81f9}, 27 September), and extended in October, November and December with Tasks 12--77
+  (\commit{35d81f9}, 27 September), and extended in October, November and December with Tasks 12--88
   (\commit{ab75fd7}, \commit{9809d76}, \commit{ffb638d}, \commit{8cbe9a3},
   \commit{09a82f6}, \commit{4bfa9a2}, \commit{016e07b}, \commit{1ef8d7f}, \commit{7426774},
   \commit{93cb23a}, \commit{90a1fb4}, \commit{89c0874}, \commit{5005af0}, \commit{0f54230},
-  \commit{f765323} and this version).
+  \commit{f765323}, \commit{80b5c57} and this version).
 \end{frame}
 
 \begin{frame}{Outline}
@@ -2629,6 +2629,254 @@ example/           divisibility.tex, formalized
 \end{frame}
 
 % =====================================================================
+\section{Part XVIII: Godement in Agda and in Unit, and other people's texts}
+
+\begin{frame}{Since 4 December: 21 more commits as 7 tasks}
+  \footnotesize
+  \begin{tabular}{rllr}
+    \toprule
+    & \textbf{Task} & \textbf{Date} & \textbf{Commits} \\
+    \midrule
+    78 & The Godement books with bullet lists & 4, 7 Dec & 2 \\
+    79 & The Riemann book: sets in formulas, a crash & 6 Dec & 2 \\
+    80 & Godement in Agda: proof terms in the logic of Informath & 6--7 Dec & 10 \\
+    81 & Lists in HTML, and ``$f$ and $g$ are mappings'' & 7 Dec & 2 \\
+    82 & Comparing formalizations of one text & 7 Dec & 1 \\
+    83 & Godement in Unit, and a variable capture & 7--8 Dec & 2 \\
+    84 & A thesis chapter on database design theory & 10 Dec & 2 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5em}
+  \small Four sessions. Most of the work is in the projects' own repositories: these are the
+  commits that the projects needed in Informath.
+\end{frame}
+
+\begin{frame}{Task 78: The Godement books with bullet lists}
+  \commit{84c9e50} (4 Dec), \commit{70b0548} (7 Dec)
+  \prompt{I would also like to rebuild informath/tinkered/godement-bricole.pdf. In Godement, I would also
+  like to see if bullet lists for hypotheses and conjunctions would increase readability.}
+  \prompt{I only need the bulleted versions. They are always better, aren't they?}
+  \begin{itemize}\small
+    \item Both books, English and French, rebuilt with \texttt{-bullet-lists} (Task 75) and the corrected
+          French (Task 77); the file names stay.
+    \item Rebuilt again on 7 Dec, with Hilbert's $\tau$ in all three formalizations and the aggregated
+          noun predications of Task 81.
+    \item Finished \ok{while I was offline}, boarding a plane: the session went on by itself.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 79: The Riemann book --- sets in formulas, a crash}
+  \commit{b13aea8}, \commit{95f046f} (6 Dec)
+  \prompt{First, I would like to know if there are more concepts that lack dkgf entries or whose entries are
+  suspicious --- and try to fix them starting from the most frequent ones.}
+  \begin{itemize}\small
+    \item In the book of the generalized Riemann hypothesis: \bad{$\mathrm{Elem}(A) \to \mathrm{Elem}(B)$} in
+          formulas, where a function type is an argument. \ok{$A \to B$}: \texttt{Elem A} as a term is the set $A$.
+    \item Two new entries made \texttt{RunInformath} \bad{stop}: an entry that is a GF function split every
+          lambda into a variable and a body, also where no binder was meant.
+    \prompt{Keep the hard error, and add the two entries after the rebuild.}
+    \item Then the whole book as one PDF, ``readable from beginning to end'': \ok{2,219 pages}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 80: Godement in Agda --- the task}
+  \commit{c28fbd0}, \commit{9c45c76}, \commit{3391ba8}, \commit{698bb2a}, \commit{d150ff0}, \commit{6a5e77e},
+  \commit{effc0f9}, \commit{47015cc}, \commit{43b7fcc}, \commit{89d94a5} (6--7 Dec)
+  \prompt{I would like to build \textasciitilde/claude/godement-index/agda/, in the same way as rocq/ and lean/
+  \ldots\ One interesting difference comes from the usage of pure proof expressions, as Agda has no tactics.
+  Structures should be used when appropriate, as well as bullet lists.}
+  \prompt{Just go on: I will leave for some time but leave the computer on, overnight if needed.}
+  \begin{itemize}\small
+    \item A prelude, \texttt{Informath.Logic}: Agda's \texttt{Prop} with the rules of \texttt{nd.dk}, so that the
+          proof terms are \emph{natural deduction}, and records read as structures.
+    \item 52 chapter agents in two days, two stops at the usage limit, resumed.
+    \item \ok{\S\S 0--36 and an exercise: 7,197 declarations, 6,219 proofs, 7 pending}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 80: Godement in Agda --- what Informath learned}
+  \begin{itemize}\small
+    \item A proof text from a proof \emph{term}: a hypothesis applied cites its line, objects are not
+          premisses, a conclusion keeps the folded form its context expects.
+    \item The export: predicates eta-expanded under quantifiers, binders named as in the clauses,
+          a variable that Agda calls \texttt{\_} renamed in its body too.
+    \item A proposition inside a term, as the set of elements with a property:
+          \bad{\texttt{\textbackslash mathrm\{exists\}(Obj, $\lambda$x. \ldots)}} $\to$
+          \ok{$\{y \mid \exists x .\ x \in A \wedge f(x) = y\}$}.
+    \item The three systems, measured: Agda has the \ok{fewest lines} (52,865, against Rocq's 125,778)
+          and the \ok{least effort} (13 active hours, against 24 and 22), and the \bad{longest proof texts}
+          (112,985 lines): a term shows every step that a tactic hides.
+    \item Open: definitions by pattern matching are read without their definiens.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 81: Lists in HTML, and ``$f$ and $g$ are mappings''}
+  \commit{b1f2e5f}, \commit{67be119} (7 Dec)
+  \prompt{It seems that itemize does not render correctly with Mathjax.}
+  \begin{itemize}\small
+    \item MathJax does not do text-mode LaTeX. \ok{One shared conversion} of \texttt{itemize} to HTML lists,
+          for the index pages and \texttt{-to-html-doc}.
+  \end{itemize}
+  \prompt{One thing I now notice in bullet lists of hypotheses: aggregation of declarations of the same type
+  of objects are replaced by separate bullets. Is this necessary? \ldots\ I see: the grammar does not have
+  AndNoun1 similar to AndAdj. \ldots\ Sorry, I was wrong. You just need to aggregate the subjects of
+  Noun1Prop in MathCore2Informath. No new grammar needed.}
+  \begin{itemize}\small
+    \item \bad{``$f$ is a mapping. $g$ is a mapping.''} $\to$ \ok{``$f$ and $g$ are mappings''}; the semantics
+          splits them back, so the round trip holds.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 82: Comparing formalizations of one text}
+  \commit{31cb566} (7 Dec)
+  \prompt{After Agda is ready, I would also like to have a more general comparison between the three systems
+  \ldots\ coverage of statements and proofs, amount of formal code (without comments), amount of text in the
+  Informath-generated version, average and max size of Informath-generated proofs \ldots}
+  \prompt{I guess there is a script that can run the comparison easily when things change. Maybe on any project
+  implemented in parallel systems?}
+  \begin{itemize}\small
+    \item \texttt{scripts/compare\_formalizations.py}: Markdown tables, refreshed in place.
+    \item Added on request: the Claude effort per system, from the session transcripts, and classical logic:
+          \ok{37--44\% of the theorems depend on it}, \ok{91--93\% on Hilbert's $\tau$}.
+    \item In Agda, every use is a term, so it can be classified: \ok{half of the excluded middles} are on
+          decidable propositions ($n = 0 \vee n \neq 0$), where constructive logic would do.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 83: Godement in Unit, and a variable capture}
+  \commit{e0e2edd}, \commit{a4d62e9} (7--8 Dec)
+  \prompt{\textasciitilde/claude/unit/ is a minimal proof checker by Thierry Coquand \ldots\ I wonder if the
+  unit proof checker could even formalize Godement in a nice way.}
+  \begin{itemize}\small
+    \item A translation of the Agda Godement into Unit: \ok{7,276 of 7,278 declarations check}. The two that
+          fail need proof irrelevance.
+    \item Unit found a bug in \emph{our} exporter: a bound \texttt{x} of a lemma put around a free \texttt{x}
+          of the context. \bad{424 declarations} had the capture, in Dedukti and in the readings, and Agda had
+          not noticed: the export wrote binders by name only.
+    \prompt{yes, rename only real captures, then rebuild}
+    \item The first fix renamed every shadowing binder (\bad{\texttt{x} to \texttt{x11}} in proof texts); the second
+          only the 424.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 84: A thesis chapter on database design theory}
+  \commit{1d0eb93}, \commit{b0e60bc} (10 Dec)
+  \prompt{I would like to informalize the code in db-design-theory lean code, in a way similar to
+  godement-index/lean, based on the tex files and lean directory there and using Informath.}
+  \begin{itemize}\small
+    \item A colleague's Lean, of a chapter of relational database design theory: \texttt{DbDesignWords}
+          (superkey, lossless, multivalued, $\beta$-acyclic, M-split, \ldots).
+    \item The Lean export: the fields of a structure are its projections, not everything in its namespace;
+          \texttt{FD.lhs} and \texttt{MVD.lhs} kept apart.
+    \item Then, as asked, \ok{a formalization of Claude's own} from the text alone, for comparison: 221
+          declarations, 66 theorems proved, no \texttt{sorry} --- and a list of errors found in the text.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Part XIX: A server for RunInformath}
+
+\begin{frame}{Since 10 December: 23 more commits as 4 tasks}
+  \footnotesize
+  \begin{tabular}{rllr}
+    \toprule
+    & \textbf{Task} & \textbf{Date} & \textbf{Commits} \\
+    \midrule
+    85 & A server and a web page for RunInformath & 10 Dec & 9 \\
+    86 & Five suggestions: tests, links, drafts, error places, KaTeX & 10 Dec & 9 \\
+    87 & On the internet: a deployment for Ubuntu & 10 Dec & 3 \\
+    88 & Proof texts with their statements & 10 Dec & 2 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5em}
+  \small One session, one afternoon and evening. Plus one commit for these slides.
+\end{frame}
+
+\begin{frame}{Task 85: A server and a web page}
+  \commit{754d738}, \commit{bd2a0a4}, \commit{adf1e34}, \commit{24bf767}, \commit{89eb577}, \commit{634582a},
+  \commit{df564f9}, \commit{f4e4219}, \commit{6e195ce} (10 Dec)
+  \prompt{The task is to create a server mode and a simple web page where one can make RunInformath
+  translations. The simplest API for the server would be as close to the command line options as
+  possible, right?}
+  \begin{itemize}\small
+    \item \texttt{RunInformath -server}: a request is the flags, the format and the input; the grammar is read
+          once, the flags and the language per request. The old stub was thrown away.
+    \item Then, one request at a time: LaTeX in the language menu, menus of symbol tables and base modules,
+          searching the tables, entries typed in and checked, tooltips, a URL API.
+    \item \bad{``[LetDeclarationSuchThatHypo]''} on my own server: my grammar was older than my code.
+          \ok{The server now warns at its start.}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 85: Agda, Lean and Rocq input --- safely}
+  \prompt{What about disallowing \#eval and some other Lean keywords and functions, and importing libraries?}
+  \begin{itemize}\small
+    \item Checking a source file \emph{runs} it: \texttt{\#eval} in Lean, \texttt{Load} and plugins in Rocq.
+    \item \ok{A denylist of tokens} (also in comments), imports only of the core libraries; \ok{only the
+          server's own page} (Host, Origin, \texttt{Sec-Fetch-Site}: another page in the browser cannot send
+          requests); and \ok{the time limit kills the whole process group}.
+  \end{itemize}
+  \prompt{And thanks for explaining the Lean and Rocq vulnerabilities to me! Extending a proof system to a
+  programming language comes with a price \ldots}
+  \begin{itemize}\small
+    \item Bugs on the way: \bad{non-Latin input crashed the server} (UTF-8 decoded twice), \bad{a timeout was
+          reported as ``needs python3''}, \bad{the Rocq example used a lemma that does not exist}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 86: Five suggestions, chosen by number}
+  \commit{2a974ec}, \commit{1d34190}, \commit{94da99e}, \commit{1b4efc3}, \commit{eb1fb62}, \commit{bd2c261},
+  \commit{22b5ccf}, \commit{8b80381}, \commit{0e262a7} (10 Dec)
+  \prompt{Any other suggestions for the RunInformath server and web page functionalities?}
+  \prompt{4, 1, 2, 8, 5}
+  \begin{itemize}\small
+    \item \textbf{4}: \texttt{make server\_tests}, the server against the command line. It \bad{hung} at
+          once: \texttt{-find-gf} waited for the keyboard.
+    \item \textbf{1}: the page's state in a link; ``copy as command'' and ``copy as curl''.
+    \item \textbf{2}: draft entries for the constants without one, parsed with the grammar:
+          \ok{``the cube of \#1''}, \bad{``\#1 is is triangular''} (then fixed).
+    \item \textbf{8}: error locations of Dedukti, Lean, Rocq and Agda as links into the input.
+    \item \textbf{5}: formulas by KaTeX, served by the server itself; then whole LaTeX documents and proof
+          tables as HTML. \bad{KaTeX has no \texttt{\textbackslash mbox}}, which ``mod'' needed.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 87: On the internet}
+  \commit{ee6847b}, \commit{59afb18}, \commit{66788e9} (10 Dec)
+  \prompt{To deploy on the internet, can you prepare the files that are needed and instructions and/or a
+  script to do so? The goal is that I could do this on a Linux machine running Ubuntu. Security and short
+  timeouts are wanted.}
+  \begin{itemize}\small
+    \item \texttt{deploy/}: an archive, an install script, a systemd service that can write nothing but its
+          \texttt{/tmp} and reach nothing outside the machine, nginx with HTTPS and rate limits.
+    \item The server: \texttt{-public-url}, \texttt{-max-jobs}, \texttt{-max-input}, and Agda, Lean and Rocq
+          \ok{off} on the internet: a type checker can be made to use any time and memory.
+    \item Building from the archive alone found that \bad{it lacked the generated modules}, which git does
+          not keep. \bad{Not yet tried on Ubuntu}: no Linux on the machine.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 88: Proof texts with their statements}
+  \commit{e38d3f4}, \commit{e538bd3} (10 Dec)
+  \prompt{One observation: with -proof-text from Rocq at least, only raw latex is shown.}
+  \prompt{\ldots\ it only shows the proof of the second judgement in the Rocq example. The first judgement is
+  omitted, as well as the statement of the theorem proved.}
+  \begin{itemize}\small
+    \item \texttt{-proof-text} gives the proofs only, by design: the index builders of five other projects
+          pair them with statements of their own. So \bad{\texttt{-proof-statements}}, a new flag next to it.
+  \end{itemize}
+  \prompt{It sounds awkward to have a separate -proof-statements flag that is only meaningful in the
+  presence of -proof-text. Why not merge the two into -proof-texts-with-statements and keep -proof-text as
+  before not to break anything?}
+  \begin{itemize}\small
+    \item \ok{\texttt{-proof-text-with-statements}}. And a check of ``\texttt{-proof-text} unchanged''
+          \bad{had compared two empty files}; done again, against the old binary, it held.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
 \section{Observations and the future}
 
 \begin{frame}{What we observed}
@@ -2852,6 +3100,28 @@ example/           divisibility.tex, formalized
         \item Native ears: the genitive, ``si il'', ``supposons''.
         \item GF's conventions, and the RGL function that was already there.
         \item Cleaner design: one more rule instead of a special case.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{What the server tasks added}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \ok{\textbf{Worked well}}
+      \begin{itemize}\small
+        \item A feature in minutes, and a test suite that compares it with the command line.
+        \item Explaining a risk before guarding against it (Lean's \texttt{\#eval}).
+        \item Building from the archive alone: it found what git does not keep.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \bad{\textbf{Needed a human}}
+      \begin{itemize}\small
+        \item Choosing among the suggestions, and saying when a design is awkward
+              (\texttt{-proof-statements}).
+        \item Noticing what the page leaves out: the statement of a proof.
+        \item Trying it on a real Ubuntu machine.
       \end{itemize}
     \end{column}
   \end{columns}
