@@ -71,7 +71,7 @@
         </select>
       </div>
       <div>
-        <label for="lang">Language (-to-lang / -from-lang)</label>
+        <label for="lang">Language (-to-lang / -from-lang; LaTeX: -to-symbolic-latex)</label>
         <select id="lang"></select>
       </div>
     </div>
@@ -128,9 +128,11 @@ const chips = ["-variations", "-json", "-to-formalism=lean", "-to-formalism=agda
 function argList() { return $("args").value.split(/\s+/).filter(a => a); }
 function langArgs() {
   const l = $("lang").value;
+  const informalize = ["dk", "gft", "dktex"].includes($("format").value);
+  // LaTeX is the symbolic notation of MathCore: an output only, by -to-symbolic-latex
+  if (l === "Latex") return informalize && !argList().includes("-to-symbolic-latex") ? ["-to-symbolic-latex"] : [];
   if (!l || l === "Eng" || argList().some(a => a.startsWith("-to-lang") || a.startsWith("-from-lang"))) return [];
-  return $("format").value === "dk" || $("format").value === "gft" || $("format").value === "dktex"
-    ? ["-to-lang=" + l] : ["-from-lang=" + l];
+  return informalize ? ["-to-lang=" + l] : ["-from-lang=" + l];
 }
 function allArgs() { return argList().concat(langArgs()); }
 let defaultTables = [];
@@ -194,9 +196,10 @@ $("run").onclick = run;
 $("input").onkeydown = e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run(); };
 
 fetch("info").then(r => r.json()).then(info => {
-  for (const l of info.languages.filter(l => l !== "Latex")) {
+  for (const l of info.languages) {
     const o = document.createElement("option");
-    o.value = o.textContent = l;
+    o.value = l;
+    o.textContent = l === "Latex" ? "LaTeX (symbolic, output only)" : l;
     $("lang").appendChild(o);
   }
   $("lang").value = "Eng";
