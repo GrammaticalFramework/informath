@@ -83,7 +83,17 @@ Each entry is first parsed with the grammar, as with `-try-symboltable`; if some
 (status 400) with the report. `/check-entries` gives the report without running anything, and if all entries
 can be parsed, it also checks the whole table against the Dedukti input, as `RunInformath <file>.dkgf` checks
 a table against the base module: the constants of the input (not theorems) that have no entry, a `#i` beyond
-the arguments of a constant, and forms whose types do not fit the constant's. Text output is shown with its formulas (`$...$`) rendered by KaTeX, which the server serves itself from
+the arguments of a constant, and forms whose types do not fit the constant's. The Link button puts the page's state (format, flags, language, input, tables, base modules, entries) in the
+fragment of the page's address (`#...`, which is not sent to the server) and copies the link; opening it restores
+the state. Copy command copies shell commands that do the same on the command line (the input and the entries
+written to files with here-documents, then `RunInformath` with the tables and base modules as paths), and Copy
+curl the same request to the server with `curl --data-urlencode`.
+
+In error messages, the locations (Dedukti's "line 3, column 7", `Input.lean:2:21`, `File "./Input.v", line 4`,
+`M.agda:3.5-6`, and "line 2 BAD" of the entries) are links that select the line in the input or the entries; the
+first is selected at once. The cursor's line and column are shown under the input.
+
+Text output is shown with its formulas (`$...$`) rendered by KaTeX, which the server serves itself from
 `web/katex/` (version and license in its README), so the page needs nothing from the internet. The macros of
 the chosen symbol tables and of your entries (`\Natural`, `\divides`, ...) are given to KaTeX. The "rendered
 math" checkbox switches back to the raw text; code, JSON and LaTeX documents are always shown raw.
