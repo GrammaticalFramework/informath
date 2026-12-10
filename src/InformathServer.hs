@@ -306,10 +306,12 @@ handleRequest server req = do
     ("flags", showJSON allowed),
     ("symboltables", showJSON [toJSObject [("name", showJSON (tableName t)), ("lines", showJSON (length (tableLines t))),
                                            ("default", showJSON (elem (tableName t) (defaultTables server))),
-                                           ("description", showJSON (tableDescription t))] | t <- menu]),
+                                           ("description", showJSON (tableDescription t)),
+                                           ("path", showJSON (tablePath t))] | t <- menu]),
     ("basemodules", showJSON [toJSObject [("name", showJSON (baseName b)), ("lines", showJSON (length (lines (baseText b)))),
                                           ("default", showJSON (elem (baseName b) (defaultBases server))),
-                                          ("description", showJSON (baseDescription b))] | b <- baseMenu server]),
+                                          ("description", showJSON (baseDescription b)),
+                                          ("path", showJSON (basePath b))] | b <- baseMenu server]),
     ("timeout", showJSON (timeLimit server)),
     ("warnings", showJSON (serverWarnings server))])
 

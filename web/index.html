@@ -26,7 +26,9 @@
   .actions { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
   .actions button { font: inherit; padding: 7px 18px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
   .actions button:disabled { opacity: .5; }
-  .cmd { color: var(--muted); font-size: 13px; }
+  .cmd { color: var(--muted); font-size: 13px; margin-top: 6px; font-family: ui-monospace, Menlo, monospace; word-break: break-all; }
+  .actions button.minor { background: #fff; color: var(--accent); border: 1px solid var(--line); padding: 6px 12px; }
+  .copied { color: #1e7b34; font-size: 13px; }
   #output { margin: 0; min-height: 340px; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; white-space: pre-wrap; overflow: auto; }
   #output.error { color: var(--err); }
   iframe { width: 100%; height: 600px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
@@ -98,8 +100,12 @@
     <textarea id="input" spellcheck="false"></textarea>
     <div class="actions">
       <button id="run">Run</button>
-      <span class="cmd" id="cmd"></span>
+      <button class="minor" id="link" title="a link that opens the page as it is now: the input, the flags, the tables, the entries">Link</button>
+      <button class="minor" id="copy-cmd" title="shell commands that do the same with RunInformath on the command line">Copy command</button>
+      <button class="minor" id="copy-curl" title="shell commands that send the same request to this server with curl">Copy curl</button>
+      <span class="copied" id="copied"></span>
     </div>
+    <div class="cmd" id="cmd"></div>
     <details>
       <summary>All flags (RunInformath -help)</summary>
       <pre id="help"></pre>
@@ -253,6 +259,7 @@ $("run").onclick = run;
 $("input").onkeydown = e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run(); };
 
 fetch("info").then(r => r.json()).then(info => {
+  infoData = info;
   for (const l of info.languages) {
     const o = document.createElement("option");
     o.value = l;
@@ -284,6 +291,7 @@ fetch("info").then(r => r.json()).then(info => {
     $("basemenu").appendChild(l);
   }
   defaultBases = (info.basemodules || []).filter(b => b.default).map(b => b.name);
+  applyState(location.hash);
   updateCmd();
 });
 
@@ -352,6 +360,82 @@ $("check").onclick = async () => {
     ? '<span class="bad">' + esc(l) + "</span>" : esc(l)).join("\n");
 };
 // the descriptions of the flags, from -help, as tooltips of the flag buttons
+// the page's state in the fragment of a link (#...), which is not sent to the server
+let infoData = null;
+function pageState() {
+  const st = { f: $("format").value, a: $("args").value, l: $("lang").value, i: $("input").value };
+  if ($("entries").value.trim()) st.e = $("entries").value;
+  if (tableArgs().length) { st.t = chosenTables().join(","); st.b = chosenBases().join(","); }
+  return new URLSearchParams(st).toString();
+}
+function applyState(hash) {
+  const st = new URLSearchParams(hash.replace(/^#/, ""));
+  if (!st.has("i")) return;
+  $("format").value = st.get("f") || "dk";
+  $("args").value = st.get("a") || "";
+  if (st.get("l")) $("lang").value = st.get("l");
+  $("input").value = st.get("i") || "";
+  $("entries").value = st.get("e") || "";
+  if (st.has("t")) {
+    const ts = st.get("t").split(","), bs = (st.get("b") || "").split(",");
+    for (const c of document.querySelectorAll("#menu input")) c.checked = ts.includes(c.value);
+    for (const c of document.querySelectorAll("#basemenu input")) c.checked = bs.includes(c.value);
+  }
+  updateCmd();
+}
+function flash(msg) { $("copied").textContent = msg; setTimeout(() => $("copied").textContent = "", 2500); }
+async function copy(text, msg) {
+  try { await navigator.clipboard.writeText(text); flash(msg); }
+  catch (e) { prompt("Copy this:", text); }
+}
+$("link").onclick = () => {
+  history.replaceState(null, "", "#" + pageState());
+  copy(location.href, "link copied");
+};
+
+// the same as shell commands: the input and the entries in files, then RunInformath or curl
+const shq = s => /^[A-Za-z0-9_=.,\/:+-]+$/.test(s) ? s : "'" + s.replace(/'/g, "'\\''") + "'";
+function hereDoc(file, text) {
+  return "cat > " + file + " <<'END_OF_INPUT'\n" + text + (text.endsWith("\n") ? "" : "\n") + "END_OF_INPUT\n";
+}
+function inputFile() {
+  const f = $("format").value;
+  if (f === "stdin") return "input.txt";
+  if (f === "agda") {
+    const m = $("input").value.match(/^\s*module\s+(\S+)\s+where/m);
+    return (m ? m[1] : "Input") + ".agda";
+  }
+  return (["lean", "v"].includes(f) ? "Input." : "input.") + f;
+}
+function pathsOf(kind, names) {
+  const menu = (infoData && infoData[kind]) || [];
+  return names.map(n => (menu.find(t => t.name === n) || { path: n }).path);
+}
+function commandText() {
+  const f = $("format").value, file = inputFile(), hasEntries = entryCount() > 0;
+  const formalism = { lean: "lean", v: "rocq", agda: "agda" }[f];
+  const parts = ["RunInformath"].concat(formalism ? ["-from-formalism=" + formalism] : [], allArgs());
+  const ch = chosenTables(), bs = chosenBases();
+  if (ch.join() !== defaultTables.join())
+    parts.push("-symboltables=" + pathsOf("symboltables", ch).concat(hasEntries ? ["entries.dkgf"] : []).join(","));
+  else if (hasEntries) parts.push("-add-symboltables=entries.dkgf");
+  if (bs.join() !== defaultBases.join()) parts.push("-base=" + pathsOf("basemodules", bs).join(","));
+  return hereDoc(file, $("input").value) + (hasEntries ? hereDoc("entries.dkgf", $("entries").value) : "") +
+    parts.map(shq).join(" ") + (f === "stdin" ? " < " : " ") + file + "\n";
+}
+function curlText() {
+  const file = inputFile(), hasEntries = entryCount() > 0;
+  const fields = ["format=" + $("format").value];
+  if (allArgs().length) fields.push("args=" + allArgs().join(" "));
+  if (tableArgs().length) fields.push("symboltables=" + chosenTables().join(","), "base=" + chosenBases().join(","));
+  fields.push("input@" + file);
+  if (hasEntries) fields.push("entries@entries.dkgf");
+  return hereDoc(file, $("input").value) + (hasEntries ? hereDoc("entries.dkgf", $("entries").value) : "") +
+    "curl -s " + location.origin + "/run " + fields.map(x => "--data-urlencode " + shq(x)).join(" ") + "\n";
+}
+$("copy-cmd").onclick = () => copy(commandText(), "commands copied");
+$("copy-curl").onclick = () => copy(curlText(), "curl commands copied");
+
 fetch("help").then(r => r.text()).then(t => {
   $("help").textContent = t;
   const descr = {};
