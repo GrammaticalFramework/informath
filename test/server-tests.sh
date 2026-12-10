@@ -16,7 +16,7 @@ GRAMMAR=-grammar=share/InformathFull.pgf
 PORT=$(python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')
 U=http://localhost:$PORT
 
-"$RUN" -server -port=$PORT -timeout=120 $GRAMMAR \
+"$RUN" -server -port=$PORT -timeout=120 $GRAMMAR -public-url=https://informath.example.org -max-input=2000000 \
   -symboltable-menu=share/baseconstants.dkgf,test/natdrop.dkgf \
   -base-menu=share/baseconstants.dk,test/natdedrules.dk >$OUT/server.log 2>&1 &
 SERVER=$!
@@ -76,6 +76,10 @@ echo "## the safety checks"
 status other-site 403 -H 'Sec-Fetch-Site: cross-site' "$U/run?format=dk&input=p%20:%20Proof%20(even%200)."
 status other-origin 403 -H 'Origin: https://example.com' $U/run --data-urlencode format=dk --data-urlencode 'input=p : Proof (even 0).'
 status other-host 403 -H "Host: example.com:$PORT" $U/info
+status public-url 200 -H 'Host: informath.example.org' -H 'Origin: https://informath.example.org' $U/run --data-urlencode format=dk --data-urlencode 'input=p : Proof (even 0).'
+status public-url-http 403 -H 'Host: informath.example.org' -H 'Origin: http://informath.example.org' $U/run --data-urlencode format=dk --data-urlencode 'input=p : Proof (even 0).'
+head -c 2100000 /dev/zero | tr '\0' x >$OUT/large.txt
+status too-large 413 $U/run --data-urlencode format=dk --data-urlencode input@$OUT/large.txt
 status typed-address 200 -H 'Sec-Fetch-Site: none' "$U/run?format=dk&input=p%20:%20Proof%20(even%200)."
 status formalism-by-get 405 "$U/run?format=lean&input=def%20x%20:%3D%201"
 printf 'def x := 1\n#eval IO.println "hi"\n' >$OUT/eval.lean

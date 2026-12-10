@@ -32,6 +32,10 @@ The server itself has these flags:
 | `-timeout=<seconds>` | the time limit of each request | 60 |
 | `-symboltable-menu=<file.dkgf>+` | the symbol tables that requests can choose | the tables in `share/` |
 | `-base-menu=<file.dk>+` | the base modules that requests can choose | the modules in `share/` |
+| `-public-url=<url>+` | the addresses (`https://informath.example.org`) at which a proxy serves the page: requests with that `Host` and `Origin` are accepted too | none |
+| `-formalisms=<name>+` | the formalisms whose source can be sent: `agda`, `lean`, `rocq`, or `none`; the others are refused with 403 and not on the page | all |
+| `-max-jobs=<int>` | translations (`/run`, `/check-entries`, `/draft-entries`, `/macros`) at a time; more are refused with 503 | 4 |
+| `-max-input=<int>` | the largest request in characters; larger ones are refused with 413 | 1000000 |
 
 The tables of `-symboltables` or `-add-symboltables` (by default `share/baseconstants.dkgf`)
 are always in the menu, and they are the default choice. In the same way, the modules of `-base`
@@ -168,8 +172,9 @@ So the server has three safeguards:
 3. **The time limit kills the export.** The export runs in a process group of its own, which is interrupted
    at the time limit, with the Lean, Rocq or Agda process that the script started.
 
-The server listens on localhost only. Offering it to other people would need more: running the exports
-in a sandbox, such as a container.
+The server listens on localhost only. To offer it on the internet, put it behind a proxy with HTTPS and
+give the proxy's address with `-public-url`; `deploy/` has the files and a script for doing it on Ubuntu with
+nginx and systemd (`deploy/README.md`). There the formalisms are off (`-formalisms=none`) unless you enable them.
 
 ## Code
 

@@ -337,6 +337,13 @@ $("input").onkeydown = e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey))
 
 fetch("info").then(r => r.json()).then(info => {
   infoData = info;
+  // only the formalisms that the server accepts
+  const accepted = info.formalisms || ["agda", "lean", "rocq"];
+  for (const [f, format, ex] of [["agda", "agda", "agda"], ["lean", "lean", "lean"], ["rocq", "v", "rocq"]])
+    if (!accepted.includes(f)) {
+      for (const o of document.querySelectorAll('#format option[value="' + format + '"]')) o.remove();
+      for (const a of document.querySelectorAll('a[data-ex="' + ex + '"]')) a.remove();
+    }
   for (const l of info.languages) {
     const o = document.createElement("option");
     o.value = l;

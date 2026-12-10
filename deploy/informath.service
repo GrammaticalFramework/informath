@@ -1,0 +1,56 @@
+# RunInformath -server, behind nginx (deploy/nginx.conf); installed by deploy/install.sh.
+# Its flags are in /etc/default/informath.
+[Unit]
+Description=Informath translation server (RunInformath -server)
+After=network.target
+
+[Service]
+EnvironmentFile=/etc/default/informath
+Environment=INFORMATH_ROOT=/opt/informath/app
+ExecStart=/opt/informath/bin/RunInformath -server $INFORMATH_FLAGS
+Restart=always
+RestartSec=5
+
+# a user of its own, made at each start, who can write nothing but /tmp (its own)
+DynamicUser=yes
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateIPC=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RemoveIPC=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+# the network: only connections with this machine (nginx); nothing to the internet
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+# resources: the grammar takes some hundreds of MB; a request that grows past
+# MemoryMax kills the server, which restarts in some seconds
+MemoryMax=3G
+MemorySwapMax=0
+TasksMax=64
+CPUQuota=200%
+LimitNOFILE=1024
+
+[Install]
+WantedBy=multi-user.target

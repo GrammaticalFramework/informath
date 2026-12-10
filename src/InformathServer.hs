@@ -76,7 +76,11 @@ serverHelp = [
   just "-port=<int>" "with -server, the port, default 8080",
   just "-timeout=<seconds>" "with -server, the time limit of each request, default 60",
   just "-symboltable-menu=<file.dkgf>+" "with -server, the symbol tables that requests can choose, default those in share/ (and those of -symboltables or -add-symboltables, the default choice)",
-  just "-base-menu=<file.dk>+" "with -server, the base modules that requests can choose, default those in share/ (and those of -base, the default choice)"
+  just "-base-menu=<file.dk>+" "with -server, the base modules that requests can choose, default those in share/ (and those of -base, the default choice)",
+  just "-public-url=<url>+" "with -server, the addresses (e.g. https://informath.example.org) at which a proxy serves the page, whose requests are accepted too",
+  just "-formalisms=<name>+" "with -server, the formalisms whose source can be sent (agda, lean, rocq, none), default all",
+  just "-max-jobs=<int>" "with -server, how many translations at most at a time; more are refused with 503, default 4",
+  just "-max-input=<int>" "with -server, the largest request in characters; larger are refused with 413, default 1000000"
   ]
  where
    just opt expl = concat ["  ", opt, replicate (28 - length opt) ' ', expl]
@@ -86,7 +90,8 @@ serverHelp = [
 fixedFlags :: [String]
 fixedFlags = words
   "-base -symboltables -add-symboltables -grammar -symboltable-lang -check-constant-table \
-  \-server -port -timeout -symboltable-menu -base-menu -from-formalism -export-dir -loop -help"
+  \-server -port -timeout -symboltable-menu -base-menu -from-formalism -export-dir -loop -help \
+  \-public-url -formalisms -max-jobs -max-input"
 
 -- | A symbol table of the menu: its name (the file name), path, and lines.
 data MenuTable = MenuTable { tableName :: String, tablePath :: FilePath, tableLines :: [String] }
@@ -107,14 +112,28 @@ informathServer :: [String] -> ([String] -> [String]) -> Runner -> FormalismRunn
 informathServer help adjustArgs run runFormalism args0 = do
   root <- getEnv informathRootVar
   -- the full grammar, unless another one is given, so that all its languages can be asked for
-  let args = [a | a <- args0, not (any (`isPrefixOf` a) ["-port", "-timeout", "-symboltable-menu", "-base-menu"])] ++
+  let args = [a | a <- args0, not (any (`isPrefixOf` a) (words serverOnlyFlags))] ++
              ["-grammar=" ++ root </> fullGrammarFile | not (flagHasValue "-grammar" args0)]
       port = read (argValue "-port" "8080" args0) :: Int
       seconds = read (argValue "-timeout" "60" args0) :: Int
+      jobLimit = read (argValue "-max-jobs" "4" args0) :: Int
+      inputLimit = read (argValue "-max-input" "1000000" args0) :: Int
+      -- (the scheme and host[:port] of each url, without a path)
+      publics = [takeWhile (/= '/') rest | u <- argValues "-public-url" "" args0, not (null u),
+                                           let (scheme, rest0) = break (== ':') u, elem scheme ["http", "https"],
+                                           Just rest <- [stripPrefix "://" rest0]]
+      origins = [u' | u <- argValues "-public-url" "" args0, not (null u), let u' = reverse (dropWhile (== '/') (reverse u)),
+                      any (`isPrefixOf` u') ["http://", "https://"]]
+      formalisms = if flagHasValue "-formalisms" args0
+                   then [f | f <- argValues "-formalisms" "" args0, f /= "none"] else ["agda", "lean", "rocq"]
       -- the default tables, as in readEnv
       defaults = if flagHasValue "-add-symboltables" args
                  then (root </> constantTableFile) : argValues "-add-symboltables" "" args
                  else argValues "-symboltables" (root </> constantTableFile) args
+  sequence_ [error ("-formalisms: not one of agda, lean, rocq, none: " ++ f) | f <- formalisms, notElem f ["agda", "lean", "rocq"]]
+  sequence_ [error ("-public-url: not http(s)://host[:port]: " ++ u) | u <- argValues "-public-url" "" args0,
+                                                                     not (null u), notElem u (map (++ "/") origins ++ origins)]
+  jobCounter <- newIORef 0
   shared <- fmap (map (\f -> root </> "share" </> f) . filter (".dkgf" `isSuffixOf'`)) (listDirectory (root </> "share"))
   -- the same file only once, however its path is written
   menuFiles <- fmap nub (mapM canonicalizePath (defaults ++ (if flagHasValue "-symboltable-menu" args0
@@ -167,7 +186,7 @@ informathServer help adjustArgs run runFormalism args0 = do
         else if chosen' == defaultNames then return env2
         else fmap withTable (tableOf chosen')
       server = ServerState root port help allowed seconds menu defaultNames bases (map takeName baseDefaults)
-                 env requestEnv run runFormalism warnings
+                 env requestEnv run runFormalism warnings publics origins formalisms jobLimit jobCounter inputLimit
   _ <- initServerBind port (tupleToHostAddress (127, 0, 0, 1)) (handle server)
   hPutStrLn stderr ("RunInformath server at http://localhost:" ++ show port ++ "/")
   forever (threadDelay 1000000000)
@@ -189,8 +208,18 @@ data ServerState = ServerState {
   requestEnvironment :: [String] -> [String] -> [FilePath] -> IO Env,
   runner :: Runner,
   formalismRunner :: FormalismRunner,
-  serverWarnings :: [String]
+  serverWarnings :: [String],
+  publicHosts :: [String],
+  publicOrigins :: [String],
+  formalismsAllowed :: [String],
+  maxJobs :: Int,
+  runningJobs :: IORef Int,
+  maxInput :: Int
   }
+
+-- | The flags of the server itself, given at its start only.
+serverOnlyFlags :: String
+serverOnlyFlags = "-port -timeout -symboltable-menu -base-menu -public-url -formalisms -max-jobs -max-input"
 
 -- | A warning if the grammar lacks functions of share/InformathEng.pgf, which is
 -- compiled together with src/Informath.hs, whose trees the program builds: a tree
@@ -309,6 +338,8 @@ handleRequest server req = do
   hPutStrLn stderr (reqMethod req ++ " " ++ path ++ " " ++ take 200 (show [(k, v) | (k, v) <- params, k /= "input"]))
   case (reqMethod req, path) of
     _ | not ownPage -> return (answer 403 "text/plain" "only requests from the server's own page are accepted\n")
+    _ | length (reqBody req) + length (show (reqURI req)) > maxInput server ->
+      return (answer 413 "text/plain" ("the request is too large: at most " ++ show (maxInput server) ++ " characters\n"))
     ("GET", p) | elem p ["/", "/index.html"] -> do
       page <- readFile (serverRoot server </> "web" </> "index.html")
       return (answer 200 "text/html" page)
@@ -317,29 +348,34 @@ handleRequest server req = do
     ("GET", p) | Just file <- katexFile p -> do
       body <- readBinary (serverRoot server </> "web" </> "katex" </> file)
       return (Response 200 [contentType (katexType file), addCache 86400] body)
-    (m, "/macros") | elem m ["GET", "POST"] -> withTables macrosRequest
+    (m, "/macros") | elem m ["GET", "POST"] -> withJob (withTables macrosRequest)
     ("GET", "/info") -> return (answer 200 "application/json" info)
     ("GET", "/symboltables") -> withTables (\chosen -> return (answer 200 "application/json" (search chosen)))
     ("GET", "/base-module") -> return $ case [b | b <- baseMenu server, baseName b == param "name"] of
       b : _ -> answer 200 "text/plain" (baseText b)
       [] -> answer 404 "text/plain" ("not in the base module menu: " ++ param "name" ++ "\n")
-    (m, "/check-entries") | elem m ["GET", "POST"] -> withTables checkRequest
-    (m, "/draft-entries") | elem m ["GET", "POST"] -> withTables draftRequest
-    (m, "/run") | elem m ["GET", "POST"] -> withTables runRequest
+    (m, "/check-entries") | elem m ["GET", "POST"] -> withJob (withTables checkRequest)
+    (m, "/draft-entries") | elem m ["GET", "POST"] -> withJob (withTables draftRequest)
+    (m, "/run") | elem m ["GET", "POST"] -> withJob (withTables runRequest)
     _ -> return (answer 404 "text/plain" ("not found: " ++ reqMethod req ++ " " ++ path ++ "\n"))
  where
   path = uriPath (reqURI req)
   -- the Host (if given) must be the server itself, against DNS rebinding, and the
   -- Origin (which browsers give with a POST) its own page, against other pages
   ownHosts = [h ++ ":" ++ show (serverPort server) | h <- ["localhost", "127.0.0.1"]]
+  -- a translation only if fewer than -max-jobs are running
+  withJob k = do
+    ok <- atomicModifyIORef' (runningJobs server) (\n -> if n < maxJobs server then (n + 1, True) else (n, False))
+    if not ok then return (answer 503 "text/plain" "the server is busy: try again in a moment\n")
+    else k `finally` atomicModifyIORef' (runningJobs server) (\n -> (n - 1, ()))
   -- (httpd-shed leaves the \r of the line in the value)
   header h = lookup h [(map toLower k, trim v) | (k, v) <- reqHeaders req]
   trim = reverse . dropWhile (`elem` " \r\t") . reverse . dropWhile (== ' ')
   -- and Sec-Fetch-Site, which browsers give with every request, also with the
   -- GETs that another page can make without an Origin (links, images): "none"
   -- is a URL typed in the address bar
-  ownPage = maybe True (`elem` ownHosts) (header "host") &&
-            maybe True (`elem` ["http://" ++ h | h <- ownHosts]) (header "origin") &&
+  ownPage = maybe True (`elem` (ownHosts ++ publicHosts server)) (header "host") &&
+            maybe True (`elem` (["http://" ++ h | h <- ownHosts] ++ publicOrigins server)) (header "origin") &&
             maybe True (`elem` ["same-origin", "none"]) (header "sec-fetch-site")
   params = formArguments (drop 1 (uriQuery (reqURI req))) ++
            (if reqMethod req == "POST" then formArguments (reqBody req) else [])
@@ -361,6 +397,7 @@ handleRequest server req = do
                                           ("description", showJSON (baseDescription b)),
                                           ("path", showJSON (basePath b))] | b <- baseMenu server]),
     ("timeout", showJSON (timeLimit server)),
+    ("formalisms", showJSON (formalismsAllowed server)),
     ("warnings", showJSON (serverWarnings server))])
 
   -- the chosen tables (in the order of the menu), or an error if some are not in the menu;
@@ -597,7 +634,9 @@ handleRequest server req = do
         name = if formalism == "agda" then agdaModule else "Input"
     -- (only by POST, which browsers always send with an Origin, while a GET can come
     -- from another page without one, if the browser does not give Sec-Fetch-Site)
-    if reqMethod req /= "POST" then
+    if notElem formalism (formalismsAllowed server) then
+      return (answer 403 "text/plain" (formalism ++ " input is not accepted by this server\n"))
+    else if reqMethod req /= "POST" then
       return (answer 405 "text/plain" "Agda, Lean and Rocq input can only be sent by POST\n")
     else if not (null problems) then
       return (answer 400 "text/plain" (unlines ("the input is refused, as exporting it could run programs:" : problems)))
