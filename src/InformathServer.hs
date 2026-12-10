@@ -38,7 +38,7 @@ import Environment
 import InformathAPI (readEnv, envWithFlags, fullGrammarFile, engGrammarFile, constantTableFile, informathRootVar,
                      mkLanguage, reachableGFFunctions, readGFGrammar, freshExportDir)
 import FormalismFilter (checkFormalismSource)
-import BuildConstantTable (SymbolTable, buildSymbolTable, backConstantTable, constantTable, builtinSet,
+import BuildConstantTable (SymbolTable, buildSymbolTable, backConstantTable, constantTable, builtinSet, macroTable,
                            tryParseConstantTableEntry, symbolTableErrors, deduktiFunctions)
 import Dedukti.PrintDedukti (printTree)
 import InformathAPI (parseDeduktiModuleErrorFree, parseDeduktiModule, baseConstantFile, unknownWordsInTex)
@@ -53,12 +53,12 @@ import qualified Codec.Binary.UTF8.String as UTF8
 import Control.Exception (SomeException, try, evaluate, finally)
 import System.Timeout (timeout)
 import System.Environment (getEnv)
-import System.IO (hPutStrLn, stderr)
+import System.IO (hPutStrLn, stderr, openBinaryFile, IOMode(..), hGetContents, hClose)
 import System.FilePath ((</>))
 import Control.Concurrent (threadDelay)
 import Control.Monad (forever)
-import Data.List (isPrefixOf, isInfixOf, nub, intercalate)
-import Data.Char (toLower, isSpace, isLower, isUpper)
+import Data.List (isPrefixOf, isInfixOf, isSuffixOf, nub, intercalate, stripPrefix)
+import Data.Char (toLower, isSpace, isLower, isUpper, isAlphaNum)
 import Data.IORef
 import System.Directory (listDirectory, removeDirectoryRecursive)
 import Text.JSON (encode, toJSObject, showJSON)
@@ -172,7 +172,7 @@ informathServer help adjustArgs run runFormalism args0 = do
   forever (threadDelay 1000000000)
  where
   takeName = reverse . takeWhile (/= '/') . reverse
-  isSuffixOf' x y = reverse x `isPrefixOf` reverse y
+  isSuffixOf' = isSuffixOf
 
 data ServerState = ServerState {
   serverRoot :: FilePath,
@@ -232,6 +232,29 @@ tableDescription t = unlines $
 moduleJmts :: Module -> [Jmt]
 moduleJmts (MJmts jmts) = jmts
 
+-- | A file of KaTeX: katex.min.js, katex.min.css, fonts/<name>.woff2, nothing else.
+katexFile :: String -> Maybe FilePath
+katexFile p = case stripPrefix "/katex/" p of
+  Just f | elem f ["katex.min.js", "katex.min.css"] -> Just f
+  Just f | Just font <- stripPrefix "fonts/" f, ".woff2" `isSuffixOf` font,
+           all (\c -> isAlphaNum c || elem c "_-.") font, not (".." `isInfixOf` font) -> Just f
+  _ -> Nothing
+
+katexType :: FilePath -> String
+katexType f
+  | ".js" `isSuffixOf` f = "application/javascript"
+  | ".css" `isSuffixOf` f = "text/css"
+  | otherwise = "font/woff2"
+
+-- | The bytes of a file, as the characters of a response body.
+readBinary :: FilePath -> IO String
+readBinary f = do
+  h <- openBinaryFile f ReadMode
+  s <- hGetContents h
+  _ <- evaluate (length s)
+  hClose h
+  return s
+
 -- | The words of a constant's name: its last part (after __), split at _ and
 -- before capitals (minFac: min fac), in lower case.
 nameWords :: String -> [String]
@@ -289,6 +312,11 @@ handleRequest server req = do
       page <- readFile (serverRoot server </> "web" </> "index.html")
       return (answer 200 "text/html" page)
     ("GET", "/help") -> return (answer 200 "text/plain" (unlines (serverHelpText server)))
+    -- KaTeX (web/katex/, see its README), for the formulas of the page: its files only
+    ("GET", p) | Just file <- katexFile p -> do
+      body <- readBinary (serverRoot server </> "web" </> "katex" </> file)
+      return (Response 200 [contentType (katexType file), addCache 86400] body)
+    (m, "/macros") | elem m ["GET", "POST"] -> withTables macrosRequest
     ("GET", "/info") -> return (answer 200 "application/json" info)
     ("GET", "/symboltables") -> withTables (\chosen -> return (answer 200 "application/json" (search chosen)))
     ("GET", "/base-module") -> return $ case [b | b <- baseMenu server, baseName b == param "name"] of
@@ -487,6 +515,13 @@ handleRequest server req = do
       cand : _ -> (True, typeComment ++ "\n" ++ entryLine cand)
       [] -> (False, typeComment ++ "\n# " ++ entryLine (if null candidates then "..." else head candidates) ++
                     "   <- edit: the grammar cannot parse this")
+
+  -- /macros: the LaTeX macros of the chosen tables and entries, for KaTeX, in JSON
+  macrosRequest chosen = do
+    env <- reqEnv [] chosen entries
+    let ms = M.assocs (macroTable (symbolTable env))
+    _ <- evaluate (length (show ms))
+    return (answer 200 "application/json" (encode (toJSObject [(c, showJSON d) | (c, (_, d)) <- ms])))
 
   runRequest chosen = do
     rs <- if null entries then return [] else entryResults

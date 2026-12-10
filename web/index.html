@@ -29,6 +29,9 @@
   .cmd { color: var(--muted); font-size: 13px; margin-top: 6px; font-family: ui-monospace, Menlo, monospace; word-break: break-all; }
   .actions button.minor { background: #fff; color: var(--accent); border: 1px solid var(--line); padding: 6px 12px; }
   .copied { color: #1e7b34; font-size: 13px; }
+  .mathtoggle { float: right; font-weight: normal; color: var(--muted); font-size: 13px; }
+  #output.rendered { white-space: pre-wrap; font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.6; }
+  #output.rendered code { font-size: 13px; }
   .pos { color: var(--muted); font-size: 12px; text-align: right; height: 14px; }
   a.loc { color: var(--err); text-decoration: underline; cursor: pointer; font-weight: 600; }
   #output { margin: 0; min-height: 340px; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; white-space: pre-wrap; overflow: auto; }
@@ -65,6 +68,8 @@
   #checkout:empty { display: none; }
   #checkout .bad { color: var(--err); }
 </style>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
 </head>
 <body>
 <header>
@@ -115,7 +120,8 @@
     </details>
   </section>
   <section>
-    <label>Output <span id="time"></span></label>
+    <label>Output <span id="time"></span>
+      <span class="mathtoggle" title="formulas ($...$) rendered with KaTeX, with the macros of the chosen symbol tables and your entries; off: the raw text"><input type="checkbox" id="rendermath" checked> rendered math</span></label>
     <div id="outbox"><pre id="output"></pre></div>
   </section>
 </main>
@@ -248,8 +254,8 @@ async function run() {
       $("outbox").appendChild(f);
     } else {
       $("outbox").innerHTML = '<pre id="output"></pre>';
-      if (r.ok) $("output").textContent = text;
-      else showLocations($("output"), text);
+      if (r.ok) { lastOutput = { text, math: mathOutput(text) }; await showOutput(); }
+      else { lastOutput = null; showLocations($("output"), text); }
       $("output").classList.toggle("error", !r.ok);
     }
     $("time").textContent = "(" + ((performance.now() - t0) / 1000).toFixed(2) + " s)";
@@ -261,6 +267,59 @@ async function run() {
   $("run").disabled = false;
 }
 $("run").onclick = run;
+
+// rendered math: the $...$ of text output with KaTeX, with the macros of the tables and entries
+let lastOutput = null, macroCache = {};
+const codeFlags = ["-to-lean", "-to-agda", "-to-rocq", "-to-dedukti", "-json", "-to-latex-doc", "-to-html-doc",
+                   "-dedukti-tokens", "-find-gf", "-to-gf"];
+function mathOutput(text) {
+  const t = text.trimStart();
+  return typeof katex !== "undefined" && text.includes("$") && !t.startsWith("{") && !t.startsWith("[") &&
+    !text.includes("\\documentclass") && !allArgs().some(a => codeFlags.some(f => a.startsWith(f))) &&
+    !["lean", "v", "agda"].includes($("format").value) || false;
+}
+async function macros() {
+  const key = chosenTables().join(",") + "\n" + $("entries").value;
+  if (!(key in macroCache)) {
+    const body = new URLSearchParams({ symboltables: chosenTables().join(","), base: chosenBases().join(","),
+                                       entries: $("entries").value });
+    try {
+      const r = await fetch("macros", { method: "POST", body });
+      macroCache[key] = r.ok ? await r.json() : {};
+    } catch (e) { macroCache[key] = {}; }
+  }
+  return macroCache[key];
+}
+// the text between formulas: a few LaTeX text commands as HTML, the rest as it is
+function textHtml(t) {
+  return esc(t)
+    .replace(/\\textbf\{([^{}]*)\}/g, "<b>$1</b>")
+    .replace(/\\(?:emph|textit)\{([^{}]*)\}/g, "<i>$1</i>")
+    .replace(/\\(?:texttt|detokenize)\{([^{}]*)\}/g, "<code>$1</code>")
+    .replace(/\\_/g, "_");
+}
+async function showOutput() {
+  const out = $("output");
+  if (!out || !lastOutput) return;
+  if (!lastOutput.math || !$("rendermath").checked) {
+    out.classList.remove("rendered"); out.textContent = lastOutput.text; return;
+  }
+  const ms = await macros(), html = [];
+  // $$...$$ and $...$, not \$
+  const re = /\$\$([\s\S]+?)\$\$|\$((?:\\.|[^$\\])+?)\$/g;
+  let i = 0;
+  for (const m of lastOutput.text.matchAll(re)) {
+    if (m.index > 0 && lastOutput.text[m.index - 1] === "\\") continue;
+    html.push(textHtml(lastOutput.text.slice(i, m.index)));
+    html.push(katex.renderToString(m[1] || m[2], { displayMode: !!m[1], throwOnError: false,
+                                                   macros: Object.assign({}, ms), strict: false }));
+    i = m.index + m[0].length;
+  }
+  html.push(textHtml(lastOutput.text.slice(i)));
+  out.classList.add("rendered");
+  out.innerHTML = html.join("");
+}
+$("rendermath").onchange = showOutput;
 $("input").onkeydown = e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run(); };
 
 fetch("info").then(r => r.json()).then(info => {

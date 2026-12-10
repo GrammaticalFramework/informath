@@ -51,6 +51,8 @@ are refused with status 400; Agda, Lean and Rocq source is sent as input instead
 | `GET /help` | `RunInformath -help` |
 | `GET /info` | JSON: the languages, the flags allowed in requests, the symbol table menu, the time limit, the warnings of the grammar check |
 | `POST /run` or `GET /run` | form fields `args`, `format`, `input`, optionally `symboltables`, `entries` and `base` |
+| `GET /macros`, `POST /macros` | `symboltables`, `entries`: the LaTeX macros of the tables and entries, in JSON, for KaTeX |
+| `GET /katex/...` | KaTeX (`web/katex/`): `katex.min.js`, `katex.min.css` and the fonts, no other files |
 | `POST /draft-entries` | form fields `input`, `format`, `symboltables`, `base`, `entries`: JSON with drafts of entries for the constants of a Dedukti input that have none (theorems excepted), and notes; for text input, the words that are not in the grammar |
 | `POST /check-entries` | form fields `entries`, `symboltables`, `format`, `input`: the entries parsed one by one, and the table checked against the input if it is Dedukti |
 | `GET /base-module?name=...` | the text of a base module in the menu |
@@ -81,7 +83,12 @@ Each entry is first parsed with the grammar, as with `-try-symboltable`; if some
 (status 400) with the report. `/check-entries` gives the report without running anything, and if all entries
 can be parsed, it also checks the whole table against the Dedukti input, as `RunInformath <file>.dkgf` checks
 a table against the base module: the constants of the input (not theorems) that have no entry, a `#i` beyond
-the arguments of a constant, and forms whose types do not fit the constant's. The page's Draft entries button asks for drafts: for each constant without an entry, phrases made of its
+the arguments of a constant, and forms whose types do not fit the constant's. Text output is shown with its formulas (`$...$`) rendered by KaTeX, which the server serves itself from
+`web/katex/` (version and license in its README), so the page needs nothing from the internet. The macros of
+the chosen symbol tables and of your entries (`\Natural`, `\divides`, ...) are given to KaTeX. The "rendered
+math" checkbox switches back to the raw text; code, JSON and LaTeX documents are always shown raw.
+
+The page's Draft entries button asks for drafts: for each constant without an entry, phrases made of its
 name (split at `__`, `_` and capitals, without a leading "is" or "has") and type ("#1 is perfect", "#1 and #2 are
 coprime", "the cube of #1", ...) are parsed with the grammar, and the first that can be is the draft; if none can,
 the draft is a comment to edit. The page's Example button loads

@@ -97,6 +97,10 @@ status info 200 $U/info
 status base-module 200 "$U/base-module?name=natdedrules.dk"
 status search 200 "$U/symboltables?q=prime"
 status check-entries 200 $U/check-entries --data-urlencode entries@$OUT/entries.dkgf
+status katex 200 $U/katex/katex.min.js
+status katex-font 200 $U/katex/fonts/KaTeX_Main-Regular.woff2
+status katex-other-file 404 --path-as-is $U/katex/fonts/../../../Makefile
+status macros 200 $U/macros
 curl -s $U/draft-entries --data-urlencode format=dk --data-urlencode 'input=perfect : Elem Nat -> Prop.' >$OUT/draft.json
 if grep -q 'perfect : \\"#1 is perfect\\"' $OUT/draft.json; then pass "draft-entries"; else fail "draft-entries: $(cat $OUT/draft.json)"; fi
 
