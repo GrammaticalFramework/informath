@@ -7,7 +7,7 @@ import Environment
 import InformathAPI
 import Utils (showFreqs, fileSuffix, dictValues)
 
----- import InformathServer --- TODO-server
+import InformathServer (informathServer, serverHelp)
 
 import System.Environment (getArgs, getEnv)
 import System.Directory (doesFileExist)
@@ -24,23 +24,26 @@ import Dedukti.PrintDedukti (printTree)
 main :: IO ()
 main = do
   xx <- getArgs
-----  if elem "-server" xx  --- TODO-server
-----  then informathServer xx  --- TODO-server
-----  else
   case invalidArgs xx of
     xs@(_:_) -> putStrLn ("invalid arguments: " ++ unwords xs ++ "; see -help")
+    _ | elem "-server" xx && not (elem "-help" xx) ->
+          informathServer (helpMsg4 ++ serverHelpMsg) htmlLanguageArgs runText [x | x <- xx, x /= "-server"]
     _ ->  main4 xx
 
 main4 :: [String] -> IO ()
-main4 args0 = if elem "-help" args0 then mapM_ putStrLn helpMsg4 else
+main4 args0 = if elem "-help" args0 then mapM_ putStrLn (helpMsg4 ++ serverHelpMsg) else
   case (argValue "-from-formalism" "NONE" args, inputFileArg args) of
     ("NONE", _) -> readEnv args >>= \env -> runWith env args
     (formalism, Just (file, _)) -> fromFormalism formalism file args
     _ -> putStrLn "-from-formalism needs a source file"
  where
-  -- an HTML document shows the languages of -to-lang
-  args = if elem "-to-html-doc" args0 && not (flagHasValue "-languages" args0)
-         then args0 ++ ["-languages=" ++ intercalate "," (htmlLanguages args0)] else args0
+  args = htmlLanguageArgs args0
+
+-- | An HTML document shows the languages of -to-lang.
+htmlLanguageArgs :: [String] -> [String]
+htmlLanguageArgs args0 =
+  if elem "-to-html-doc" args0 && not (flagHasValue "-languages" args0)
+  then args0 ++ ["-languages=" ++ intercalate "," (htmlLanguages args0)] else args0
 
 -- | -from-formalism: the source file is exported to Dedukti by a script in
 -- scripts/<formalism>/, its identifiers are converted by the #CONV lines read
@@ -133,89 +136,81 @@ fromFormalismProofs env formalism file dir stem conv (MJmts jmts) args = do
   languageNameOf = H.languageName
 
 runWith :: Env -> [String] -> IO ()
-runWith env args = do
-  let mfile = inputFileArg args
-  case mfile of
-    Just (file, "dk") | any (flip elem args) ["-idents", "-unknown-idents"] -> do
-      mo <- readDeduktiModule [file]
-      mapM_ putStrLn (showFreqs (identsInDedukti env mo)) 
-    Just (file, "json") | elem "-tactic-proof" args -> do
-      s <- readFile file
-      putStrLn (showTacticProofs env s)
-    Just (file, "dk") | elem "-check-nlg-semantics" args -> do
-      mo <- readDeduktiModule [file]
-      checkNLGSemantics env mo >>= putStr
-    Just (file, "dk") | elem "-proof-text" args -> do
-      mo <- readDeduktiModule [file]
+runWith env args = case inputFileArg args of
+  Just (file, "dkgf") | not (any (flip elem args) ["-try-symboltable", "-keep-ok-entries", "-unknown-words"]) -> do
+    st <- readSymbolTable (grammar env) (fromLang env) [file]
+    putStrLn (printSymbolTable st)
+    putStrLn (unlines ["## " ++ line |
+      line <- checkSymbolTable (baseConstantModule env) (grammar env) st])
+  Just (file, suffix) -> readFile file >>= runText env args (Just (file, suffix)) >>= putLines
+  Nothing | elem "-loop" args -> loopInformath env
+  Nothing -> getContents >>= runText env args Nothing >>= putLines
+ where
+  -- line by line, so that the lines before an error are printed
+  putLines s = case break (== '\n') s of
+    (l, _:rest) -> putStrLn l >> putLines rest
+    (l, []) -> putStr l
+
+-- | The work of RunInformath on an input text, which is the contents of a file
+-- (its name and suffix given) or of standard input, as the output text.
+-- The server mode calls this with the text of a request, its format as the suffix.
+runText :: Env -> [String] -> Maybe (FilePath, String) -> String -> IO String
+runText env args mfile s = case mfile of
+    Just (_, "dk") | any (flip elem args) ["-idents", "-unknown-idents"] ->
+      return $ unlines (showFreqs (identsInDedukti env dkModule))
+    Just (_, "json") | elem "-tactic-proof" args ->
+      return $ showTacticProofs env s ++ "\n"
+    Just (_, "dk") | elem "-check-nlg-semantics" args ->
+      checkNLGSemantics env dkModule
+    Just (_, "dk") | elem "-proof-text" args -> do
       let base = baseConstantModule env
-      showProofDemoSafe env base mo >>= putStrLn
+      fmap (++ "\n") (showProofDemoSafe env base dkModule)
     Just (file, "dk") | elem "-to-html-doc" args -> do
-      MJmts jmts <- readDeduktiModule [file]
-      page <- htmlDocument env (takeBaseName file)
-                ("Informalized by RunInformath from " ++ takeFileName file ++ ".") Nothing M.empty M.empty
-                (includedDefs env jmts)
-      putStr page
-    Just (file, "dk") | elem (toFormalism env) ["agda", "lean", "rocq"] -> do
-      mo <- readDeduktiModule [file]
-      mapM_ putStrLn (printFormalismModule env (toFormalism env) mo)
-    Just (file, "dk") -> do
-      mo <- readDeduktiModule [file]
-      let results = processDeduktiModule env mo
-      mapM_ putStrLn (printResults env (concatMap (printGenResult env) results))
-    Just (file, "dktex") -> do
-      ss <- readFile file >>= return . lines
-      mapM_ putStrLn (transEmbeddedDedukti env ss)
-    Just (file, "gft") -> do
-      ss <- readFile file >>= return . filter (not . null) . lines
-      let results = map (processGFTree env . readGFtree) ss
-      mapM_ putStrLn (printResults env (concatMap (printGenResult env) results))
-    Just (file, txt) | elem txt ["tex", "txt", "md"] && elem "-unknown-words" args -> do
-      s <- readFile file 
-      mapM_ putStrLn (showFreqs (unknownWordsInTex env s))
-    Just (file, txt) | elem txt ["dkgf"] && elem "-unknown-words" args -> do
-      s <- readFile file 
-      mapM_ putStrLn (showFreqs (unknownWordsInTex env (unlines (dictValues s))))
-    Just (file, txt) | elem txt ["tex", "txt", "md"] -> do
-      s <- readFile file 
-      results <- typecheckParseResults env (processLatex env s)
-      mapM_ putStrLn (printResults env (concatMap (printParseResult env) results))
-    Just (file, "dkgf") | any (flip elem args) ["-try-symboltable", "-keep-ok-entries"] -> do
-      ss <- readFile file >>= return . lines
-      let rs = tryParseSymbolTable env ss
-      mapM_ putStrLn rs
-    Just (file, "dkgf") -> do
-      st <- readSymbolTable (grammar env) (fromLang env) [file]
-      putStrLn (printSymbolTable st)
-      putStrLn (unlines ["## " ++ line |
-        line <- checkSymbolTable (baseConstantModule env) (grammar env) st])
-      
-    Nothing | elem "-loop" args -> do
-      loopInformath env
-    Nothing | elem "-find-gf" args -> do
-      s <- getContents
-      mapM_ putStrLn [unwords (w : ":" : fs) | (w, fs) <- map (findGFFunctions env) (words s)]
-    Nothing | elem "-linearize" args -> do
-      s <- getContents
-      mapM_ (putStrLn . readGFtree2nat env) (lines s)
-    Nothing | elem "-all-gf-functions" args -> do
-      mapM_ putStrLn (showGFFunctions env)
-    Nothing | elem "-parse-example" args -> do
-      s <- getContents
-      mapM_ (putStrLn . unlines . parseFunExample env) (lines s)
-    Nothing | elem "-formalize" args -> do
-      s <- getContents 
-      results <- typecheckParseResults env (processLatex env s)
-      mapM_ putStrLn (printResults env (concatMap (printParseResult env) results))
-    Nothing | elem "-from-gf-trees" args -> do
-      ss <- getContents >>= return . filter (not . null) . lines
-      let results = map (processGFTree env . readGFtree) ss
-      mapM_ putStrLn (printResults env (concatMap (printGenResult env) results))
-    Nothing -> do
-      mo <- getContents >>= return . parseDeduktiModule
-      let results = processDeduktiModule env mo
-      mapM_ putStrLn (printResults env (concatMap (printGenResult env) results))
-      
-    _ -> mapM_ putStrLn helpMsg4 
+      let MJmts jmts = dkModule
+      htmlDocument env (takeBaseName file)
+        ("Informalized by RunInformath from " ++ takeFileName file ++ ".") Nothing M.empty M.empty
+        (includedDefs env jmts)
+    Just (_, "dk") | elem (toFormalism env) ["agda", "lean", "rocq"] ->
+      return $ unlines (printFormalismModule env (toFormalism env) dkModule)
+    Just (_, "dk") ->
+      informalize dkModule
+    Just (_, "dktex") ->
+      return $ unlines (transEmbeddedDedukti env (lines s))
+    Just (_, "gft") ->
+      fromGFTrees
+    Just (_, txt) | elem txt ["tex", "txt", "md"] && elem "-unknown-words" args ->
+      return $ unlines (showFreqs (unknownWordsInTex env s))
+    Just (_, "dkgf") | elem "-unknown-words" args ->
+      return $ unlines (showFreqs (unknownWordsInTex env (unlines (dictValues s))))
+    Just (_, txt) | elem txt ["tex", "txt", "md"] ->
+      formalize
+    Just (_, "dkgf") | any (flip elem args) ["-try-symboltable", "-keep-ok-entries"] ->
+      return $ unlines (tryParseSymbolTable env (lines s))
+    Nothing | elem "-find-gf" args ->
+      return $ unlines [unwords (w : ":" : fs) | (w, fs) <- map (findGFFunctions env) (words s)]
+    Nothing | elem "-linearize" args ->
+      return $ unlines (map (readGFtree2nat env) (lines s))
+    Nothing | elem "-all-gf-functions" args ->
+      return $ unlines (showGFFunctions env)
+    Nothing | elem "-parse-example" args ->
+      return $ unlines (map (unlines . parseFunExample env) (lines s))
+    Nothing | elem "-formalize" args ->
+      formalize
+    Nothing | elem "-from-gf-trees" args ->
+      fromGFTrees
+    Nothing ->
+      informalize (parseDeduktiModule s)
+    _ -> return $ unlines helpMsg4
+ where
+  dkModule = parseDeduktiModule (unlines [s])
+  informalize mo =
+    return $ unlines (printResults env (concatMap (printGenResult env) (processDeduktiModule env mo)))
+  formalize = do
+    results <- typecheckParseResults env (processLatex env s)
+    return $ unlines (printResults env (concatMap (printParseResult env) results))
+  fromGFTrees = do
+    let results = map (processGFTree env . readGFtree) (filter (not . null) (lines s))
+    return $ unlines (printResults env (concatMap (printGenResult env) results))
 
 helpMsg4 :: [String]
 helpMsg4 = [
@@ -334,13 +329,19 @@ helpMsg4 = [
  where
    just opt expl = concat ["  ", opt, replicate (28 - length opt) ' ', expl]
 
+serverHelpMsg :: [String]
+serverHelpMsg = "" : serverHelp
+
 invalidArgs :: [[Char]] -> [[Char]]
 invalidArgs xx =
   [x | x@('-':_) <- xx, notElem (takeWhile (/='=') x) validOptions] ++
   [x | x <- xx, head x /= '-', notElem (fileSuffix x) validFileSuffixes]
  where
-  validOptions = [takeWhile (/='=') o | o:_ <- map words helpMsg4]
   validFileSuffixes = words "dk dkgf dktex gft tex txt md json agda lean v"
+
+-- | The flags of -help, also those of the server mode.
+validOptions :: [String]
+validOptions = [takeWhile (/='=') o | o:_ <- map words (helpMsg4 ++ serverHelpMsg)]
 
 loopInformath :: Env -> IO b
 loopInformath env = do

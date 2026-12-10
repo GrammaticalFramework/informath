@@ -41,7 +41,7 @@ import Informath
 import PGF
 
 import Data.List (intersperse, sortOn, nub, isSuffixOf, intercalate)
-import Data.Char (isDigit)
+import Data.Char (isDigit, isSpace)
 import qualified Data.Map as M
 import qualified Data.Set as S
 import Text.JSON (JSValue)
@@ -87,7 +87,7 @@ readEnv args = do
   let sym = mkLanguage gr (argValue "-symboltable-lang" english args)
   symt <- readSymbolTable gr sym symboltables
   ifArg "-check-constant-table" args (unlines (checkSymbolTable mo gr symt))
-  return Env {
+  return $ envWithFlags Env {
     flags = args,
     informathRoot = root,
     grammar = gr,
@@ -95,6 +95,24 @@ readEnv args = do
     reachableFunctions = reachableGFFunctions (backConstantTable symt),
     baseConstantModule = mo,
     formalisms = words "agda dedukti lean rocq",
+    langs = [],
+    toLang = fro,
+    toFormalism = "NONE",
+    fromLang = fro,
+    symbolTableLang = sym,
+    nbestNLG = Nothing,
+    scoreWeights = [],
+    samplingFactor = 2,
+    morpho = buildMorpho gr fro
+    } args
+
+-- | The environment with new flags: the fields that depend only on the flags are
+-- recomputed, while the grammar, the base module, the symbol tables and the
+-- morphology of -from-lang stay as they were read (used by the server mode,
+-- which reads them once and answers each request with its own flags).
+envWithFlags :: Env -> [Flag] -> Env
+envWithFlags env args = env {
+    flags = args,
     -- the languages ranked and shown: those of -languages, or all but LaTeX
     langs = if flagHasValue "-languages" args
             then relevantLanguages gr args
@@ -102,13 +120,12 @@ readEnv args = do
     -- the first of -to-lang, which can be a list for -to-html-doc
     toLang = mkLanguage gr (head (argValues "-to-lang" english args ++ [english])),
     toFormalism = argValue "-to-formalism" "NONE" args,
-    fromLang = fro,
-    symbolTableLang = sym,
     nbestNLG = argValueMaybeInt "-nbest" args,
     scoreWeights = commaSepInts (argValue "-weights" "1,1,1,1,1,1,1,1,1" args),
-    samplingFactor = read (argValue "-sampling" "2" args), 
-    morpho = buildMorpho gr fro
+    samplingFactor = read (argValue "-sampling" "2" args)
     }
+ where
+  gr = grammar env
 
 -- | The symbolic LaTeX concrete syntax, which is not a natural language:
 -- it linearizes only MathCore, and is used with -to-symbolic-latex.
@@ -1087,7 +1104,8 @@ reachableGFFunctions bt = S.fromList [f | t <-  M.keys bt, f <- ids t] where
 tryParseSymbolTable :: Env -> [String] -> [String]
 tryParseSymbolTable env ls = map tryParse ils
   where
-    ils = zip [1..] ls
+    -- the blank lines skipped, the others numbered as in the file
+    ils = [(i, l) | (i, l) <- zip [1..] ls, not (all isSpace l)]
     tryParse (i, s) = case tryParseConstantTableEntry (grammar env) (fromLang env) s of
       Ok _ | isFlag "-keep-ok-entries" env -> s
       Ok _ -> unwords ["#line", show i, "OK:", s]

@@ -18,7 +18,7 @@ synonyms=1
 symbolics=1
 sampling=20
 
-.PHONY: all usual haddock Dedukti Agda Lean Rocq demo devdemo RunInformath felix_test felix_set_test baseconstants top100
+.PHONY: all usual haddock server Dedukti Agda Lean Rocq demo devdemo RunInformath felix_test felix_set_test baseconstants top100
 
 # by default, builds Eng Fre Swe ; use full_grammar or all_grammars for more languages
 all: Dedukti Agda Rocq Lean english_grammar multi_grammar RunInformath rootlink
@@ -59,6 +59,11 @@ felix_set_test:
 
 RunInformath:
 	stack install
+
+# RunInformath as a server with a web page at http://localhost:8080/ (doc/server.md);
+# e.g. make server SERVER_FLAGS="-port=8093 -symboltable-menu=..."
+server:
+	$(RUN) -server $(SERVER_FLAGS)
 
 # doc/InformathAPI.html; haddock writes a page for every module, of which only this one is kept
 haddock:

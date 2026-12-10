@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RunInformath</title>
+<style>
+  :root { --fg: #1d1d1f; --muted: #6e6e73; --line: #d2d2d7; --bg: #fbfbfd; --accent: #2b5fb4; --err: #b3261e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  header { padding: 14px 24px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 16px; }
+  header h1 { font-size: 18px; margin: 0; }
+  header span { color: var(--muted); font-size: 13px; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 18px 24px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 12px 0 4px; }
+  select, input[type=text], textarea { width: 100%; font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  textarea, pre, code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; }
+  textarea { height: 340px; resize: vertical; }
+  .row { display: flex; gap: 12px; }
+  .row > div { flex: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chips button { font: 12px ui-monospace, Menlo, monospace; padding: 2px 8px; border: 1px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; }
+  .chips button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .actions { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .actions button { font: inherit; padding: 7px 18px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
+  .actions button:disabled { opacity: .5; }
+  .cmd { color: var(--muted); font-size: 13px; }
+  #output { margin: 0; min-height: 340px; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; white-space: pre-wrap; overflow: auto; }
+  #output.error { color: var(--err); }
+  iframe { width: 100%; height: 600px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  details { margin-top: 14px; }
+  details pre { font-size: 12px; max-height: 400px; overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+  .examples a { margin-right: 10px; font-size: 13px; color: var(--accent); cursor: pointer; }
+  #tables { padding: 0 24px 24px; }
+  #tables h2 { font-size: 15px; margin: 8px 0; }
+  .menu { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; }
+  .menu label { display: inline; text-transform: none; letter-spacing: 0; color: var(--fg); font-size: 13px; margin: 0; }
+  .menu small { color: var(--muted); }
+  .search { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+  .search input { max-width: 420px; }
+  .search span { color: var(--muted); font-size: 13px; }
+  #hits { margin-top: 8px; max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  #hits:empty { display: none; }
+  #hits table { border-collapse: collapse; width: 100%; font: 12px ui-monospace, Menlo, monospace; }
+  #hits td { padding: 2px 8px; border-bottom: 1px solid #f0f0f2; vertical-align: top; white-space: pre-wrap; }
+  #hits td.where { color: var(--muted); white-space: nowrap; }
+  #hits mark { background: #fde68a; }
+</style>
+</head>
+<body>
+<header>
+  <h1>RunInformath</h1>
+  <span>translations between Dedukti, natural language and formalisms; the options are those of the command line</span>
+</header>
+<main>
+  <section>
+    <div class="row">
+      <div>
+        <label for="format">Input format</label>
+        <select id="format">
+          <option value="dk">Dedukti (.dk): informalize</option>
+          <option value="tex">Text (.tex, .txt, .md): formalize line by line</option>
+          <option value="dktex">LaTeX with embedded Dedukti (.dktex)</option>
+          <option value="gft">GF trees (.gft)</option>
+          <option value="dkgf">Symbol table (.dkgf), with -try-symboltable</option>
+          <option value="json">Tactic proof units (.json), with -tactic-proof</option>
+          <option value="stdin">Standard input (no file): -formalize, -find-gf, ...</option>
+        </select>
+      </div>
+      <div>
+        <label for="lang">Language (-to-lang / -from-lang)</label>
+        <select id="lang"></select>
+      </div>
+    </div>
+    <label for="args">Flags</label>
+    <input type="text" id="args" placeholder="e.g. -variations -to-formalism=lean" spellcheck="false">
+    <div class="chips" id="chips"></div>
+    <label for="input">Input <span class="examples">&nbsp; examples: <a data-ex="dk">Dedukti</a><a data-ex="tex">text</a></span></label>
+    <textarea id="input" spellcheck="false"></textarea>
+    <div class="actions">
+      <button id="run">Run</button>
+      <span class="cmd" id="cmd"></span>
+    </div>
+    <details>
+      <summary>All flags (RunInformath -help)</summary>
+      <pre id="help"></pre>
+    </details>
+  </section>
+  <section>
+    <label>Output <span id="time"></span></label>
+    <div id="outbox"><pre id="output"></pre></div>
+  </section>
+</main>
+<section id="tables">
+  <h2>Symbol tables</h2>
+  <div class="menu" id="menu"></div>
+  <div class="search">
+    <input type="text" id="q" placeholder="search the chosen tables: a constant, a word, a GF function..." spellcheck="false">
+    <span id="hitcount"></span>
+  </div>
+  <div id="hits"></div>
+</section>
+<script>
+const $ = id => document.getElementById(id);
+const examples = {
+  dk: { format: "dk", input:
+`prop10 : Proof (even 0).
+
+prop20 : (n : Elem Nat) -> Proof (even n) -> Proof (odd (plus n 1)).
+
+prop40 : Proof (forall Nat (n => or (even n) (odd n))).
+
+prop60 : Proof (forall Nat (n => Eq (plus n 0) n)).
+` },
+  tex: { format: "tex", input:
+`every natural number is even or odd .
+$0$ is even .
+`}
+};
+// common flags as toggles; the rest are typed in the flags field
+const chips = ["-variations", "-json", "-to-formalism=lean", "-to-formalism=agda", "-to-formalism=rocq",
+               "-to-formalism=dedukti", "-to-symbolic-latex", "-to-latex-doc", "-to-html-doc", "-bullet-lists",
+               "-trees", "-typecheck", "-proof-text", "-formalize", "-find-gf"];
+
+function argList() { return $("args").value.split(/\s+/).filter(a => a); }
+function langArgs() {
+  const l = $("lang").value;
+  if (!l || l === "Eng" || argList().some(a => a.startsWith("-to-lang") || a.startsWith("-from-lang"))) return [];
+  return $("format").value === "dk" || $("format").value === "gft" || $("format").value === "dktex"
+    ? ["-to-lang=" + l] : ["-from-lang=" + l];
+}
+function allArgs() { return argList().concat(langArgs()); }
+let defaultTables = [];
+function chosenTables() { return [...document.querySelectorAll("#menu input:checked")].map(c => c.value); }
+function tableArgs() {
+  const ch = chosenTables();
+  return ch.join() === defaultTables.join() ? [] : ["-symboltables=" + ch.join(",")];
+}
+function updateCmd() {
+  const f = $("format").value;
+  $("cmd").textContent = "RunInformath " + allArgs().concat(tableArgs()).join(" ") + (f === "stdin" ? " < input" : " input." + f);
+  for (const b of $("chips").children) b.classList.toggle("on", argList().includes(b.textContent));
+}
+for (const c of chips) {
+  const b = document.createElement("button");
+  b.textContent = c;
+  b.onclick = () => {
+    const as = argList();
+    const key = c.split("=")[0];
+    const rest = as.filter(a => a !== c && !(c.includes("=") && a.split("=")[0] === key));
+    $("args").value = (as.includes(c) ? rest : rest.concat([c])).join(" ");
+    updateCmd();
+  };
+  $("chips").appendChild(b);
+}
+for (const a of document.querySelectorAll("[data-ex]")) a.onclick = () => {
+  const ex = examples[a.dataset.ex];
+  $("format").value = ex.format; $("input").value = ex.input; updateCmd();
+};
+$("args").oninput = $("format").onchange = $("lang").onchange = updateCmd;
+
+async function run() {
+  $("run").disabled = true;
+  const t0 = performance.now();
+  $("time").textContent = "running...";
+  const body = new URLSearchParams({ args: allArgs().join(" "), format: $("format").value, input: $("input").value,
+                                     symboltables: chosenTables().join(",") });
+  try {
+    const r = await fetch("run", { method: "POST", body });
+    const text = await r.text();
+    const html = (r.headers.get("Content-Type") || "").startsWith("text/html");
+    if (html && r.ok) {
+      $("outbox").innerHTML = "";
+      const f = document.createElement("iframe");
+      f.srcdoc = text;
+      $("outbox").appendChild(f);
+    } else {
+      $("outbox").innerHTML = '<pre id="output"></pre>';
+      $("output").textContent = text;
+      $("output").classList.toggle("error", !r.ok);
+    }
+    $("time").textContent = "(" + ((performance.now() - t0) / 1000).toFixed(2) + " s)";
+  } catch (e) {
+    $("outbox").innerHTML = '<pre id="output" class="error"></pre>';
+    $("output").textContent = "no answer from the server: " + e;
+    $("time").textContent = "";
+  }
+  $("run").disabled = false;
+}
+$("run").onclick = run;
+$("input").onkeydown = e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) run(); };
+
+fetch("info").then(r => r.json()).then(info => {
+  for (const l of info.languages.filter(l => l !== "Latex")) {
+    const o = document.createElement("option");
+    o.value = o.textContent = l;
+    $("lang").appendChild(o);
+  }
+  $("lang").value = "Eng";
+  for (const t of info.symboltables) {
+    const l = document.createElement("label");
+    l.innerHTML = '<input type="checkbox"> ' + t.name + ' <small>(' + t.lines + ' lines)</small>';
+    l.firstChild.value = t.name;
+    l.firstChild.checked = t.default;
+    l.firstChild.onchange = () => { updateCmd(); search(); };
+    $("menu").appendChild(l);
+  }
+  defaultTables = info.symboltables.filter(t => t.default).map(t => t.name);
+  updateCmd();
+});
+
+// searching the chosen tables, as one types
+const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+let searchTimer = null;
+function search() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(async () => {
+    const q = $("q").value;
+    if (!q.trim()) { $("hits").innerHTML = ""; $("hitcount").textContent = ""; return; }
+    const r = await fetch("symboltables?" + new URLSearchParams({ q, tables: chosenTables().join(",") }));
+    if (!r.ok) { $("hitcount").textContent = await r.text(); return; }
+    const d = await r.json();
+    $("hitcount").textContent = d.count + (d.count === 1 ? " line" : " lines") + (d.count > d.matches.length ? ", the first " + d.matches.length + " shown" : "");
+    $("hits").innerHTML = d.matches.length ? "<table>" + d.matches.map(m =>
+      '<tr><td class="where">' + esc(m.table) + ":" + m.line + "</td><td>" +
+      esc(m.text).replace(new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), x => "<mark>" + x + "</mark>") +
+      "</td></tr>").join("") + "</table>" : "";
+  }, 200);
+}
+$("q").oninput = search;
+fetch("help").then(r => r.text()).then(t => $("help").textContent = t);
+const ex = examples.dk; $("input").value = ex.input; updateCmd();
+</script>
+</body>
+</html>
