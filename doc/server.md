@@ -13,6 +13,12 @@ RunInformath -server -port=8093 -timeout=30 \
 
 The server listens only on localhost.
 
+At startup, the server checks that its grammar has all functions of `share/InformathEng.pgf`,
+which is compiled together with `src/Informath.hs` and so has the functions whose trees the program builds.
+If any are missing, it warns on standard error and in a banner on the page, because they would be
+shown as `[Function]` in the output. This happens when the full grammar is older than the English one,
+for instance after a `git pull` without `make full_grammar` (or `make multi_grammar`).
+
 ## Flags at startup and in requests
 
 The flags given at startup hold for all requests. They include those that build the environment:
@@ -41,7 +47,7 @@ are refused with status 400.
 |---------|--------|
 | `GET /` | the web page, `web/index.html` (read at each request, so it can be edited while the server runs) |
 | `GET /help` | `RunInformath -help` |
-| `GET /info` | JSON: the languages, the flags allowed in requests, the symbol table menu, the time limit |
+| `GET /info` | JSON: the languages, the flags allowed in requests, the symbol table menu, the time limit, the warnings of the grammar check |
 | `POST /run` or `GET /run` | form fields `args`, `format`, `input`, optionally `symboltables` |
 | `GET /symboltables?q=...&tables=...` | JSON: the lines of the tables (default all in the menu) that contain `q`, case ignored; at most 1000, with the total count |
 

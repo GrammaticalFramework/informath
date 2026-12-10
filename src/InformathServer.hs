@@ -25,8 +25,8 @@
 module InformathServer (informathServer, serverHelp) where
 
 import Environment
-import InformathAPI (readEnv, envWithFlags, fullGrammarFile, constantTableFile, informathRootVar,
-                     mkLanguage, reachableGFFunctions)
+import InformathAPI (readEnv, envWithFlags, fullGrammarFile, engGrammarFile, constantTableFile, informathRootVar,
+                     mkLanguage, reachableGFFunctions, readGFGrammar)
 import BuildConstantTable (SymbolTable, buildSymbolTable, backConstantTable)
 
 import Network.Shed.Httpd
@@ -44,9 +44,11 @@ import Control.Monad (forever)
 import Data.List (isPrefixOf, isInfixOf, nub)
 import Data.Char (toLower)
 import Data.IORef
-import System.Directory (listDirectory, canonicalizePath)
+import System.Directory (listDirectory)
 import Text.JSON (encode, toJSObject, showJSON)
-import PGF (languages, showLanguage, buildMorpho)
+import PGF (PGF, languages, showLanguage, buildMorpho, functions, showCId)
+import qualified Data.Set as S
+import System.Directory (doesFileExist, canonicalizePath)
 import qualified Data.Map as M
 
 serverHelp :: [String]
@@ -100,6 +102,8 @@ informathServer help adjustArgs run args0 = do
     ns@(_:_) -> error ("-symboltable-menu: the same file name twice: " ++ unwords ns)
     _ -> return ()
   env <- readEnv args
+  warnings <- grammarWarnings root args (grammar env)
+  mapM_ (hPutStrLn stderr . ("warning: " ++)) warnings
   cache <- newIORef M.empty
   let allowed = [f | f <- validFlags help, notElem f fixedFlags]
       defaultNames = map takeName defaults
@@ -121,7 +125,7 @@ informathServer help adjustArgs run args0 = do
         if null chosen || chosen == defaultNames then return env2 else do
           st <- tableOf chosen
           return env2 {symbolTable = st, reachableFunctions = reachableGFFunctions (backConstantTable st)}
-      server = ServerState root help allowed seconds menu defaultNames env requestEnv run
+      server = ServerState root help allowed seconds menu defaultNames env requestEnv run warnings
   _ <- initServerBind port (tupleToHostAddress (127, 0, 0, 1)) (handle server)
   hPutStrLn stderr ("RunInformath server at http://localhost:" ++ show port ++ "/")
   forever (threadDelay 1000000000)
@@ -138,8 +142,28 @@ data ServerState = ServerState {
   defaultTables :: [String],
   startEnv :: Env,
   requestEnvironment :: [String] -> [String] -> IO Env,
-  runner :: Runner
+  runner :: Runner,
+  serverWarnings :: [String]
   }
+
+-- | A warning if the grammar lacks functions of share/InformathEng.pgf, which is
+-- compiled together with src/Informath.hs, whose trees the program builds: a tree
+-- with such a function is linearized as [Function]. This happens when the grammar
+-- is older than the English one, e.g. a full grammar not rebuilt after a git pull.
+grammarWarnings :: FilePath -> [String] -> PGF -> IO [String]
+grammarWarnings root args gr = do
+  let engFile = root </> engGrammarFile
+      grFile = argValue "-grammar" (root </> fullGrammarFile) args
+  exists <- doesFileExist engFile
+  same <- if exists then (==) <$> canonicalizePath engFile <*> canonicalizePath grFile else return True
+  if not exists || same then return [] else do
+    eng <- readGFGrammar engFile
+    let missing = S.toList (S.fromList (functions eng) `S.difference` S.fromList (functions gr))
+    return [unwords (["the grammar", grFile, "lacks", show (length missing),
+                      "functions of", engFile ++ ",", "which are shown as [Function] in the output:"] ++
+                     map showCId (take 10 missing) ++ ["..." | length missing > 10] ++
+                     ["; is it older? Rebuild it, e.g. with make full_grammar or make multi_grammar."])
+           | not (null missing)]
 
 validFlags :: [String] -> [String]
 validFlags help = [takeWhile (/= '=') o | o@('-':_) : _ <- map words help]
@@ -171,7 +195,8 @@ handle server req = do
     ("flags", showJSON allowed),
     ("symboltables", showJSON [toJSObject [("name", showJSON (tableName t)), ("lines", showJSON (length (tableLines t))),
                                            ("default", showJSON (elem (tableName t) (defaultTables server)))] | t <- menu]),
-    ("timeout", showJSON (timeLimit server))])
+    ("timeout", showJSON (timeLimit server)),
+    ("warnings", showJSON (serverWarnings server))])
 
   -- the chosen tables (in the order of the menu), or an error if some are not in the menu
   withTables k = do

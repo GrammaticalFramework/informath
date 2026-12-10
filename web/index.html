@@ -10,6 +10,8 @@
   header { padding: 14px 24px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 16px; }
   header h1 { font-size: 18px; margin: 0; }
   header span { color: var(--muted); font-size: 13px; }
+  #warnings { margin: 12px 24px 0; padding: 8px 12px; border: 1px solid #f0c36d; background: #fff8e1; border-radius: 6px; font-size: 13px; }
+  #warnings:empty { display: none; }
   main { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 18px 24px; }
   @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
   label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 12px 0 4px; }
@@ -52,6 +54,7 @@
   <h1>RunInformath</h1>
   <span>translations between Dedukti, natural language and formalisms; the options are those of the command line</span>
 </header>
+<div id="warnings"></div>
 <main>
   <section>
     <div class="row">
@@ -197,6 +200,7 @@ fetch("info").then(r => r.json()).then(info => {
     $("lang").appendChild(o);
   }
   $("lang").value = "Eng";
+  $("warnings").textContent = (info.warnings || []).map(w => "Warning: " + w).join("\n");
   for (const t of info.symboltables) {
     const l = document.createElement("label");
     l.innerHTML = '<input type="checkbox"> ' + t.name + ' <small>(' + t.lines + ' lines)</small>';
