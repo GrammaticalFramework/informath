@@ -233,7 +233,7 @@ handleRequest server req = do
     ("GET", "/help") -> return (answer 200 "text/plain" (unlines (serverHelpText server)))
     ("GET", "/info") -> return (answer 200 "application/json" info)
     ("GET", "/symboltables") -> withTables (\chosen -> return (answer 200 "application/json" (search chosen)))
-    ("POST", "/check-entries") -> withTables checkRequest
+    (m, "/check-entries") | elem m ["GET", "POST"] -> withTables checkRequest
     (m, "/run") | elem m ["GET", "POST"] -> withTables runRequest
     _ -> return (answer 404 "text/plain" ("not found: " ++ reqMethod req ++ " " ++ path ++ "\n"))
  where
@@ -244,8 +244,12 @@ handleRequest server req = do
   -- (httpd-shed leaves the \r of the line in the value)
   header h = lookup h [(map toLower k, trim v) | (k, v) <- reqHeaders req]
   trim = reverse . dropWhile (`elem` " \r\t") . reverse . dropWhile (== ' ')
+  -- and Sec-Fetch-Site, which browsers give with every request, also with the
+  -- GETs that another page can make without an Origin (links, images): "none"
+  -- is a URL typed in the address bar
   ownPage = maybe True (`elem` ownHosts) (header "host") &&
-            maybe True (`elem` ["http://" ++ h | h <- ownHosts]) (header "origin")
+            maybe True (`elem` ["http://" ++ h | h <- ownHosts]) (header "origin") &&
+            maybe True (`elem` ["same-origin", "none"]) (header "sec-fetch-site")
   params = formArguments (drop 1 (uriQuery (reqURI req))) ++
            (if reqMethod req == "POST" then formArguments (reqBody req) else [])
   -- a + is a space in form encoding, which queryToArguments leaves as it is
@@ -352,6 +356,10 @@ handleRequest server req = do
     if not (null bad)
       then return (answer 400 "text/plain" ("not allowed in a request: " ++ unwords bad ++
                                            "\nallowed flags: " ++ unwords allowed ++ "\n"))
+      -- (only by POST, which browsers always send with an Origin, while a GET can come
+      -- from another page without one, if the browser does not give Sec-Fetch-Site)
+      else if elem format formalismFormats && reqMethod req /= "POST" then
+        return (answer 405 "text/plain" "Agda, Lean and Rocq input can only be sent by POST\n")
       else if elem format formalismFormats then runFormalismRequest chosen args format input
       else do
         result <- try (timeout (seconds * 1000000) (do

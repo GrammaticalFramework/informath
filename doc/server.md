@@ -81,6 +81,33 @@ curl localhost:8080/run --data-urlencode format=dk --data-urlencode args=-to-lan
      --data-urlencode input='prop10 : Proof (even 0).'
 ```
 
+### As URLs
+
+All requests except Agda, Lean and Rocq input can be given as URLs, with the form fields as query
+parameters, and so typed in the browser's address bar, linked to, or fetched by a script:
+
+```
+http://localhost:8080/run?format=dk&input=prop10 : Proof (even 0).
+http://localhost:8080/run?format=dk&args=-to-lang=Fre -variations&input=prop10 : Proof (even 0).
+http://localhost:8080/run?format=tex&input=every natural number is even or odd .
+http://localhost:8080/run?format=dk&args=-to-symbolic-latex&input=p : Proof (forall Nat (n => Eq (plus n 0) n)).
+http://localhost:8080/run?format=dk&input=p : Proof (coprime 2 3).&entries=coprime : "%231 and %232 are coprime"
+http://localhost:8080/run?format=stdin&args=-find-gf&input=prime number
+http://localhost:8080/symboltables?q=coprime&tables=mathlib.dkgf
+http://localhost:8080/check-entries?entries=perfect : "%231 is perfect"
+```
+
+A browser encodes spaces and most other characters itself, but these must be written as escapes:
+`#` as `%23` (else it starts the fragment of the URL), `+` as `%2B` (else it is a space), `&` as `%26`
+and, in a value, `%` as `%25`. Outside a browser, `curl -G --data-urlencode` encodes everything:
+
+```
+curl -G localhost:8080/run --data-urlencode format=dk --data-urlencode 'input=prop10 : Proof (even 0).'
+```
+
+Agda, Lean and Rocq input can only be sent by POST (status 405 otherwise): a GET can be made by any web
+page (a link, an image) without the `Origin` header that the safety check uses.
+
 The answer is `text/plain`, or `text/html` with `-to-html-doc`. An error, such as a Dedukti parse error,
 has status 500 and the message, and a request over the time limit has status 503.
 
@@ -104,8 +131,10 @@ So the server has three safeguards:
    only means that the comment must be changed. But this is a denylist: it lowers the risk, and does not
    prove the input harmless.
 2. **Only the server's own page.** A request whose `Host` header is not `localhost:<port>` or `127.0.0.1:<port>`
-   (DNS rebinding), or whose `Origin` header is another site's, gets status 403: another web page open in
-   the browser could otherwise send requests to the server.
+   (DNS rebinding), whose `Origin` header is another site's, or whose `Sec-Fetch-Site` header (which browsers
+   give with every request) is not `same-origin` or `none` (an address typed in), gets status 403: another web
+   page open in the browser could otherwise send requests to the server. As older browsers do not give
+   `Sec-Fetch-Site`, Agda, Lean and Rocq input is only accepted by POST, which always has an `Origin`.
 3. **The time limit kills the export.** The export runs in a process group of its own, which is interrupted
    at the time limit, with the Lean, Rocq or Agda process that the script started.
 
