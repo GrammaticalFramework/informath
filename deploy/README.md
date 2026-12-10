@@ -46,6 +46,21 @@ end, the script sends a translation through nginx and prints the page's address.
 To try it before the DNS name works, use `--no-tls` and the machine's address in place of the name
 (`--domain=203.0.113.5`); then run `install.sh` again with the name and `--email`.
 
+## If the first install fails
+
+These files were written on macOS and have not yet been tried on Ubuntu (the archive's build and the
+server's run from the installed files were tested on macOS). Where to look:
+
+- `journalctl -u informath -n 50`: why the service does not start. The likeliest cause is a restriction of
+  `informath.service` that the program does not get along with; a system call refused by
+  `SystemCallFilter` shows as an "Operation not permitted" error. Comment the line out in
+  `/etc/systemd/system/informath.service`, then `sudo systemctl daemon-reload && sudo systemctl restart informath`,
+  and tell what the error was, so that `deploy/informath.service` can be fixed.
+- `sudo nginx -t`: errors in the nginx configuration.
+- certbot's errors: mostly the DNS name not yet pointing to the machine, or port 80 closed in the cloud
+  provider's firewall.
+- The build: memory (add swap) or missing system libraries (`apt-get install` the one named in the error).
+
 ## Updating
 
 The same again: `deploy/pack.sh`, `scp`, unpack, `install.sh` with the same options. GHC and the
@@ -102,6 +117,9 @@ menus. Against what remains:
 - **The firewall** (ufw) lets in ssh, 80 and 443 only. `install.sh` allows ssh at the ports where `sshd`
   listens, and 22; if you use another port with socket activation, allow it first (`sudo ufw allow <port>/tcp`).
 - Ubuntu installs its security updates by itself (unattended-upgrades); certbot renews the certificate.
+- **What the page shows:** the server's request for the page's settings (`/info`) gives the paths of the
+  symbol table files (`/opt/informath/app/...`), and the tables given to `pack.sh` can be read and searched
+  by anyone.
 - **The program itself** is not hardened against every input: a request could find a parse that takes
   long (cut by the time limit) or much memory (cut by the service's limit). Rate limits keep one client
   from doing it often.
