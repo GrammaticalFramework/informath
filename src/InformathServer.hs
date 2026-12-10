@@ -550,7 +550,8 @@ handleRequest server req = do
                   return out)) `finally` removeDirectoryRecursive dir
       return $ case result of
         -- the messages of the export without the name of the temporary directory
-        Left e -> answer 500 "text/plain" (replace (dir ++ "/") "" (errorMessage e))
+        -- (on macOS, the temporary directory is also written under /private)
+        Left e -> answer 500 "text/plain" (replace (dir ++ "/") "" (replace ("/private" ++ dir ++ "/") "" (errorMessage e)))
         Right Nothing -> answer 503 "text/plain" ("time limit of " ++ show seconds ++ " seconds exceeded\n")
         Right (Just out) -> answer 200 (if elem "-to-html-doc" args then "text/html" else "text/plain") out
 

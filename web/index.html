@@ -29,6 +29,8 @@
   .cmd { color: var(--muted); font-size: 13px; margin-top: 6px; font-family: ui-monospace, Menlo, monospace; word-break: break-all; }
   .actions button.minor { background: #fff; color: var(--accent); border: 1px solid var(--line); padding: 6px 12px; }
   .copied { color: #1e7b34; font-size: 13px; }
+  .pos { color: var(--muted); font-size: 12px; text-align: right; height: 14px; }
+  a.loc { color: var(--err); text-decoration: underline; cursor: pointer; font-weight: 600; }
   #output { margin: 0; min-height: 340px; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; white-space: pre-wrap; overflow: auto; }
   #output.error { color: var(--err); }
   iframe { width: 100%; height: 600px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
@@ -98,6 +100,7 @@
     <div class="chips" id="chips"></div>
     <label for="input">Input <span class="examples">&nbsp; examples: <a data-ex="dk">Dedukti</a><a data-ex="tex">text</a><a data-ex="lean">Lean</a><a data-ex="rocq">Rocq</a></span></label>
     <textarea id="input" spellcheck="false"></textarea>
+    <div class="pos" id="pos"></div>
     <div class="actions">
       <button id="run">Run</button>
       <button class="minor" id="link" title="a link that opens the page as it is now: the input, the flags, the tables, the entries">Link</button>
@@ -245,7 +248,8 @@ async function run() {
       $("outbox").appendChild(f);
     } else {
       $("outbox").innerHTML = '<pre id="output"></pre>';
-      $("output").textContent = text;
+      if (r.ok) $("output").textContent = text;
+      else showLocations($("output"), text);
       $("output").classList.toggle("error", !r.ok);
     }
     $("time").textContent = "(" + ((performance.now() - t0) / 1000).toFixed(2) + " s)";
@@ -366,14 +370,74 @@ $("draft").onclick = async () => {
 };
 $("clear-entries").onclick = () => { $("entries").value = ""; $("checkout").textContent = ""; updateCmd(); };
 $("entries").oninput = updateCmd;
+// the locations of errors in messages: Dedukti, Lean, Rocq, Agda, and the entry reports
+function locations(text) {
+  const locs = [];
+  const patterns = [
+    [/line (\d+), column (\d+)/g, "input"],                             // Dedukti
+    [/Input\.lean:(\d+):(\d+)/g, "input", 1],                           // Lean (columns from 0)
+    [/File "[^"]*\.v", line (\d+), characters (\d+)/g, "input", 1],     // Rocq (columns from 0)
+    [/[A-Za-z0-9_']+\.agda:(\d+)[.,](\d+)/g, "input"],                  // Agda
+    [/^line (\d+) BAD/gm, "entries"]                                     // the entries
+  ];
+  for (const [re, target, base] of patterns)
+    for (const m of text.matchAll(re))
+      locs.push({ start: m.index, end: m.index + m[0].length, line: +m[1],
+                  col: m[2] ? +m[2] + (base || 0) : 1, target });
+  return locs.sort((a, b) => a.start - b.start);
+}
+// a message with its locations as links, which select the place in the input or the entries
+function showLocations(pre, text) {
+  const locs = locations(text);
+  pre.innerHTML = "";
+  let i = 0;
+  for (const l of locs) {
+    if (l.start < i) continue;
+    pre.appendChild(document.createTextNode(text.slice(i, l.start)));
+    const a = document.createElement("a");
+    a.className = "loc";
+    a.textContent = text.slice(l.start, l.end);
+    a.title = "show this place in the " + l.target;
+    a.onclick = () => selectPlace(l.target, l.line, l.col);
+    pre.appendChild(a);
+    i = l.end;
+  }
+  pre.appendChild(document.createTextNode(text.slice(i)));
+  if (locs.length) selectPlace(locs[0].target, locs[0].line, locs[0].col);
+}
+function selectPlace(target, line, col) {
+  const ta = $(target), lines = ta.value.split("\n");
+  if (line < 1 || line > lines.length) return;
+  const start = lines.slice(0, line - 1).reduce((n, l) => n + l.length + 1, 0);
+  ta.focus();
+  ta.setSelectionRange(start, start + lines[line - 1].length);
+  const lh = parseFloat(getComputedStyle(ta).lineHeight) || 18;
+  ta.scrollTop = Math.max(0, (line - 4) * lh);
+  if (target === "input") showPos();
+}
+// the line and column of the cursor in the input
+function showPos() {
+  const ta = $("input"), before = ta.value.slice(0, ta.selectionStart).split("\n");
+  $("pos").textContent = "line " + before.length + ", column " + (before[before.length - 1].length + 1);
+}
+$("input").addEventListener("keyup", showPos);
+$("input").addEventListener("click", showPos);
+
 $("check").onclick = async () => {
   $("checkout").textContent = "checking...";
   const body = new URLSearchParams({ entries: $("entries").value, symboltables: chosenTables().join(","),
                                      format: $("format").value, input: $("input").value });
   const r = await fetch("check-entries", { method: "POST", body });
   const t = await r.text();
-  $("checkout").innerHTML = t.split("\n").map(l => /BAD:|^    |cannot|^no entry|MISMATCH|OUT OF RANGE/.test(l)
-    ? '<span class="bad">' + esc(l) + "</span>" : esc(l)).join("\n");
+  $("checkout").innerHTML = "";
+  for (const l of t.split("\n")) {
+    const bad = /BAD:|^    |cannot|^no entry|MISMATCH|OUT OF RANGE/.test(l);
+    const span = document.createElement("span");
+    if (bad) span.className = "bad";
+    if (/^line \d+ BAD/.test(l)) showLocations(span, l); else span.textContent = l;
+    $("checkout").appendChild(span);
+    $("checkout").appendChild(document.createTextNode("\n"));
+  }
 };
 // the descriptions of the flags, from -help, as tooltips of the flag buttons
 // the page's state in the fragment of a link (#...), which is not sent to the server
