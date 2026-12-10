@@ -35,7 +35,7 @@ import Utils (commaSepInts, setnub, unindexString)
 import Utils (encodeJSON, mkJSONObject, mkJSONField, stringJSON, mkJSONListField)
 import Utils (toLatexDoc, transInEnv, frequencyTable, escapeTextUnderscores)
 
-import ProofText(proofDemo, proofDemoFile, proofDemoPieces, prLatexFile, verbatimInline, dropImplicitHypos, implicitPositions, hypoVarsAt)
+import ProofText(proofDemo, proofDemoFile, proofDemoPieces, proofDemoNamedPieces, prLatexFile, verbatimInline, dropImplicitHypos, implicitPositions, hypoVarsAt)
 
 import Informath
 import PGF
@@ -769,6 +769,63 @@ dropInstanceHypotheses (MJmts jmts) = MJmts (map drop jmts)
 proofTextDocument :: Env -> [String] -> String
 proofTextDocument = proofDemoFile
 
+-- | With -proof-statements: a LaTeX document of all the declarations, in order,
+-- each with its name and its reading in the output language, and the proof texts
+-- (by name) after the statements of the theorems.
+proofStatementsDocument :: Env -> [Jmt] -> [(String, String)] -> String
+proofStatementsDocument env jmts proofs0 = proofDemoFile env (pieces proofs0 (jmtGroups jmts))
+ where
+  -- each proof once, the first one of the name (a module can have the same name twice)
+  pieces proofs gs = case gs of
+    g : rest -> let name = jmtGroupName g
+                    (before, after) = break ((== name) . fst) proofs
+                in case after of
+                     (_, p) : more -> piece g (Just p) : pieces (before ++ more) rest
+                     [] -> piece g Nothing : pieces proofs rest
+    [] -> []
+  piece g mproof =
+    let name = jmtGroupName g
+        readings = [r | j <- g, Just ((_, r) : _) <- [lookup (toLang env) [(l, map fst rs) | (l, rs) <- nlgResults (processJmt env (statement j))]]]
+        proof = maybe [] (drop 1 . dropWhile (not . (\l -> take 12 l == "\\subsection*")) . lines) mproof
+    in unlines (["\\subsection*{" ++ verbatimInline name ++ "}", ""] ++
+                [escapeTextUnderscores r | r <- readings] ++ ["", ""] ++ proof)
+  -- a theorem without its proof, which the proof text gives
+  statement :: Jmt -> Jmt
+  statement j = case j of
+    JThm c t _ -> JThm c t MENone
+    JDef c t@(MTExp ty) _ | isProposition ty -> JThm c t MENone
+    _ -> j
+  isProposition ty = case splitApp (snd (splitType ty)) of
+    (EIdent (QIdent "Proof"), _ : _) -> True
+    _ -> False
+
+-- | The judgements of a module grouped: a declaration with the rules that follow it for the same constant.
+jmtGroups :: [Jmt] -> [[Jmt]]
+jmtGroups js = case js of
+  j : rest -> let (rs, others) = span (isRulesOf (jmtDeclName j)) rest in (j : rs) : jmtGroups others
+  [] -> []
+ where
+  isRulesOf :: Maybe QIdent -> Jmt -> Bool
+  isRulesOf c j = case j of
+    JRules rules -> c /= Nothing && all (\r -> ruleHead r == c) rules
+    _ -> False
+
+jmtDeclName :: Jmt -> Maybe QIdent
+jmtDeclName j = case j of
+  JStatic c _ -> Just c
+  JDef c _ _ -> Just c
+  JThm c _ _ -> Just c
+  JInj c _ _ -> Just c
+  JRules (r : _) -> ruleHead r
+  _ -> Nothing
+
+jmtGroupName :: [Jmt] -> String
+jmtGroupName g = maybe "" (\(QIdent c) -> c) (jmtDeclName (head g))
+
+moduleJmtList :: Module -> [Jmt]
+moduleJmtList mo = case mo of
+  MJmts js -> js
+
 -- | What the export of a source file says of a declaration: its kind, docstring,
 -- and source text.
 data SourceInfo = SourceInfo {
@@ -815,25 +872,9 @@ htmlDocument env title intro formalism sources proofs jmts = do
                     (i, e) <- zip [0 ..] entries0]
   return (H.htmlPage title intro macrosJson css js withProofs)
  where
-  -- a declaration with the rules that follow it for the same constant
-  grouped :: [Jmt] -> [[Jmt]]
-  grouped js = case js of
-    j : rest -> let (rs, others) = span (isRulesOf (declName j)) rest in (j : rs) : grouped others
-    [] -> []
-  isRulesOf :: Maybe QIdent -> Jmt -> Bool
-  isRulesOf c j = case j of
-    JRules rules -> c /= Nothing && all (\r -> ruleHead r == c) rules
-    _ -> False
-  declName :: Jmt -> Maybe QIdent
-  declName j = case j of
-    JStatic c _ -> Just c
-    JDef c _ _ -> Just c
-    JThm c _ _ -> Just c
-    JInj c _ _ -> Just c
-    JRules (r : _) -> ruleHead r
-    _ -> Nothing
-  groupName :: [Jmt] -> String
-  groupName g = maybe "" (\(QIdent c) -> c) (declName (head g))
+  grouped = jmtGroups
+  declName = jmtDeclName
+  groupName = jmtGroupName
 
   entry langCodes g =
     let c = declName (head g)
@@ -1301,8 +1342,15 @@ showProofDemo env base mo = proofDemo env base mo (proofLinearizers env) (proofT
 -- and the proofs after it are still written
 showProofDemoSafe :: Env -> Module -> Module -> IO String
 showProofDemoSafe env base mo = do
-  pieces <- mapM safe (proofDemoPieces env base mo (proofLinearizers env) (proofTreePrinter env))
-  return (proofDemoFile env pieces)
+  pieces <- showProofDemoPieces env base mo
+  return $ if isFlag "-proof-statements" env
+           then proofStatementsDocument env (moduleJmtList mo) [(c, s) | (QIdent c, s) <- pieces]
+           else proofDemoFile env (map snd pieces)
+
+-- | The proof texts of the module's theorems, by name; one that fails is a comment.
+showProofDemoPieces :: Env -> Module -> Module -> IO [(QIdent, String)]
+showProofDemoPieces env base mo =
+  mapM (\(c, t, s) -> fmap ((,) c) (safe (t, s))) (proofDemoNamedPieces env base mo (proofLinearizers env) (proofTreePrinter env))
  where
   safe (t, s) = do
     r <- try (evaluate (foldr seq () s)) :: IO (Either SomeException ())

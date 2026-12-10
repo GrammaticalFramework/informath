@@ -55,9 +55,20 @@ proofDemoFile env pieces =
 -- separately, so that a caller can evaluate each on its own and go on after
 -- one that fails
 proofDemoPieces :: Env -> Module -> Module -> [GUnit -> String] -> Maybe (Exp -> String) -> [(Exp, String)]
-proofDemoPieces env base (MJmts proofs) informalizes trees =
-    [(t, oneProof env (dkmap, defs) theorems informalizes trees t e) | (t, e) <- concatMap proved proofs]
+proofDemoPieces env base mo informalizes trees =
+  [(t, s) | (_, t, s) <- proofDemoNamedPieces env base mo informalizes trees]
+
+-- | The same with the name of each proved constant.
+proofDemoNamedPieces :: Env -> Module -> Module -> [GUnit -> String] -> Maybe (Exp -> String) -> [(QIdent, Exp, String)]
+proofDemoNamedPieces env base (MJmts proofs) informalizes trees =
+    [(c, t, oneProof env (dkmap, defs) theorems informalizes trees t e) | j <- proofs, c <- jmtName j, (t, e) <- proved j]
  where
+   jmtName :: Jmt -> [QIdent]
+   jmtName jmt = case jmt of
+     JThm c _ _ -> [c]
+     JDef c _ _ -> [c]
+     _ -> []
+
    -- the definitions of the base and of the module, unfolded where a proof
    -- uses a defined proposition as an implication or a universal statement
    -- (a lambda proving subset X Z, a hypothesis h : subset X Y applied to x)

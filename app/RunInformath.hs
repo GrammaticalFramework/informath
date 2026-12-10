@@ -132,6 +132,7 @@ fromFormalismProofs env formalism file dir stem conv (MJmts jmts) args = do
                 " and as formulas, and the proofs of its theorems as proof texts."
     htmlDocument env title intro (Just formalism) sources (M.fromList proofs)
       (includedDefs env jmts)
+  else if isFlag "-proof-statements" env then return (proofStatementsDocument env jmts proofs)
   else return (proofTextDocument env (map snd proofs))
  where
   languageNameOf = H.languageName
@@ -276,6 +277,7 @@ helpMsg4 = [
   just "-tsv" "with -check-nlg-semantics: one tab-separated line per variant (name, tree, stage, verdict, difference, words)",
   just "-tactic-proof" "print proof texts of proofs given as lists of proof units in a .json file (from tactic proofs)",
   just "-proof-terms" "with -proof-text, also show the proof terms and their Dedukti lines",
+  just "-proof-statements" "with -proof-text, all the declarations in order, each with its reading, the proof texts after the theorems' statements",
   just "-proof-text-dedukti" "with -proof-text, also show the lines of the proof text with their formulas in Dedukti",
   just "-proof-trees" "with -proof-text, also show the proofs as natural deduction trees (bussproofs)",
   just "-proof-indent" "with -proof-text, indent each line by the assumptions open at it",

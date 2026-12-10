@@ -211,7 +211,7 @@ two-even = even-suc-suc 0 even-zero
 // common flags as toggles; the rest are typed in the flags field
 const chips = ["-variations", "-json", "-to-formalism=lean", "-to-formalism=agda", "-to-formalism=rocq",
                "-to-formalism=dedukti", "-to-symbolic-latex", "-to-latex-doc", "-to-html-doc", "-bullet-lists",
-               "-trees", "-typecheck", "-proof-text", "-formalize", "-find-gf"];
+               "-trees", "-typecheck", "-proof-text", "-proof-statements", "-formalize", "-find-gf"];
 
 function argList() { return $("args").value.split(/\s+/).filter(a => a); }
 function langArgs() {
@@ -384,6 +384,17 @@ function inlineHtml(s, ms) {
         if (name === "detokenize" && s[after] === "{") {
           const [arg, next] = braced(s, after);
           out.push("<code>" + esc(arg) + "</code>"); i = next; continue;
+        }
+        // a list within a paragraph (definitions by cases)
+        if (name === "begin" && /^\{(itemize|enumerate)\}/.test(s.slice(after))) {
+          const env = s.slice(after + 1, s.indexOf("}", after)), close = "\\end{" + env + "}";
+          const end = s.indexOf(close, after);
+          if (end >= 0) {
+            const tag = env === "itemize" ? "ul" : "ol";
+            const items = s.slice(after + env.length + 2, end).split(/\\item\b/).slice(1);
+            out.push("<" + tag + ">" + items.map(it => "<li>" + inlineHtml(it.trim(), ms) + "</li>").join("") + "</" + tag + ">");
+            i = end + close.length; continue;
+          }
         }
         if ((name === "hspace*" || name === "hspace") && s[after] === "{") {
           const [arg, next] = braced(s, after);
