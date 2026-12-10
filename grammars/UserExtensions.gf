@@ -13,6 +13,7 @@ abstract UserExtensions =
   MytextWords,
   KgahWords,
   KgbWords,
+  DbDesignWords,
   Mathlib
   ;
 

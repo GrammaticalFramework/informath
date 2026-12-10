@@ -148,11 +148,17 @@ def structures(out, mod, conf):
     decls = json.load(open(os.path.join(out, mod + '.json')))
     # the structures of this module: their constructor and fields, from the blocks
     tags = re.findall(r'\(; //LEAN:(\S+) ;\)', dk)
+    blocks = dict(re.findall(r'\(; //LEAN:(\S+) ;\)\n([^\n]*)', dk))
     own = {}
     for d in decls:
         if d['kind'] == 'structure':
             n = d['lean']
-            parts = [t[len(n) + 1:] for t in tags if t.startswith(n + '.') and '.' not in t[len(n) + 1:]]
+            # the constructor and the fields: the declarations R.x that are
+            # constants (not defs or theorems in R's namespace, R.IsEmbedded),
+            # the fields taking the structure as their argument self
+            parts = [t[len(n) + 1:] for t in tags if t.startswith(n + '.') and '.' not in t[len(n) + 1:]
+                     and not blocks.get(t, '').startswith('def ')
+                     and (t == tags[tags.index(n) + 1] or '(self : ' in blocks.get(t, ''))]
             ctor = parts[0] if parts else 'mk'
             own[n] = {'ctor': ctor, 'fields': parts[1:]}
     known = dict(own)
@@ -174,7 +180,9 @@ def structures(out, mod, conf):
         r = mang(n)
         renames[r + '__' + s['ctor']] = 'mk' + r.split('__')[-1] if s['ctor'] == 'mk' else s['ctor']
         for fld in s['fields']:
-            renames[r + '__' + fld] = fld
+            # by its bare name, unless another structure has a field of that name (FD.lhs, MVD.lhs)
+            shared = sum(fld in t['fields'] for t in known.values()) > 1
+            renames[r + '__' + fld] = r + '__' + fld if shared else fld
     kinds = [mang(n) for n in known]
 
     def rename(t):
@@ -253,6 +261,54 @@ def structures(out, mod, conf):
     json.dump(decls, open(os.path.join(out, mod + '.json'), 'w'), ensure_ascii=False, indent=0)
 
 
+def rule_patterns(dk):
+    """The rules of dk with every argument of a left-hand side that is a function
+    type, (Elem A -> Prop) in List__nil (Elem A -> Prop), made a fresh pattern
+    variable: patterns cannot contain arrows (in Dedukti nor in Informath), and
+    such arguments are type arguments that typing determines."""
+    def one(m):
+        binds, lhs, rhs = m.group(1), m.group(2), m.group(3)
+        out, i, n, new = [], 0, 0, []
+        while i < len(lhs):
+            if lhs[i] == '(':
+                depth, j = 0, i
+                while True:
+                    depth += {'(': 1, ')': -1}.get(lhs[j], 0)
+                    if depth == 0:
+                        break
+                    j += 1
+                arg = lhs[i:j + 1]
+                if _arrow_at_top(arg):
+                    n += 1
+                    v = 'T_%d' % n
+                    while re.search(r'(?<![\w\'])%s(?![\w\'])' % v, m.group(0)):
+                        n += 1
+                        v = 'T_%d' % n
+                    new.append(v)
+                    out.append(v)
+                    i = j + 1
+                    continue
+                out.append('(')
+                i += 1
+                continue
+            out.append(lhs[i])
+            i += 1
+        if not new:
+            return m.group(0)
+        return '[%s] %s --> %s' % (', '.join([b for b in [binds.strip()] if b] + new), ''.join(out), rhs)
+    return re.sub(r'(?m)^\[([^\]]*)\] (.*?) --> (.*)$', one, dk)
+
+
+def _arrow_at_top(arg):
+    """Whether the parenthesized arg is a function type: an arrow at its own depth."""
+    depth = 0
+    for k, c in enumerate(arg):
+        depth += {'(': 1, ')': -1}.get(c, 0)
+        if depth == 1 and arg[k:k + 2] == '->':
+            return True
+    return False
+
+
 def main():
     files = [a for a in sys.argv[1:] if not a.startswith('-')]
     opts = dict(a[1:].split('=', 1) for a in sys.argv[1:] if a.startswith('-') and '=' in a)
@@ -275,6 +331,11 @@ def main():
         r = subprocess.run(cmd, cwd=root or os.path.dirname(path))
     finally:
         os.remove(mfile)
+    if r.returncode == 0:
+        dkf = os.path.join(out, os.path.basename(path)[:-5] + '.dk')
+        if os.path.exists(dkf):
+            text = rule_patterns(open(dkf).read())
+            open(dkf, 'w').write(text)
     if r.returncode == 0 and 'project' in opts:
         structures(out, os.path.basename(path)[:-5], load_config(opts['project']))
     sys.exit(r.returncode)

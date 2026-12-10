@@ -13,5 +13,6 @@ concrete UserExtensionsEng of UserExtensions =
   MytextWordsEng,
   KgahWordsEng,
   KgbWordsEng,
+  DbDesignWordsEng,
   MathlibEng
   ;
