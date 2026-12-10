@@ -24,4 +24,9 @@ lin gamma_acyclic_Adj = mkAP (mkA "γ-acyclic") ;
 lin gamma_cyclic_Adj = mkAP (mkA "γ-cyclic") ;
 lin beta_cycle_Noun = mkCN (mkN "β-cycle") ;
 lin gamma_cycle_Noun = mkCN (mkN "γ-cycle") ;
+lin M_dependent_Adj = mkAP (mkA "M-dependent") ;
+lin F_dependent_Adj = mkAP (mkA "F-dependent") ;
+lin M_split_Adj = mkAP (mkA "M-split") ;
+lin FM_split_Adj = mkAP (mkA "FM-split") ;
+lin M_split_free_Adj = mkAP (mkA "M-split-free") ;
 }

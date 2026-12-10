@@ -25,4 +25,9 @@ fun gamma_acyclic_Adj : Adj ;
 fun gamma_cyclic_Adj : Adj ; 
 fun beta_cycle_Noun : Noun ; -- a weak beta-cycle
 fun gamma_cycle_Noun : Noun ; 
+fun M_dependent_Adj : Adj ;
+fun F_dependent_Adj : Adj ;
+fun M_split_Adj : Adj ;
+fun FM_split_Adj : Adj ;
+fun M_split_free_Adj : Adj ;
 }
