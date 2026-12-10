@@ -38,6 +38,7 @@
   .menu { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; }
   .menu label { display: inline; text-transform: none; letter-spacing: 0; color: var(--fg); font-size: 13px; margin: 0; }
   .menu small { color: var(--muted); }
+  .menu label { cursor: help; }
   .search { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
   .search input { max-width: 420px; }
   .search span { color: var(--muted); font-size: 13px; }
@@ -229,6 +230,7 @@ fetch("info").then(r => r.json()).then(info => {
   for (const t of info.symboltables) {
     const l = document.createElement("label");
     l.innerHTML = '<input type="checkbox"> ' + t.name + ' <small>(' + t.lines + ' lines)</small>';
+    l.title = t.name + (t.default ? " (default)" : "") + "\n" + (t.description || "");
     l.firstChild.value = t.name;
     l.firstChild.checked = t.default;
     l.firstChild.onchange = () => { updateCmd(); search(); };
@@ -257,7 +259,16 @@ function search() {
   }, 200);
 }
 $("q").oninput = search;
-fetch("help").then(r => r.text()).then(t => $("help").textContent = t);
+// the descriptions of the flags, from -help, as tooltips of the flag buttons
+fetch("help").then(r => r.text()).then(t => {
+  $("help").textContent = t;
+  const descr = {};
+  for (const line of t.split("\n")) {
+    const m = line.match(/^\s+(-[^\s=]+)(=\S*)?\s+(.*)$/);
+    if (m) descr[m[1]] = (m[1] + (m[2] || "")) + "\n" + m[3];
+  }
+  for (const b of $("chips").children) b.title = descr[b.textContent.split("=")[0]] || "";
+});
 const ex = examples.dk; $("input").value = ex.input; updateCmd();
 </script>
 </body>

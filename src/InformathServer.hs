@@ -182,6 +182,25 @@ grammarWarnings root args gr = do
                      ["; is it older? Rebuild it, e.g. with make full_grammar or make multi_grammar."])
            | not (null missing)]
 
+-- | For a tooltip: the comment lines at the beginning of the table (# lines), the
+-- numbers of its entries and directives (#HIDE, #MACRO, ...), and its path.
+tableDescription :: MenuTable -> String
+tableDescription t = unlines $
+  [dropWhile (== ' ') (drop 1 l) | l <- takeWhile isComment (dropWhile blank (tableLines t))] ++
+  [show entries ++ " entries" ++ (if directives > 0 then ", " ++ show directives ++ " directives (" ++
+                                  unwords (nub [takeWhile (/= ' ') l | l <- ls, isDirective l]) ++ ")" else ""),
+   tablePath t]
+ where
+  ls = tableLines t
+  blank = all (== ' ')
+  isComment l = take 1 l == "#" && not (isDirective l)
+  -- a directive is # followed by a capital letter: #HIDE, #MACRO, #SEMANTICS, ...
+  isDirective l = case l of
+    '#' : c : _ -> c >= 'A' && c <= 'Z'
+    _ -> False
+  entries = length [l | l <- ls, not (blank l), take 1 l /= "#", " : " `isInfixOf` l || ":" `isInfixOf` l]
+  directives = length (filter isDirective ls)
+
 validFlags :: [String] -> [String]
 validFlags help = [takeWhile (/= '=') o | o@('-':_) : _ <- map words help]
 
@@ -230,7 +249,8 @@ handleRequest server req = do
     ("languages", showJSON [drop (length informathPrefix) (showLanguage l) | l <- languages (grammar (startEnv server))]),
     ("flags", showJSON allowed),
     ("symboltables", showJSON [toJSObject [("name", showJSON (tableName t)), ("lines", showJSON (length (tableLines t))),
-                                           ("default", showJSON (elem (tableName t) (defaultTables server)))] | t <- menu]),
+                                           ("default", showJSON (elem (tableName t) (defaultTables server))),
+                                           ("description", showJSON (tableDescription t))] | t <- menu]),
     ("timeout", showJSON (timeLimit server)),
     ("warnings", showJSON (serverWarnings server))])
 
