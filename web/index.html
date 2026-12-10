@@ -38,6 +38,9 @@
   .menu { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; }
   .menu label { display: inline; text-transform: none; letter-spacing: 0; color: var(--fg); font-size: 13px; margin: 0; }
   .menu small { color: var(--muted); }
+  .menu a { color: var(--accent); text-decoration: none; }
+  .menu a:hover { text-decoration: underline; }
+  .menuhead { color: var(--muted); font-size: 12px; }
   .menu label { cursor: help; }
   .search { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
   .search input { max-width: 420px; }
@@ -108,10 +111,11 @@
   </section>
 </main>
 <section id="tables">
-  <h2>Symbol tables</h2>
+  <h2>Symbol tables and base modules</h2>
   <div class="tablecols">
     <div>
       <div class="menu" id="menu"></div>
+      <div class="menu" id="basemenu" style="margin-top: 8px"><span class="menuhead">Base modules (-base: for -typecheck, -proof-text, ...):</span></div>
       <div class="search">
         <input type="text" id="q" placeholder="search the chosen tables: a constant, a word, a GF function..." spellcheck="false">
         <span id="hitcount"></span>
@@ -183,9 +187,12 @@ function allArgs() { return argList().concat(langArgs()); }
 function entryCount() { return $("entries").value.split("\n").filter(l => l.trim() && !l.startsWith("#")).length; }
 let defaultTables = [];
 function chosenTables() { return [...document.querySelectorAll("#menu input:checked")].map(c => c.value); }
+let defaultBases = [];
+function chosenBases() { return [...document.querySelectorAll("#basemenu input:checked")].map(c => c.value); }
 function tableArgs() {
-  const ch = chosenTables();
-  return ch.join() === defaultTables.join() ? [] : ["-symboltables=" + ch.join(",")];
+  const ch = chosenTables(), bs = chosenBases();
+  return (ch.join() === defaultTables.join() ? [] : ["-symboltables=" + ch.join(",")]).concat(
+         bs.join() === defaultBases.join() ? [] : ["-base=" + bs.join(",")]);
 }
 function updateCmd() {
   const f = $("format").value;
@@ -218,7 +225,8 @@ async function run() {
   const t0 = performance.now();
   $("time").textContent = "running...";
   const body = new URLSearchParams({ args: allArgs().join(" "), format: $("format").value, input: $("input").value,
-                                     symboltables: chosenTables().join(","), entries: $("entries").value });
+                                     symboltables: chosenTables().join(","), entries: $("entries").value,
+                                     base: chosenBases().join(",") });
   try {
     const r = await fetch("run", { method: "POST", body });
     const text = await r.text();
@@ -263,6 +271,19 @@ fetch("info").then(r => r.json()).then(info => {
     $("menu").appendChild(l);
   }
   defaultTables = info.symboltables.filter(t => t.default).map(t => t.name);
+  for (const b of info.basemodules || []) {
+    const l = document.createElement("label");
+    l.innerHTML = '<input type="checkbox"> <a target="_blank"></a> <small>(' + b.lines + ' lines)</small>';
+    const box = l.querySelector("input"), a = l.querySelector("a");
+    box.value = b.name;
+    box.checked = b.default;
+    box.onchange = updateCmd;
+    a.textContent = b.name;
+    a.href = "base-module?" + new URLSearchParams({ name: b.name });
+    l.title = b.name + (b.default ? " (default)" : "") + "\n" + (b.description || "") + "(click the name to read it)";
+    $("basemenu").appendChild(l);
+  }
+  defaultBases = (info.basemodules || []).filter(b => b.default).map(b => b.name);
   updateCmd();
 });
 

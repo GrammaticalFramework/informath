@@ -1,4 +1,4 @@
-{-# LANGUAGE PatternSynonyms #-}
+{-# LANGUAGE PatternSynonyms, GADTs #-}
 -- | The server mode of RunInformath: RunInformath -server reads the grammar, the
 -- base module and the symbol tables once, and then answers HTTP requests, each
 -- of which is like a command line: flags, an input format (the suffix of the
@@ -12,6 +12,8 @@
 --                     list of names in the menu, used instead of the default tables like -symboltables)
 --                     and entries (symbol table lines, added after them, if they can all be parsed);
 --                     the same as GET /run?args=...&format=...&input=...
+--   GET  /base-module?name=...   the text of a base module of the menu (-base-menu, default share/*.dk);
+--                     requests choose base modules with the field base (like -base)
 --   GET  /symboltables?tables=...&q=...
 --                     the lines of the named tables (default: all in the menu) that contain q
 --                     (case ignored; all lines if q is empty), at most 1000, in JSON
@@ -39,7 +41,8 @@ import FormalismFilter (checkFormalismSource)
 import BuildConstantTable (SymbolTable, buildSymbolTable, backConstantTable, constantTable,
                            tryParseConstantTableEntry, symbolTableErrors, deduktiFunctions)
 import Dedukti.PrintDedukti (printTree)
-import InformathAPI (parseDeduktiModuleErrorFree)
+import InformathAPI (parseDeduktiModuleErrorFree, parseDeduktiModule, baseConstantFile)
+import Dedukti.AbsDedukti
 import Dedukti.ErrM (pattern Ok, pattern Bad)
 
 import Network.Shed.Httpd
@@ -71,7 +74,8 @@ serverHelp = [
   just "-server" "answer HTTP requests at http://localhost:<port>/, with a web page; see doc/server.md",
   just "-port=<int>" "with -server, the port, default 8080",
   just "-timeout=<seconds>" "with -server, the time limit of each request, default 60",
-  just "-symboltable-menu=<file.dkgf>+" "with -server, the symbol tables that requests can choose, default those in share/ (and those of -symboltables or -add-symboltables, the default choice)"
+  just "-symboltable-menu=<file.dkgf>+" "with -server, the symbol tables that requests can choose, default those in share/ (and those of -symboltables or -add-symboltables, the default choice)",
+  just "-base-menu=<file.dk>+" "with -server, the base modules that requests can choose, default those in share/ (and those of -base, the default choice)"
   ]
  where
    just opt expl = concat ["  ", opt, replicate (28 - length opt) ' ', expl]
@@ -81,10 +85,14 @@ serverHelp = [
 fixedFlags :: [String]
 fixedFlags = words
   "-base -symboltables -add-symboltables -grammar -symboltable-lang -check-constant-table \
-  \-server -port -timeout -symboltable-menu -from-formalism -export-dir -loop -help"
+  \-server -port -timeout -symboltable-menu -base-menu -from-formalism -export-dir -loop -help"
 
 -- | A symbol table of the menu: its name (the file name), path, and lines.
 data MenuTable = MenuTable { tableName :: String, tablePath :: FilePath, tableLines :: [String] }
+
+-- | A base module of the menu: its name (the file name), path, text, and its
+-- judgements, parsed when first used.
+data MenuBase = MenuBase { baseName :: String, basePath :: FilePath, baseText :: String, baseJmts :: [Jmt] }
 
 type Runner = Env -> [String] -> Maybe (FilePath, String) -> String -> IO String
 
@@ -98,7 +106,7 @@ informathServer :: [String] -> ([String] -> [String]) -> Runner -> FormalismRunn
 informathServer help adjustArgs run runFormalism args0 = do
   root <- getEnv informathRootVar
   -- the full grammar, unless another one is given, so that all its languages can be asked for
-  let args = [a | a <- args0, not (any (`isPrefixOf` a) ["-port", "-timeout", "-symboltable-menu"])] ++
+  let args = [a | a <- args0, not (any (`isPrefixOf` a) ["-port", "-timeout", "-symboltable-menu", "-base-menu"])] ++
              ["-grammar=" ++ root </> fullGrammarFile | not (flagHasValue "-grammar" args0)]
       port = read (argValue "-port" "8080" args0) :: Int
       seconds = read (argValue "-timeout" "60" args0) :: Int
@@ -114,10 +122,19 @@ informathServer help adjustArgs run runFormalism args0 = do
                   ls <- readFile f
                   _ <- evaluate (length ls)
                   return (MenuTable (takeName f) f (lines ls))) menuFiles
-  let names = map tableName menu
-  case [n | n <- nub names, length (filter (== n) names) > 1] of
-    ns@(_:_) -> error ("-symboltable-menu: the same file name twice: " ++ unwords ns)
-    _ -> return ()
+  -- the base modules in the same way, those of -base the default choice
+  let baseDefaults = argValues "-base" (root </> baseConstantFile) args
+  sharedDk <- fmap (map (\f -> root </> "share" </> f) . filter (".dk" `isSuffixOf'`)) (listDirectory (root </> "share"))
+  baseFiles <- fmap nub (mapM canonicalizePath (baseDefaults ++ (if flagHasValue "-base-menu" args0
+                                                                 then argValues "-base-menu" "" args0 else sharedDk)))
+  bases <- mapM (\f -> do
+                   t <- readFile f
+                   _ <- evaluate (length t)
+                   return (MenuBase (takeName f) f t (moduleJmts (parseDeduktiModule t)))) baseFiles
+  sequence_ [case [n | n <- nub names, length (filter (== n) names) > 1] of
+               ns@(_:_) -> error (flag ++ ": the same file name twice: " ++ unwords ns)
+               _ -> return ()
+            | (flag, names) <- [("-symboltable-menu", map tableName menu), ("-base-menu", map baseName bases)]]
   env <- readEnv args
   warnings <- grammarWarnings root args (grammar env)
   mapM_ (hPutStrLn stderr . ("warning: " ++)) warnings
@@ -148,7 +165,8 @@ informathServer help adjustArgs run runFormalism args0 = do
                      (concat [tableLines t | t <- menu, elem (tableName t) chosen'] ++ extra))
         else if chosen' == defaultNames then return env2
         else fmap withTable (tableOf chosen')
-      server = ServerState root port help allowed seconds menu defaultNames env requestEnv run runFormalism warnings
+      server = ServerState root port help allowed seconds menu defaultNames bases (map takeName baseDefaults)
+                 env requestEnv run runFormalism warnings
   _ <- initServerBind port (tupleToHostAddress (127, 0, 0, 1)) (handle server)
   hPutStrLn stderr ("RunInformath server at http://localhost:" ++ show port ++ "/")
   forever (threadDelay 1000000000)
@@ -164,6 +182,8 @@ data ServerState = ServerState {
   timeLimit :: Int,
   tableMenu :: [MenuTable],
   defaultTables :: [String],
+  baseMenu :: [MenuBase],
+  defaultBases :: [String],
   startEnv :: Env,
   requestEnvironment :: [String] -> [String] -> [FilePath] -> IO Env,
   runner :: Runner,
@@ -209,6 +229,26 @@ tableDescription t = unlines $
   entries = length [l | l <- ls, not (blank l), take 1 l /= "#", " : " `isInfixOf` l || ":" `isInfixOf` l]
   directives = length (filter isDirective ls)
 
+moduleJmts :: Module -> [Jmt]
+moduleJmts (MJmts jmts) = jmts
+
+-- | For a tooltip: the comment at the beginning of the module, the number of its
+-- declarations (lines that start with a name and a colon), and its path.
+baseDescription :: MenuBase -> String
+baseDescription b = unlines $
+  take 8 (map (dropWhile isSpace) (filter (not . all isSpace) (lines comment))) ++
+  [show (length [l | l <- lines (baseText b), (w : ":" : _) <- [words l], take 2 w /= "(;"]) ++ " declarations",
+   basePath b]
+ where
+  -- the first (; ... ;) comment, if the text starts with it
+  comment = case dropWhile isSpace (baseText b) of
+    '(' : ';' : rest -> go rest
+    _ -> ""
+  go t = case t of
+    ';' : ')' : _ -> ""
+    c : rest -> c : go rest
+    [] -> ""
+
 validFlags :: [String] -> [String]
 validFlags help = [takeWhile (/= '=') o | o@('-':_) : _ <- map words help]
 
@@ -233,6 +273,9 @@ handleRequest server req = do
     ("GET", "/help") -> return (answer 200 "text/plain" (unlines (serverHelpText server)))
     ("GET", "/info") -> return (answer 200 "application/json" info)
     ("GET", "/symboltables") -> withTables (\chosen -> return (answer 200 "application/json" (search chosen)))
+    ("GET", "/base-module") -> return $ case [b | b <- baseMenu server, baseName b == param "name"] of
+      b : _ -> answer 200 "text/plain" (baseText b)
+      [] -> answer 404 "text/plain" ("not in the base module menu: " ++ param "name" ++ "\n")
     (m, "/check-entries") | elem m ["GET", "POST"] -> withTables checkRequest
     (m, "/run") | elem m ["GET", "POST"] -> withTables runRequest
     _ -> return (answer 404 "text/plain" ("not found: " ++ reqMethod req ++ " " ++ path ++ "\n"))
@@ -264,16 +307,29 @@ handleRequest server req = do
     ("symboltables", showJSON [toJSObject [("name", showJSON (tableName t)), ("lines", showJSON (length (tableLines t))),
                                            ("default", showJSON (elem (tableName t) (defaultTables server))),
                                            ("description", showJSON (tableDescription t))] | t <- menu]),
+    ("basemodules", showJSON [toJSObject [("name", showJSON (baseName b)), ("lines", showJSON (length (lines (baseText b)))),
+                                          ("default", showJSON (elem (baseName b) (defaultBases server))),
+                                          ("description", showJSON (baseDescription b))] | b <- baseMenu server]),
     ("timeout", showJSON (timeLimit server)),
     ("warnings", showJSON (serverWarnings server))])
 
-  -- the chosen tables (in the order of the menu), or an error if some are not in the menu
+  -- the chosen tables (in the order of the menu), or an error if some are not in the menu;
+  -- the same for the chosen base modules
   withTables k = do
     let chosen = filter (not . null) (split (param "symboltables" ++ param "tables"))
         unknown = [c | c <- chosen, notElem c (map tableName menu)]
-    if null unknown then k [tableName t | t <- menu, elem (tableName t) chosen]
-      else return (answer 400 "text/plain" ("not in the symbol table menu: " ++ unwords unknown ++
+        unknownBases = [c | c <- chosenBases, notElem c (map baseName (baseMenu server))]
+    if not (null unknown) then return (answer 400 "text/plain" ("not in the symbol table menu: " ++ unwords unknown ++
                                            "\nthe menu: " ++ unwords (map tableName menu) ++ "\n"))
+    else if not (null unknownBases) then return (answer 400 "text/plain" ("not in the base module menu: " ++
+                                           unwords unknownBases ++ "\nthe menu: " ++ unwords (map baseName (baseMenu server)) ++ "\n"))
+    else k [tableName t | t <- menu, elem (tableName t) chosen]
+  chosenBases = filter (not . null) (split (param "base"))
+  -- the environment of the request, with the chosen base modules (in the order of the menu)
+  reqEnv fs chosen extra = do
+    env <- requestEnvironment server fs chosen extra
+    return $ if null chosenBases || chosenBases == defaultBases server then env
+      else env {baseConstantModule = MJmts (concat [baseJmts b | b <- baseMenu server, elem (baseName b) chosenBases])}
   split s = case break (== ',') s of
     (a, _:rest) -> a : split rest
     (a, []) -> [a]
@@ -317,7 +373,7 @@ handleRequest server req = do
                                                          " entries cannot be parsed with the grammar."])))
     else do
       checked <- try (do
-        env <- requestEnvironment server [] chosen entries
+        env <- reqEnv [] chosen entries
         _ <- evaluate (M.size (constantTable (symbolTable env)))
         let consistency = case (param "format", parseDeduktiModuleErrorFree (param "input")) of
               -- (a constant whose type is a Proof is a theorem, whose name is only a label)
@@ -363,7 +419,7 @@ handleRequest server req = do
       else if elem format formalismFormats then runFormalismRequest chosen args format input
       else do
         result <- try (timeout (seconds * 1000000) (do
-                    env <- requestEnvironment server args chosen entries
+                    env <- reqEnv args chosen entries
                     out <- runner server env args mfile input
                     _ <- evaluate (length out)
                     return out))
@@ -396,7 +452,7 @@ handleRequest server req = do
       result <- try (timeout (seconds * 1000000) (do
                   let mkEnv tables fs = do
                         more <- mapM readFile tables
-                        requestEnvironment server fs chosen (concatMap lines more ++ entries)
+                        reqEnv fs chosen (concatMap lines more ++ entries)
                   out <- formalismRunner server mkEnv formalism file (args ++ ["-export-dir=" ++ dir])
                   _ <- evaluate (length out)
                   return out)) `finally` removeDirectoryRecursive dir

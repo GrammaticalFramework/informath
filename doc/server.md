@@ -31,9 +31,11 @@ The server itself has these flags:
 | `-port=<int>` | the port | 8080 |
 | `-timeout=<seconds>` | the time limit of each request | 60 |
 | `-symboltable-menu=<file.dkgf>+` | the symbol tables that requests can choose | the tables in `share/` |
+| `-base-menu=<file.dk>+` | the base modules that requests can choose | the modules in `share/` |
 
 The tables of `-symboltables` or `-add-symboltables` (by default `share/baseconstants.dkgf`)
-are always in the menu, and they are the default choice.
+are always in the menu, and they are the default choice. In the same way, the modules of `-base`
+(by default `share/baseconstants.dk`) are always in the base module menu, and the default choice.
 
 A request can give any other flag of `RunInformath -help`, such as `-to-lang`, `-languages`,
 `-to-formalism`, `-variations`, `-json` or `-proof-text`. It can also give `-from-lang`:
@@ -48,8 +50,9 @@ are refused with status 400; Agda, Lean and Rocq source is sent as input instead
 | `GET /` | the web page, `web/index.html` (read at each request, so it can be edited while the server runs) |
 | `GET /help` | `RunInformath -help` |
 | `GET /info` | JSON: the languages, the flags allowed in requests, the symbol table menu, the time limit, the warnings of the grammar check |
-| `POST /run` or `GET /run` | form fields `args`, `format`, `input`, optionally `symboltables` and `entries` |
+| `POST /run` or `GET /run` | form fields `args`, `format`, `input`, optionally `symboltables`, `entries` and `base` |
 | `POST /check-entries` | form fields `entries`, `symboltables`, `format`, `input`: the entries parsed one by one, and the table checked against the input if it is Dedukti |
+| `GET /base-module?name=...` | the text of a base module in the menu |
 | `GET /symboltables?q=...&tables=...` | JSON: the lines of the tables (default all in the menu) that contain `q`, case ignored; at most 1000, with the total count |
 
 `format` is the suffix that the input file would have on the command line: `dk`, `tex` (or `txt`, `md`),
@@ -66,6 +69,10 @@ removed afterwards. If the export fails, the answer has the messages of Agda, Le
 the default tables, and the tables are read in the order of the menu, later entries overriding earlier ones.
 Each combination is built when it is first asked for and then kept: the first request with
 the 27,000 lines of the Mathlib definitions takes about 0.3 seconds, and later ones are as fast as the others.
+
+`base` is a comma-separated list of names in the base module menu. Like `-base`, it replaces the default
+base module: the modules are read as one, in the order of the menu. The base module is used by `-typecheck`,
+`-proof-text`, `-check-nlg-semantics` and the check of the entries. Each module is parsed when first used.
 
 `entries` are symbol table lines typed in on the page, in the syntax of `.dkgf` files. They are added after the
 chosen tables, so they override them, and they are not kept: a request with entries builds its table anew.
@@ -148,7 +155,3 @@ same function that the command line uses on the contents of its input file, or f
 `fromFormalism`, as `-from-formalism` does. It calls `runText` with the
 environment of the request, `envWithFlags` of `src/InformathAPI.hs` applied to the request's flags,
 with the chosen symbol table. The HTTP library is `httpd-shed`, which GF also uses.
-
-## Not yet
-
-- A choice of base modules as well (needed by `-typecheck` and `-proof-text` with other theories than the default).
