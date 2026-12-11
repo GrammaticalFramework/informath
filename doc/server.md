@@ -148,6 +148,17 @@ page (a link, an image) without the `Origin` header that the safety check uses.
 The answer is `text/plain`, or `text/html` with `-to-html-doc`. An error, such as a Dedukti parse error,
 has status 500 and the message, and a request over the time limit has status 503.
 
+## From Lean's editor: `#informalize`
+
+The project [mathlib-informath](https://github.com/aarneranta/mathlib-informath)
+uses the server from inside Lean: `#informalize c` in a Lean file shows the
+reading of the declaration `c` in Lean's infoview (VS Code), and `informal c :
+"..."` gives an entry for a constant in the format of a `.dkgf` line. The Lean
+side exports the declaration to Dedukti and sends it to `/run`, with
+`/macros`, `/draft-entries` and `/check-entries`. The server needs that
+project's symbol tables in its menu; its `informalize/README.md` tells how to
+set everything up from scratch.
+
 ## Safety
 
 Exporting Agda, Lean or Rocq source means elaborating it, and elaboration can run programs.
