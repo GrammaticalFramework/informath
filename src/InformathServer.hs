@@ -286,9 +286,9 @@ readBinary f = do
   return s
 
 -- | The words of a constant's name: its last part (after __), split at _ and
--- before capitals (minFac: min fac), in lower case.
+-- before capitals (minFac: min fac), in lower case, without primes (IsSquare').
 nameWords :: String -> [String]
-nameWords name = words (map toLower (split (lastPart name)))
+nameWords name = words (map toLower (split (filter (/= '\'') (lastPart name))))
  where
   lastPart s = case breakOn "__" s of
     (_, Just rest) -> lastPart rest
