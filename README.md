@@ -8,6 +8,10 @@
 
 #### LATEST NEWS
 
+11 December 2026: Server mode of RunInformath: type ``RunInformath -server`` and open ``http://localhost:8080/``. There is also a web API. More information in [doc/server.md](./doc/server.md).
+
+5 December 2026: Riemann Hypothesis as a [2,219-page book in pdf](https://github.com/GrammaticalFramework/mathlib-informath/blob/main/examples/riemann/book/grh-book.pdf)
+
 30 November 2026: Informalizations of [Navier-Stokes](https://aarneranta.github.io/mathlib-informath/examples/navier-stokes/) and the [Riemann Hypothesis](https://aarneranta.github.io/mathlib-informath/examples/riemann/book/index.html).
 
 20 November 2026: [Godement Tinkered](./tinkered/godement-tinkered.pdf) and [Godement bricolé](./tinkered/godement-bricole.pdf): Godement's *Algebra* formalized in Rocq by Claude agents and read back by Informath, as books in English and French, every definition, theorem and proof written by Informath; see [tinkered/](./tinkered/README.md) and the template [autoformalize/claude-rocq](./autoformalize/claude-rocq/README.md).
@@ -19,6 +23,26 @@
 23 October 2026: repeatable autoformalization experiments with Claude code: see [instructions](./autoformalize)
 
 [Older news](./doc/old-news.md)
+
+
+## Quickest start
+
+### Get Informath
+
+Quickest: Install Informath binaries from the [release page](https://github.com/GrammaticalFramework/informath/releases/tag/informath-0.5) (coming soon; -0.4 already available but without server mode)
+
+Standard/developer:
+- Git clone this repository
+- `cd` to it, run `make`. If this gives errors about missing tools (BNFC, GHC, GF), install them
+- make sure that the exectutable `RunInformath` is on your `PATH` 
+- set the environment variable `INFORMATH_ROOT` to point to the root directory of your clone of this repository
+
+
+### Start informath
+
+In a web browser: type ``RunInformath -server`` and open `http://localhost:8080/`.
+
+In a terminal: type `make demo` in the Informath root directory for a quick demo, then `RunInformath -help` for a list of commands.
 
 
 
