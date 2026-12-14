@@ -44,7 +44,7 @@
 \newcommand{\how}{\par\textcolor{gfblue}{\textbf{Prompt and interaction}}\par}
 \newcommand{\what}{\par\textcolor{gfblue}{\textbf{Outcome}}\par}
 
-\title{Two Hundred and Sixty-Three Commits}
+\title{Two Hundred and Seventy-Five Commits}
 \subtitle{What Claude Code has contributed to Informath, July--December 2026}
 \author{Aarne Ranta}
 \date{December 2026}
@@ -55,8 +55,8 @@
 
 \begin{frame}{This talk}
   \begin{itemize}
-    \item Informath: over 1,000 commits since 2024, almost all by hand.
-    \item \textbf{263} of them are co-authored by Claude (Claude Code, Anthropic's
+    \item Informath: over 1,100 commits since 2024, most of them by hand.
+    \item \textbf{275} of them are co-authored by Claude (Claude Code, Anthropic's
           coding agent, working in a terminal in my checkout).
     \item For each task: \textbf{why} it was needed, the \textbf{prompt and
           interaction}, and the \textbf{outcome} --- including what is still wrong.
@@ -68,11 +68,11 @@
   \vspace{0.2em}
   \footnotesize
   These slides were themselves drafted by Claude from those sources
-  (\commit{35d81f9}, 27 September), and extended in October, November and December with Tasks 12--88
+  (\commit{35d81f9}, 27 September), and extended in October, November and December with Tasks 12--91
   (\commit{ab75fd7}, \commit{9809d76}, \commit{ffb638d}, \commit{8cbe9a3},
   \commit{09a82f6}, \commit{4bfa9a2}, \commit{016e07b}, \commit{1ef8d7f}, \commit{7426774},
   \commit{93cb23a}, \commit{90a1fb4}, \commit{89c0874}, \commit{5005af0}, \commit{0f54230},
-  \commit{f765323}, \commit{80b5c57} and this version).
+  \commit{f765323}, \commit{80b5c57}, \commit{f32da65} and this version).
 \end{frame}
 
 \begin{frame}{Outline}
@@ -2877,6 +2877,88 @@ example/           divisibility.tex, formalized
 \end{frame}
 
 % =====================================================================
+\section{Part XX: In Lean's editor, and definitions by cases}
+
+\begin{frame}{Since 11 December: 11 more commits as 3 tasks}
+  \footnotesize
+  \begin{tabular}{rllr}
+    \toprule
+    & \textbf{Task} & \textbf{Date} & \textbf{Commits} \\
+    \midrule
+    89 & Informath in Lean's editor & 11, 14 Dec & 4 \\
+    90 & On another machine: what Agda, Lean and Rocq input needs & 14 Dec & 2 \\
+    91 & Definitions by cases, as a textbook writes them & 14 Dec & 5 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5em}
+  \small The command \texttt{\#informalize} itself is in \texttt{mathlib-informath/informalize/}: these are
+  the commits that it needed in Informath. The last part of these slides before release 0.5.
+\end{frame}
+
+\begin{frame}{Task 89: Informath in Lean's editor}
+  \commit{a4349c8}, \commit{b3f3f51} (11 Dec), \commit{85b9fdc}, \commit{12c9494} (14 Dec)
+  \begin{itemize}\small
+    \item \texttt{\#informalize Nat.Coprime} in a Lean file: VS Code's infoview shows the reading, typeset.
+          Lean exports the declaration, \texttt{RunInformath -server} (Task 85) reads it.
+    \item Entries can be written in the Lean file (\texttt{informal c "\ldots"}), and the server's drafts
+          come as \emph{Try this} suggestions: \ok{\texttt{IsSquare'} is ``\#1 is square''}, without the prime.
+  \end{itemize}
+  \prompt{What is the problem with coprime?}
+  \prompt{Yes, please fix this. It is a serious flaw.}
+  \begin{itemize}\small
+    \item \bad{The definition of \texttt{Nat.Coprime} was shown without its definiens}: the source files of
+          Lean's own modules were not found. \ok{Fixed (in \texttt{mathlib-informath}), and a definition that is not shown gives a warning.}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 90: On another machine}
+  \commit{9ee57b6}, \commit{80ef983} (14 Dec)
+  \prompt{I am testing RunInformath -server on another machine, but Lean and Agda inputs don't work. Dedukti
+  and Rocq do. Can you help me with what is lacking in the installations of Agda and Lean?}
+  \begin{itemize}\small
+    \item Agda: an installed \texttt{agda} is not enough, the export has its own backend, built once in
+          each clone. Lean: 4.7 was too old for an export written for 4.36.
+    \item \ok{A README section says what each system needs}, and \texttt{lean-export.py} says when Lean is too
+          old, in place of the errors of a program that does not compile.
+    \item A remark on the way: two targets were twice in the Makefile, and \texttt{make} ignored one of each.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Task 91: Definitions by cases --- equations}
+  \commit{0e90466}, \commit{13b90a0}, \commit{b606c7c}, \commit{6ec1fa2} (14 Dec)
+  \prompt{In the definitions by cases, equality is marked with ``is''. However, if both sides are symbolic,
+  ``='' would work. I guess this is not yet in the grammar.}
+  \begin{itemize}\small
+    \item It was not. \texttt{TermsRewriteRule} is now: \bad{``$0!$ is $1$''} is \ok{``$0! = 1$''}; ``is'' stays
+          when a side is in words.
+    \item Conditions are formulas: \bad{$\mathrm{Eq}(m, 0)$} is \ok{$m = 0$}, and is translated back to
+          Dedukti.
+    \item Translating \emph{every} formula back so gave \bad{Naproche's $A \subseteq B \subseteq A$ a nonsense
+          reading}: the regression suite caught it, and only arguments of constants are read so.
+    \item Hidden arguments (\texttt{\#HIDE}) are hidden in the patterns of equations too.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Task 91: Definitions by cases --- the brace}
+  \commit{3fdae67} (14 Dec)
+  \prompt{do the brace layout for if then else. Is it the usual layout with a large left brace only?}
+  \[ \gcd(m, n) = \begin{cases} n & \text{if } m = 0 \\ m & \text{if } n = 0 \\
+     \gcd(n \bmod m, m) & \text{otherwise} \end{cases} \]
+  \begin{itemize}\small
+    \item First a LaTeX macro with ``if'' and ``otherwise'' in it, and \bad{a table of their translations in
+          the Lean code}.
+  \end{itemize}
+  \prompt{Shouldn't if and otherwise belong to the grammar?}
+  \begin{itemize}\small
+    \item Of course. \ok{\texttt{IfElseTerm} and \texttt{CasesTerm} are in the grammar}, with the words of each
+          language in its \texttt{Utilities}: \emph{si/sinon}, \emph{falls/sonst}, \emph{om/annars}. The symbol
+          table says only \texttt{ite : IfElseTerm}.
+    \item Nested conditions share one brace, and the semantics nests them again.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
 \section{Observations and the future}
 
 \begin{frame}{What we observed}
@@ -3127,6 +3209,27 @@ example/           divisibility.tex, formalized
   \end{columns}
 \end{frame}
 
+\begin{frame}{What the editor tasks added}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \ok{\textbf{Worked well}}
+      \begin{itemize}\small
+        \item One server, three uses: the web page, the command line's tests, Lean's editor.
+        \item The regression suite and \texttt{-check-nlg-semantics} after every change of the grammar.
+        \item Small steps: one reading looked at, one thing fixed.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \bad{\textbf{Needed a human}}
+      \begin{itemize}\small
+        \item Seeing that a definition without its definiens is a serious flaw, not a detail.
+        \item Saying where a thing belongs: words in the grammar, not in a table in the code.
+        \item A second machine: the first has everything installed.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
 \begin{frame}{Speculation: what would be good to do next}
   \begin{itemize}\small
     \item \textbf{Review}: native checking of the Finnish, Czech, Polish and French
@@ -3139,7 +3242,8 @@ example/           divisibility.tex, formalized
     \item \textbf{Proofs}: \ok{lemmas, conclusions and the statement's variables right
           (Task 21); Fitch structure, cases, goals, trees (Tasks 32--35); ``implies'' (Task
           36)}; next, rules with hypothetical premisses that read as tautologies, the unfolding
-          of definitions that 42 Mathlib proofs need, and binders over proofs read as ``if''.
+          of definitions that 42 Mathlib proofs need, and binders over proofs; proofs in
+          \texttt{\#informalize} (Task 89).
     \item \textbf{Coverage}: run GodementSyntax on all 10\,413 sentences and measure
           how much of the book parses; port it to French, German, Swedish.
     \item \textbf{Autoformalization}: parse Godement's own text into Dedukti and
