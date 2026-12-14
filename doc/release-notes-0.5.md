@@ -59,7 +59,7 @@ Generating the whole file took 28 seconds with 0.4 and takes 0.4 seconds now (Ap
 - Take the program and the grammars from the same release: the 0.5 program does not work properly with the 0.4 grammars.
 - The server and `-from-formalism` also need the files of this repository, with `INFORMATH_ROOT` pointing to it.
 - The default readings have changed, so stored outputs will differ. Parsing has changed too: "and" between hypotheses now gives separate hypotheses, and "both A and B" gives one conjunction.
-- `make` now builds the grammar for English, French and Swedish only. Use `make full_grammar` to add German and Czech, or `make all_grammars` for Finnish and Polish as well. Polish also needs `MarkupPol` from the source of the GF Resource Grammar Library, if your installed library lacks it.
+- `make` now builds the grammar for English, French and Swedish only. Use `make full_grammar` to add German and Czech, or `make all_grammars` for Finnish and Polish as well. Polish needs a version of the GF Resource Grammar Library from 14 December 2026 or later.
 
 ## Known issues
 
