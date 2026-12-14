@@ -8,6 +8,8 @@
 
 #### LATEST NEWS
 
+14 December 2026: New binary release, entitled [Informath-0.5](https://github.com/GrammaticalFramework/informath/releases/tag/informath-0.5): a server with a web page, Agda, Lean and Rocq files as input, readable proof texts, and faster and more natural informalization. See the [release notes](./doc/release-notes-0.5.md).
+
 11 December 2026: Server mode of RunInformath: type ``RunInformath -server`` and open ``http://localhost:8080/``. There is also a web API. More information in [doc/server.md](./doc/server.md).
 
 5 December 2026: Riemann Hypothesis as a [2,219-page book in pdf](https://github.com/GrammaticalFramework/mathlib-informath/blob/main/examples/riemann/book/grh-book.pdf)
@@ -29,7 +31,7 @@
 
 ### Get Informath
 
-Quickest: Install Informath binaries from the [release page](https://github.com/GrammaticalFramework/informath/releases/tag/informath-0.5) (coming soon; -0.4 already available but without server mode)
+Quickest: Install Informath binaries from the [release page](https://github.com/GrammaticalFramework/informath/releases/tag/informath-0.5)
 
 Standard/developer:
 - Git clone this repository
@@ -58,8 +60,6 @@ This README: using Informath with ready-made binaries and grammars.
 The [vibe directory](./doc/vibe/) containing LLM-generated documentation on LLM-generated experimental grammars.
 
 [Informath Under the Hood](./doc/informath-under-the-hood.md). Recommended if you want to change the GF grammar and not just the symbol table. However, not completely up to date as of 2026-07-24.
-
-[Felix integration](./doc/felix.md). How to parse and informalize the supported Felix fragment, and how to run its hermetic and local-corpus checks.
 
 [Informalization of Advanced Mathematics: A Case Study with Homotopy Type Theory](https://types2026.cse.chalmers.se/abstracts/17.pdf). Presentation by May Ohlsson and Aarne Ranta in Types 2026.
 
@@ -126,7 +126,7 @@ Also the scope of language structures is at the moment theorem statements and de
 
 The quickest way to use Informath is to
 
-- go to the [release page](https://github.com/GrammaticalFramework/informath/releases/tag/informath-0.4)
+- go to the [release page](https://github.com/GrammaticalFramework/informath/releases/tag/informath-0.5)
 - download and uncompress the binary `RunInformath` for you OS architecture and put it into some place on your path of executables; make sure its name is `RunInformath`.
 - clone [this Git repository](./) (recommended) or download the source `.tgz` package from the release page and unpack it
 - download and unpack the OS-independent grammar package `Informath-grammars.tgz`, and move the two .pgf files to the `share/` directory of this Git repository. Only `InformathEng.pgf` is needed if you don't aim to use other languages.
