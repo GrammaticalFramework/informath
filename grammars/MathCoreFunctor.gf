@@ -83,7 +83,7 @@ lin
   KindExp kind = mkNP the_Det (complCN (mkCN set_N) possess_Prep (mkNP aPl_Det (useKind kind))) ;
   ExpKind exp = complKind (mkCN element_N) possess_Prep exp ;
   PropExp prop = mkNP the_Det (mkCN (mkCN proposition_N) (mkSC (topProp prop))) ;
-  TermExp term = latexNP (mkSymb term.s) ;
+  TermExp term = latexNP (mkSymb (case term.isFormula of {True => "(" ++ term.s ++ ")" ; False => term.s})) ;
   TypedExp exp kind = mkNP the_Det (mkCN (mkCN kind.cn exp) kind.adv) ;
   EnumSetExp exps = mkNP the_Det (complCN (mkCN set_N) possess_Prep exps.np) ;
 

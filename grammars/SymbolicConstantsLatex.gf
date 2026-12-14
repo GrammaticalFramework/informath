@@ -76,14 +76,14 @@ lin
 -- special syntax
 
   times_Term x y = case <x.isNumber, y.isNumber> of {
-     <True, True> => infixl 2 "\\times" x y ** {isNumber = True} ;
+     <True, True> => infixl 2 "\\times" x y ** {isNumber = True ; isFormula = False} ;
      _ => tinfixl 2 "" x y
      } ;
 
   sum3dots_Term a b c = {
     s = usePrec 1 a ++ "+" ++ usePrec 1 b ++ "+ \\cdots +" ++ usePrec 1 c ;
     p = 0 ;
-    isNumber = False
+    isNumber, isFormula = False
     } ;
     
 }

@@ -6,11 +6,14 @@ lincat
   Ident = Str ;
 
 lin
-  IdentTerm x =  constant x ** {isNumber = False} ;
-  NumberTerm n = constant n.s ** {isNumber = True} ;
+  IdentTerm x =  constant x ** {isNumber, isFormula = False} ;
+  NumberTerm n = constant n.s ** {isNumber = True ; isFormula = False} ;
 
   StrIdent s = s.s ;
 
 oper
-  TermPrecNum = TermPrec ** {isNumber : Bool} ;
+  TermPrecNum = TermPrec ** {
+    isNumber : Bool ;
+    isFormula : Bool  -- a formula as a term (FormulaTerm): bare only as an argument
+    } ;
 }

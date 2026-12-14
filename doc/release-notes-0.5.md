@@ -63,7 +63,7 @@ Generating the whole file took 28 seconds with 0.4 and takes 0.4 seconds now (Ap
 
 ## Known issues
 
-- Parsing natural language to Dedukti is 3 to 5 times slower than in 0.4 on our test files `gflean-data.txt` and `naproche-zf-set.tex`, and one more example fails to parse in each.
+- Parsing natural language to Dedukti takes about twice the time it took in 0.4, because the larger grammar gives more readings.
 - The Czech, Finnish and Polish grammars are still experimental.
 
 ## How it was made

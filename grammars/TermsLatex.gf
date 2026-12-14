@@ -7,7 +7,7 @@ lincat
   Declaration = {s : Str ; isPl : Bool} ;
   Equation = {s : Str} ;
   Compar = Str ;
-  [Term] = {s : Str ; isPl : Bool} ;
+  [Term] = {s : Str ; isPl, hasFormula : Bool} ;
   Function = Str ;
   Const = Str ;
   Oper = OperT ;
@@ -17,7 +17,7 @@ lincat
 
 lin
   EquationFormula eq = constant eq.s ;
-  ElemFormula es e = constant (es.s ++ "\\in" ++ top e) ;
+  ElemFormula es e = constant (termsTop es ++ "\\in" ++ termTop e) ;
 
   -- the precedences of MathCoreLatex, with the arrows of prose mathematics
   NotFormula a = prefix highest "\\neg" a ;
@@ -30,84 +30,86 @@ lin
   ExistInFormula x a f = mkPrec 0 ("\\exists" ++ x ++ "\\in" ++ top a ++ "." ++ top f) ;
   AllFormula x f = mkPrec 0 ("\\forall" ++ x ++ "." ++ top f) ;
   ExistFormula x f = mkPrec 0 ("\\exists" ++ x ++ "." ++ top f) ;
-  FormulaTerm f = constant (top f) ** {isNumber = False} ;  -- an argument in braces or parentheses
+  -- bare as an argument, in parentheses elsewhere: otherwise every formula would
+  -- also be parsed as a term, with a multiple of the readings and of the time
+  FormulaTerm f = {s = top f ; p = 0 ; isNumber = False ; isFormula = True} ;
   
-  ElemDeclaration es e = {s = es.s ++ "\\in" ++ top e ; isPl = es.isPl} ;
+  ElemDeclaration es e = {s = termsTop es ++ "\\in" ++ termTop e ; isPl = es.isPl} ;
   FunctionDeclaration f a b = {s = f ++ ":" ++ top a ++ "\\rightarrow" ++ top b ; isPl = False} ;
-  TypingDeclaration es e = {s = es.s ++ ":" ++ top e ; isPl = es.isPl} ;
+  TypingDeclaration es e = {s = termsTop es ++ ":" ++ termTop e ; isPl = es.isPl} ;
 
-  ChainEquation op x eq = {s = top x ++ op ++ eq.s} ;
-  BinaryEquation op x y = {s = top x ++ op ++ top y} ;
+  ChainEquation op x eq = {s = termTop x ++ op ++ eq.s} ;
+  BinaryEquation op x y = {s = termTop x ++ op ++ termTop y} ;
 
-  ParenthTerm t = constant (parenth (top t)) ** {isNumber = False} ;
+  ParenthTerm t = constant (parenth (termTop t)) ** {isNumber, isFormula = False} ;
 
-  AppFunctionTerm f xs = constant (f ++ parenth xs.s) ** {isNumber = False} ;
+  AppFunctionTerm f xs = constant (f ++ parenth xs.s) ** {isNumber, isFormula = False} ;
 
-  AbsTerm x b = {s = "\\lambda" ++ x ++ "." ++ top b ; p = 0 ; isNumber = False} ;
-  BetaRedexTerm x b a = constant (mtop b ++ "[" ++ top a ++ "/" ++ x ++ "]") ** {isNumber = False} ;
+  AbsTerm x b = {s = "\\lambda" ++ x ++ "." ++ top b ; p = 0 ; isNumber, isFormula = False} ;
+  BetaRedexTerm x b a = constant (mtop b ++ "[" ++ top a ++ "/" ++ x ++ "]") ** {isNumber, isFormula = False} ;
   FunTypeTerm a b = tinfixr 0 "\\rightarrow" a b ;
  
 
-  EnumSetTerm ts = constant ("\\{" ++ ts.s ++ "\\}") ** {isNumber = False} ;
+  EnumSetTerm ts = constant ("\\{" ++ ts.s ++ "\\}") ** {isNumber, isFormula = False} ;
   
   ComprehensionTerm a x f =
     tconstant ("\\{" ++ x ++ "\\in" ++ top a ++
                 "\\mid" ++ top f ++ "\\}") ;
 
-  BaseTerm x = {s = top x ; isPl = False} ;
-  ConsTerm x xs = {s = top x ++ "," ++ xs.s ; isPl = True} ;
+  BaseTerm x = {s = top x ; isPl = False ; hasFormula = x.isFormula} ;
+  ConsTerm x xs = {s = top x ++ "," ++ xs.s ; isPl = True ; hasFormula = orB x.isFormula xs.hasFormula} ;
 
   IdentFunction v = v ;
   DerivativeFunction f = f ++ "'" ;
 
   TextbfTerm e = e ** {s = macroApp "\\textbf" (top e)} ;
 
-  ConstTerm const = constant const ** {isNumber = False} ;
+  ConstTerm const = constant const ** {isNumber, isFormula = False} ;
 
   OperTerm op trm = {
     s = op.begin ++ usePrec op.ep1 trm ++ op.end ;
     p = op.p ;
-    isNumber = False
+    isNumber, isFormula = False
     } ;
       
   Oper2Term op x y = {
     s = op.begin ++ usePrec op.ep1 x ++ op.op ++ usePrec op.ep2 y ++ op.end ;
     p = op.p ;
-    isNumber = False
+    isNumber, isFormula = False
     } ; 
 
   MacroFormula ident =
     constant (ident) ;
   MacroTerm ident =
-    constant (ident) ** {isNumber = False} ; --- False impossible to know
+    constant (ident) ** {isNumber, isFormula = False} ; --- False impossible to know
 
   App1MacroFormula ident term =
     constant (ident ++ curly (mftop term)) ;
   App1MacroTerm ident term =
-    constant (ident ++ curly (mtop term)) ** {isNumber = False} ; --- False impossible to know
+    constant (ident ++ curly (mtop term)) ** {isNumber, isFormula = False} ; --- False impossible to know
 
   App2MacroFormula ident x y =
     mconstant (ident ++ curly (mftop x) ++ curly (mftop y)) ;
   App2MacroTerm ident x y =
-    mconstant (ident ++ curly (mtop x) ++ curly (mtop y)) ** {isNumber = False} ; --- isNumber and precedence impossible to know
+    mconstant (ident ++ curly (mtop x) ++ curly (mtop y)) ** {isNumber, isFormula = False} ; --- isNumber and precedence impossible to know
 
   App3MacroFormula ident x y z =
     mconstant (ident ++ curly (mftop x) ++ curly (mftop y) ++ curly (mftop z)) ;
   App3MacroTerm ident x y z =
-    mconstant (ident ++ curly (mtop x) ++ curly (mtop y) ++ curly (mtop z)) ** {isNumber = False} ; --- False impossible to know
+    mconstant (ident ++ curly (mtop x) ++ curly (mtop y) ++ curly (mtop z)) ** {isNumber, isFormula = False} ; --- False impossible to know
 
   App4MacroFormula ident x y z u =
     mconstant (ident ++ curly (mftop x) ++ curly (mftop y) ++ curly (mftop z) ++ curly (mftop u)) ;
   App4MacroTerm ident x y z u =
-    mconstant (ident ++ curly (mtop x) ++ curly (mtop y) ++ curly (mtop z) ++ curly (mtop u)) ** {isNumber = False} ; --- False impossible to know
+    mconstant (ident ++ curly (mtop x) ++ curly (mtop y) ++ curly (mtop z) ++ curly (mtop u)) ** {isNumber, isFormula = False} ; --- False impossible to know
 
   App5MacroFormula ident x y z t u =
     mconstant (ident ++ curly (mftop x) ++ curly (mftop y) ++ curly (mftop z) ++ curly (mftop t) ++ curly (mftop u)) ;
   App5MacroTerm ident x y z t u =
-    mconstant (ident ++ curly (mtop x) ++ curly (mtop y) ++ curly (mtop z) ++ curly (mftop t) ++ curly (mtop u)) ** {isNumber = False} ; --- False impossible to know
+    mconstant (ident ++ curly (mtop x) ++ curly (mtop y) ++ curly (mtop z) ++ curly (mftop t) ++ curly (mtop u)) ** {isNumber, isFormula = False} ; --- False impossible to know
 
   -- the arguments of a macro, each in braces: as a term (t) and as in a formula (f)
-  AppMacroTerm ident xs = mconstant (ident ++ xs.t) ** {isNumber = False} ;
+  AppMacroTerm ident xs = mconstant (ident ++ xs.t) ** {isNumber, isFormula = False} ;
   AppMacroFormula ident xs = mconstant (ident ++ xs.f) ;
   OneMacroArg x = {t = curly (mtop x) ; f = curly (mftop x)} ;
   ConsMacroArg x xs = {t = curly (mtop x) ++ xs.t ; f = curly (mftop x) ++ xs.f} ;
@@ -116,16 +118,26 @@ lin
   
 oper
 
+  -- a term where a bare formula cannot stand: a side of an equation or of \in, a whole expression
+  termTop : TermPrecNum -> Str = \t -> case t.isFormula of {
+    True => parenth t.s ;
+    False => top t
+    } ;
+  termsTop : {s : Str ; isPl, hasFormula : Bool} -> Str = \ts -> case ts.hasFormula of {
+    True => parenth ts.s ;
+    False => ts.s
+    } ;
+
   tinfixl : Prec -> Str -> (_,_ : TermPrecNum) -> TermPrecNum = \p, op, x, y ->
-    infixl p op x y ** {isNumber = False} ;
+    infixl p op x y ** {isNumber, isFormula = False} ;
   tinfixr : Prec -> Str -> (_,_ : TermPrecNum) -> TermPrecNum = \p, op, x, y ->
-    infixr p op x y ** {isNumber = False} ;
+    infixr p op x y ** {isNumber, isFormula = False} ;
   tprefix : Prec -> Str -> TermPrecNum -> TermPrecNum = \p, op, x ->
-    prefix p op x ** {isNumber = False} ;
+    prefix p op x ** {isNumber, isFormula = False} ;
 ---  tinfix : Prec -> Str -> (_,_ : TermPrecNum) -> TermPrecNum = \p, op, x, y ->
-   --- infix p op x y ** {isNumber = False} ;
+   --- infix p op x y ** {isNumber, isFormula = False} ;
   tconstant : Str -> TermPrecNum = \s ->
-    constant s ** {isNumber = False} ;
+    constant s ** {isNumber, isFormula = False} ;
 
   tbracket : Str -> Str -> TermPrec -> TermPrec = \begin, end, t ->
     tconstant (begin ++ top t ++ end) ;
@@ -201,7 +213,12 @@ oper
   curly : Str -> Str = \s -> "{" ++ s ++ "}" ;
 
 -- to prevent ambiguities from the use of macros
-  mtop : TermPrec -> Str = usePrec highest ;
+-- (a formula in a second pair of braces, which LaTeX does not show: bare, it would
+-- be tried after every brace, as any name can be a macro)
+  mtop : TermPrecNum -> Str = \t -> case t.isFormula of {
+    True => "{" ++ t.s ++ "}" ;
+    False => usePrec highest t
+    } ;
   mftop : TermPrec -> Str = top ;
   mconstant : Str -> TermPrec = mkPrec 3 ;
   

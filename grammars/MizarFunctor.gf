@@ -72,7 +72,7 @@ in {
   OtherwiseDefCases listCases otherwise = embedText begin_itemize_str end_itemize_str (mkText listCases (mkText (mkS otherwise_Adv (topProp otherwise)))) ;
 
   
-  TupleTerm ts = tconstant ("\\langle" ++ ts.s ++ "\\rangle") ** {isNumber = False} ;
+  TupleTerm ts = tconstant ("\\langle" ++ ts.s ++ "\\rangle") ** {isNumber, isFormula = False} ;
   IdentPredicate id = id ;
   AppPredicateFormula P xs = tconstant (P ++ "(" ++ xs.s ++ ")");
   FraenkelComprehensionTerm t argkinds compr =
