@@ -150,7 +150,7 @@ has status 500 and the message, and a request over the time limit has status 503
 
 ## From Lean's editor: `#informalize`
 
-The project [mathlib-informath](https://github.com/aarneranta/mathlib-informath)
+The project [mathlib-informath](https://github.com/GrammaticalFramework/mathlib-informath)
 uses the server from inside Lean: `#informalize c` in a Lean file shows the
 reading of the declaration `c` in Lean's infoview (VS Code), and `informal c :
 "..."` gives an entry for a constant in the format of a `.dkgf` line. The Lean
