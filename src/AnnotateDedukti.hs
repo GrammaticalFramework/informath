@@ -177,7 +177,26 @@ hideArgs st = proofIfs . dropProofs . hide . uncoerce . negations . folds
       (EIdent c, args) | Just is <- M.lookup c hides ->
         foldl EApp (EIdent c) [hide a | (i, a) <- zip [1..] args, notElem i is]
       (f, args) -> foldl EApp (hide f) (map hide args)
+    -- the patterns of rewrite rules as the expressions, and the variables that
+    -- are then in neither side ("for X, ...") are not quantified over
+    RRule binds patt exp ->
+      let patt' = hide patt
+          exp' = hide exp
+          shown = S.fromList (pattIdents patt' ++ identsInTree exp')
+      in RRule [b | b <- binds, any (flip S.member shown) (pattbindIdents [b])] patt' exp'
+    PApp _ _ -> case splitPatt t of
+      (PVar c, args) | Just is <- M.lookup c hides ->
+        foldl PApp (PVar c) [hide a | (i, a) <- zip [1..] args, notElem i is]
+      (f, args) -> foldl PApp (hide f) (map hide args)
     _ -> runIdentity (composOpM (Identity . hide) t)
+
+  -- the variables and constants of a pattern
+  pattIdents :: Patt -> [QIdent]
+  pattIdents patt = case patt of
+    PVar c -> [c]
+    PApp f a -> pattIdents f ++ pattIdents a
+    PBind b p -> filter (/= bind2var b) (pattIdents p)
+    PBracket p -> pattIdents p
 
   uncoerce :: forall a. DkTree a -> DkTree a
   uncoerce t = case t of
