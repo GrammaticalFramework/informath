@@ -119,25 +119,11 @@ Rocq:
 	cd src/typetheory ; bnfc -m -p Rocq --haskell-gadt Rocq.bnf ; make
 
 
-clean-typetheory:
-	cd src/typetheory && \
-	for dir in Agda Rocq Dedukti Lean; do \
-		rm -rf "$$dir"/*; \
-	done
-	rm src/typetheory/Makefile
-	rm src/typetheory/Makefile.bak
-
 clean-grammars:
 	rm grammars/*.gfo
 	rm grammars/extraction/*.gfo
 	rm src/Informath.hs
 	rm share/*.pgf
-
-clean-full:
-	make clean-typetheory
-	make clean-grammars
-	rm stack.yaml.lock
-	rm -rf .stack-work
 
 
 demo:
