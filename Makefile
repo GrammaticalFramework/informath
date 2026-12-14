@@ -9,7 +9,7 @@ neutral    := \033[0m
 # for binary_packages
 ARCH := macos-arm
 # ARCH := linux-x86
-VERSION := 0.4
+VERSION := 0.5
 
 GF_FILES := $(wildcard grammars/*.gf)
 
