@@ -27,6 +27,25 @@ False (see structures() below).
 import glob, json, os, re, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# the version of Lean that Export.lean is written for
+LEAN_VERSION = (4, 36)
+
+
+def too_old(lean, cwd, messages):
+    """What to say if Export.lean itself did not compile (its errors are in
+    the messages) and Lean is older than it is written for; else None."""
+    if not re.search(r'Export\.lean:\d+:\d+: error', messages):
+        return None
+    r = subprocess.run(lean + ['--version'], cwd=cwd, capture_output=True, text=True)
+    m = re.search(r'version (\d+)\.(\d+)[^\s,)]*', r.stdout)
+    if not m or (int(m.group(1)), int(m.group(2))) >= LEAN_VERSION:
+        return None
+    return ('Lean is too old: this is %s, and Informath\'s scripts/lean/Export.lean, which does not compile with it, '
+            'is written for Lean %d.%d.\n'
+            'Install a newer Lean with elan, and make it the default (elan default <toolchain>) or set\n'
+            'ELAN_TOOLCHAIN=<toolchain> when starting RunInformath, e.g. leanprover/lean4:v4.36.0-rc1.\n'
+            'For a file in a Lake project, the version is that of the project\'s lean-toolchain.'
+            % ((m.group(0),) + LEAN_VERSION))
 
 
 def lake_root(d):
@@ -324,13 +343,18 @@ def main():
         f.write(mapping)
         mfile = f.name
     try:
-        cmd = ['lean', '--run', os.path.join(HERE, 'Export.lean'), path, out, mfile]
         root = lake_root(os.path.dirname(path))
-        if root:
-            cmd = ['lake', 'env'] + cmd
-        r = subprocess.run(cmd, cwd=root or os.path.dirname(path))
+        lean = ['lake', 'env', 'lean'] if root else ['lean']
+        cwd = root or os.path.dirname(path)
+        r = subprocess.run(lean + ['--run', os.path.join(HERE, 'Export.lean'), path, out, mfile],
+                           cwd=cwd, capture_output=True, text=True)
     finally:
         os.remove(mfile)
+    old = too_old(lean, cwd, r.stdout + r.stderr) if r.returncode else None
+    if old:
+        sys.exit(old)
+    sys.stdout.write(r.stdout)
+    sys.stderr.write(r.stderr)
     if r.returncode == 0:
         dkf = os.path.join(out, os.path.basename(path)[:-5] + '.dk')
         if os.path.exists(dkf):

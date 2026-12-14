@@ -36,6 +36,7 @@ Standard/developer:
 - `cd` to it, run `make`. If this gives errors about missing tools (BNFC, GHC, GF), install them
 - make sure that the exectutable `RunInformath` is on your `PATH` 
 - set the environment variable `INFORMATH_ROOT` to point to the root directory of your clone of this repository
+- to read Agda, Lean or Rocq files (also in the server), see [what they need](#reading-agda-lean-and-rocq-files)
 
 
 ### Start informath
@@ -189,6 +190,21 @@ Building the system from source requires the following software:
 - [GHC](https://www.haskell.org/ghcup/) >= 9.6 (executable, with some common libraries)
 - [alex](https://www.haskell.org/alex/) (executable, tested with 3.5.4)
 - [happy](https://www.haskell.org/happy/) (executable)
+
+### Reading Agda, Lean and Rocq files
+
+`RunInformath -from-formalism=agda|lean|rocq` and Agda, Lean and Rocq input in `RunInformath -server` run the scripts in `scripts/` of the directory `INFORMATH_ROOT`. They need Python 3 (`python3`), and
+
+- for Agda: the program `agda-export`, built once in each clone of this repository; an installed `agda` is not enough. With GHC 9.6.7 and cabal, in `INFORMATH_ROOT`,
+  ```
+  $ cd scripts/agda && cabal build agda-export
+  ```
+  The first build on a machine also compiles the Agda library, which takes about 11 minutes.
+- for Lean: a `lean` that can compile `scripts/lean/Export.lean`, which is written for Lean 4.36 (4.18 is too old). With [elan](https://github.com/leanprover/elan), either make it the default, `elan default leanprover/lean4:v4.36.0-rc1`, or select it for Informath only:
+  ```
+  $ ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc1 RunInformath -server
+  ```
+- for Rocq: [Rocq](https://rocq-prover.org/) on your `PATH`
 
 
 ## Some test datasets
