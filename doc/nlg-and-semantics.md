@@ -230,6 +230,12 @@ aggregateHypos, on the list of hypotheses, in this order:
     VarsHypo xs (ExpKind (TermExp s))            ==>  LetDeclarationHypo (ElemDeclaration xs s)
     SuchThatHypo xs p (ExpKind (TermExp s))      ==>  LetDeclarationSuchThatHypo (ElemDeclaration xs s) p
 
+and, so that the equations of a definition by cases are formulas when both sides are
+symbolic (symbolicRules):
+
+    RewriteRule xs (TermExp a) (TermExp b)       ==>  TermsRewriteRule xs a b
+    NoVarRewriteRule (TermExp a) (TermExp b)     ==>  NoVarTermsRewriteRule a b
+
 ### 12''. bulletLists (with -bullet-lists, before letDeclared)
 
 Only where a list ends its sentence, and no lists inside lists. `hard ps`: four
@@ -352,6 +358,8 @@ Judgements and hypotheses:
                               ++ [PropClause (ProofProp q) | q a conjunct of p]
             params: VarsHypo ys (NounKind n) ↦ VarClause y set_Noun, PropClause (ProofProp (Noun1Prop n y))
                     VarsHypo ys k ↦ VarClause y (ElemKind k);  PropHypo q ↦ PropClause (ProofProp q)
+    TermsRewriteRule xs a b              ==>  RewriteRule xs (TermExp a) (TermExp b)
+    NoVarTermsRewriteRule a b            ==>  NoVarRewriteRule (TermExp a) (TermExp b)
     DefinedAdjJmt l hs e a p             ==>  DefPropJmt l hs (AdjProp a e) p
     ListHypo hs                          ==>  ListHypo (concatMap semHypo (map sem hs))
       where semHypo (AdjKindHypo xs a k)   = VarsHypo xs k, PropHypo (AdjProp a x1), ..., PropHypo (AdjProp a xn)
@@ -475,6 +483,7 @@ For each NLG rule, the semantics that undoes it, and whether
 | 10 negated | S5 `Not...Prop` |
 | 12 scoped `BothAndProp`, `EitherOrProp` | S5 |
 | 12' letDeclared | S5 `LetDeclarationHypo`, `LetFormulaSuchThatHypo` |
+| 12' symbolicRules | S5 `TermsRewriteRule`, `NoVarTermsRewriteRule` |
 | 13 `LetDeclarationHypo`, `PostQuantProp`, `ExistNoProp`, `OnlyIfProp`, `FormulaImpliesProp` of two formulas, `DisplayFormulaProp`, `times_Term`, `BothAnd...`, `EitherOr...` | S5 |
 | 16 `calledDefinition`, `necSuff`, `adjKinds` (one order) | S4 |
 

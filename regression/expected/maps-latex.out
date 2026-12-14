@@ -56,5 +56,5 @@ Definition. Let $X$ and $Y$ be sets. Let $f$ be a bijective map from $X$ to $Y$.
 
 InvInverse. Let $X$ and $Y$ be sets. Let $f$ be a bijective map from $X$ to $Y$. Then $\inv {f}{p}$ is an inverse of $f$.
 
-By cases: \begin{itemize} \item for $X$ and $x$, $\app {\id {X}}{x}$ is $x$. \item for $X$, $Y$, $Z$, $f$, $g$ and $x$, $\app {(\comp {g}{f})}{x}$ is $\app {g}{(\app {f}{x})}$. \end{itemize}
+By cases: \begin{itemize} \item for $X$ and $x$, $\app {\id {X}}{x}= x$. \item for $X$, $Y$, $Z$, $f$, $g$ and $x$, $\app {(\comp {g}{f})}{x}= \app {g}{(\app {f}{x})}$. \end{itemize}
 \end{document}

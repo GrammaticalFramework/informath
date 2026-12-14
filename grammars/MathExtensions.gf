@@ -30,6 +30,11 @@ fun
   ExtensionHyposJmt : Label -> [Hypo] -> Kind -> Kind -> Ident -> [ArgKind] -> Prop -> Jmt ;
       -- let R be a semiring. a module over R is an additive commutative monoid M with ... such that P
     
+-- the equations of a definition by cases when both sides are symbolic, as
+-- formulas: "for $n$, $(n + 1)! = (n + 1) \times n!$", rather than "... is ..."
+  TermsRewriteRule : [Ident] -> Term -> Term -> Rule ;
+  NoVarTermsRewriteRule : Term -> Term -> Rule ;
+
   VarsHypo : [Ident] -> Kind -> Hypo ;
   -- a noun of a class of sets as a kind, as NLG says "let G be a group" for a
   -- set G of which "G is a group" is assumed: read like NounKind, but its

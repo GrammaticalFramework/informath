@@ -24,6 +24,10 @@ lin
   
   DisplayFormulaProp formula = simpleProp (displayLatexS (mkSymb formula.s)) ;
 
+  TermsRewriteRule idents patt term =
+    mkUtt (Grammar.ExtAdvS (Syntax.mkAdv for_Prep idents.np) (equalTermsS patt term)) ;
+  NoVarTermsRewriteRule patt term = mkUtt (equalTermsS patt term) ;
+
   FormulaImpliesProp a b = simpleProp (mkS (mkCl (latexNP (mkSymb a.s)) imply_V2 (latexNP (mkSymb b.s)))) ;
 
   IdentsArgKind kind idents = {cn = mkCN kind.cn idents.np ; adv = kind.adv ; isPl = idents.isPl} ;
@@ -222,6 +226,8 @@ lin
 -}
 
 oper
+  equalTermsS : TermPrec -> TermPrec -> S = \a, b -> latexS (mkSymb (top a ++ "=" ++ top b)) ;
+
   itemsStr : Text -> Str = \items -> (embedText begin_itemize_str end_itemize_str items).s ;
   latexItemsS : Text -> S = \items -> symb (mkSymb (itemsStr items)) ;
   followedByItems : S -> Text -> S = \s, items -> postAdvS s (lin Adv {s = ":" ++ itemsStr items}) ;

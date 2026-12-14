@@ -162,6 +162,10 @@ sem env t = case t of
         GStructureJmt l (GListClause (concatMap (paramClauses env) hypos ++ cs)) k
       j -> j
 
+  -- the equations of a definition by cases as formulas
+  GTermsRewriteRule xs a b -> sem env (GRewriteRule xs (GTermExp a) (GTermExp b))
+  GNoVarTermsRewriteRule a b -> sem env (GNoVarRewriteRule (GTermExp a) (GTermExp b))
+
   GLetFormulaHypo formula -> case (sem env formula) of
     GElemFormula (GListTerm terms) term | length xs == length terms ->
       GVarsHypo (GListIdent xs) (GExpKind (GTermExp term))

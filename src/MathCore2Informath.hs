@@ -54,8 +54,8 @@ nlg env tree = case () of
    chosenVariants = case () of
      _ | isFlag "-more-variants" env ->
        concat [[ft], afts, iafts, viafts, cviafts, ncviafts, vncviafts, uservariants]
-     _ | isFlag "-typing" env -> map (typing (typeNounTable (symbolTable env)) . letDeclared . lists) ncviafts
-     _ -> map (letDeclared . lists) ncviafts
+     _ | isFlag "-typing" env -> map (typing (typeNounTable (symbolTable env)) . letDeclared . symbolicRules . lists) ncviafts
+     _ -> map (letDeclared . symbolicRules . lists) ncviafts
    -- -bullet-lists; not with labelled hypotheses, which the proof refers to
    lists :: GJmt -> GJmt
    lists = if isFlag "-bullet-lists" env && not labelled && not keepLabels then bulletLists else id
@@ -106,6 +106,14 @@ letDeclared t = case t of
     GSuchThatHypo (GListIdent xs) prop (GExpKind (GTermExp term)) ->
       [GLetDeclarationSuchThatHypo (GElemDeclaration (GListTerm [GIdentTerm x | x <- xs]) term) (letDeclared prop)]
     _ -> [letDeclared h]
+
+-- | The rules of a definition by cases as equations if both sides are symbolic:
+-- "for $n$, $(n + 1)! = (n + 1) \times n!$", not "$(n + 1)!$ is $(n + 1) \times n!$".
+symbolicRules :: Tree a -> Tree a
+symbolicRules t = case t of
+  GRewriteRule xs (GTermExp a) (GTermExp b) -> GTermsRewriteRule xs a b
+  GNoVarRewriteRule (GTermExp a) (GTermExp b) -> GNoVarTermsRewriteRule a b
+  _ -> composOp symbolicRules t
 
 -- | Propositions that would be hard to read with "and", "or" or a nested "if
 -- and only if" as bullet lists (-bullet-lists): the assumptions between two
