@@ -99,7 +99,7 @@ oper
   iff_Subj : Subj = Mk.mkSubj ("si et seulement" ++ si_Str) ;
   commaConj : Conj = Mk.mkConj "," ;
 
-  by_cases_Str = "par des cas" ;
+  by_cases_Str = "par des cas :" ;
   proof_Str = "démonstration" ;
   axiom_Str = "axiome" ;
   theorem_Str = "théorème" ;
