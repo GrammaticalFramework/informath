@@ -100,6 +100,8 @@ oper
   commaConj : Conj = Mk.mkConj "," ;
 
   by_cases_Str = "par des cas :" ;
+  cases_if_Str = "si" ;
+  cases_otherwise_Str = "sinon" ;
   proof_Str = "démonstration" ;
   axiom_Str = "axiome" ;
   theorem_Str = "théorème" ;

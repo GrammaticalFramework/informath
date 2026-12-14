@@ -162,6 +162,10 @@ sem env t = case t of
         GStructureJmt l (GListClause (concatMap (paramClauses env) hypos ++ cs)) k
       j -> j
 
+  -- several conditions in one brace: the first that holds
+  GCasesTerm (GListTermCase cases) other ->
+    sem env (foldr (\ (GValueTermCase a cond) b -> GIfElseTerm cond a b) other cases)
+
   -- the equations of a definition by cases as formulas
   GTermsRewriteRule xs a b -> sem env (GRewriteRule xs (GTermExp a) (GTermExp b))
   GNoVarTermsRewriteRule a b -> sem env (GNoVarRewriteRule (GTermExp a) (GTermExp b))

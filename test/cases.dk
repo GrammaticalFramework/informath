@@ -1,0 +1,12 @@
+(; the equations of a definition by cases, with = between terms ;)
+[] factorial 0 --> 1
+[n] factorial (plus n 1) --> times (plus n 1) (factorial n).
+
+(; terms by cases: one condition, a formula with connectives, several conditions in one brace, operands ;)
+gcd_rec : (m : Elem Nat) -> (n : Elem Nat) -> Proof (Eq (gcd m n) (ite (Eq m 0) n (gcd n m))).
+
+gcd_and : (m : Elem Nat) -> (n : Elem Nat) -> Proof (Eq (gcd m n) (ite (and (Lt m n) (Lt 0 n)) n (gcd n m))).
+
+gcd_nested : (m : Elem Nat) -> (n : Elem Nat) -> Proof (Eq (gcd m n) (ite (Eq m 0) n (ite (Eq n 0) m (ite (Lt m n) 1 (gcd m 2))))).
+
+sum_cases : (m : Elem Nat) -> (n : Elem Nat) -> Proof (Eq (plus (ite (Eq m 0) n m) (ite (Eq n 0) (factorial n) 3)) m).

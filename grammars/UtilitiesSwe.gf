@@ -78,6 +78,8 @@ oper
 
   basic_concept_Str = "grundbegrepp" ;
   by_cases_Str = "med fallanalys:" ;
+  cases_if_Str = "om" ;
+  cases_otherwise_Str = "annars" ;
   proof_Str = "bevis" ;
   axiom_Str = "axiom" ;
   theorem_Str = "teorem" ;

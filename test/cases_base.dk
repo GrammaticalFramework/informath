@@ -1,0 +1,2 @@
+(; if c then a else b, as Lean has it without its instances ;)
+ite : (c : Prop) -> (a : Elem Nat) -> (b : Elem Nat) -> Elem Nat.

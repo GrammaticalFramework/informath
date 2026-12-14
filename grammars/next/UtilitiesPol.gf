@@ -490,6 +490,8 @@ oper
 
   basic_concept_Str = "pojęcie podstawowe" ;
   by_cases_Str = "przez rozpatrzenie przypadków:" ;
+  cases_if_Str = "jeśli" ;
+  cases_otherwise_Str = "w" ++ "przeciwnym" ++ "razie" ;
   proof_Str = "dowód" ;
   axiom_Str = "aksjomat" ;
   theorem_Str = "twierdzenie" ;

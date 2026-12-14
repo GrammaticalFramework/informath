@@ -120,6 +120,8 @@ oper
 
   basic_concept_Str = "peruskäsite" ;
   by_cases_Str = "tapauksittain:" ;
+  cases_if_Str = "jos" ;
+  cases_otherwise_Str = "muuten" ;
   proof_Str = "todistus" ;
   axiom_Str = "aksiooma" ;
   theorem_Str = "lause" ;

@@ -387,6 +387,8 @@ term2dedukti term = case term of
   GAppFunctionTerm (GIdentFunction f) (GListTerm args) ->
     foldl EApp (EIdent (ident2ident f)) (map argument2dedukti args)
 
+  GIfElseTerm cond a b -> appIdent "IfElseTerm" (map argument2dedukti [cond, a, b])
+
   _ -> eUndefinedDebug term ---- TODO
 
 {-

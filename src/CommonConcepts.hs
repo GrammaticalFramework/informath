@@ -78,6 +78,11 @@ symbolicCatMap = M.fromList [
 symbolicCats :: S.Set SCat
 symbolicCats = S.fromList ("MACRO" : M.keys symbolicCatMap)
 
+-- | The categories of constants whose arguments are in a formula: the symbolic
+-- ones, and the functions of the grammar that make a term (ite : IfElseTerm)
+symbolicHead :: SCat -> Bool
+symbolicHead c = S.member c symbolicCats || c == "Term"
+
 verbalCats :: S.Set SCat
 verbalCats = S.fromList (M.keys verbalCatMap)
 

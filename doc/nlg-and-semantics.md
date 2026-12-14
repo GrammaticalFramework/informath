@@ -236,6 +236,10 @@ symbolic (symbolicRules):
     RewriteRule xs (TermExp a) (TermExp b)       ==>  TermsRewriteRule xs a b
     NoVarRewriteRule (TermExp a) (TermExp b)     ==>  NoVarTermsRewriteRule a b
 
+and nested terms by cases (`ite : IfElseTerm` in a symbol table) have one brace (flatCases):
+
+    IfElseTerm c1 a1 (... (IfElseTerm cn an b))  ==>  CasesTerm [ValueTermCase a1 c1, ..., ValueTermCase an cn] b   | n > 1
+
 ### 12''. bulletLists (with -bullet-lists, before letDeclared)
 
 Only where a list ends its sentence, and no lists inside lists. `hard ps`: four
@@ -360,6 +364,7 @@ Judgements and hypotheses:
                     VarsHypo ys k ↦ VarClause y (ElemKind k);  PropHypo q ↦ PropClause (ProofProp q)
     TermsRewriteRule xs a b              ==>  RewriteRule xs (TermExp a) (TermExp b)
     NoVarTermsRewriteRule a b            ==>  NoVarRewriteRule (TermExp a) (TermExp b)
+    CasesTerm [ValueTermCase a1 c1, ...] b  ==>  IfElseTerm c1 a1 (... b)
     DefinedAdjJmt l hs e a p             ==>  DefPropJmt l hs (AdjProp a e) p
     ListHypo hs                          ==>  ListHypo (concatMap semHypo (map sem hs))
       where semHypo (AdjKindHypo xs a k)   = VarsHypo xs k, PropHypo (AdjProp a x1), ..., PropHypo (AdjProp a xn)
@@ -484,6 +489,7 @@ For each NLG rule, the semantics that undoes it, and whether
 | 12 scoped `BothAndProp`, `EitherOrProp` | S5 |
 | 12' letDeclared | S5 `LetDeclarationHypo`, `LetFormulaSuchThatHypo` |
 | 12' symbolicRules | S5 `TermsRewriteRule`, `NoVarTermsRewriteRule` |
+| 12' flatCases | S5 `CasesTerm` |
 | 13 `LetDeclarationHypo`, `PostQuantProp`, `ExistNoProp`, `OnlyIfProp`, `FormulaImpliesProp` of two formulas, `DisplayFormulaProp`, `times_Term`, `BothAnd...`, `EitherOr...` | S5 |
 | 16 `calledDefinition`, `necSuff`, `adjKinds` (one order) | S4 |
 

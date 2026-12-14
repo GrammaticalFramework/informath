@@ -10,6 +10,7 @@ open
   Extend,
   Utilities,
   Formal,
+  CasesLayout,
   Prelude
 in {
 
@@ -18,6 +19,7 @@ lincat
   Pred = VP ;
   Quant = NP ;
   PropItem, [PropItem] = Text ;
+  TermCase, [TermCase] = {s : Str} ;
 
 lin
   FormulaProp formula = simpleProp (latexS (mkSymb formula.s)) ;
@@ -79,6 +81,13 @@ lin
   ComprehensionTextTerm a x f =
     tconstant ("\\{" ++ x ++ "\\in" ++ top a ++
                 "\\mid" ++ "\\text{" ++ (mkUtt (topProp f)).s ++ "}" ++ "\\}") ;
+
+  IfElseTerm cond value other =
+    bracedCases (caseRow cases_if_Str value cond) (top other) cases_otherwise_Str ;
+  CasesTerm cases other = bracedCases cases.s (top other) cases_otherwise_Str ;
+  ValueTermCase value cond = {s = caseRow cases_if_Str value cond} ;
+  BaseTermCase a b = {s = a.s ++ b.s} ;
+  ConsTermCase a as = {s = a.s ++ as.s} ;
 
   AndProp props = simpleProp (mkS and_Conj props) ;
   OrProp props = simpleProp (mkS or_Conj props) ;

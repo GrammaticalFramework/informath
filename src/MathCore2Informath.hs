@@ -54,8 +54,8 @@ nlg env tree = case () of
    chosenVariants = case () of
      _ | isFlag "-more-variants" env ->
        concat [[ft], afts, iafts, viafts, cviafts, ncviafts, vncviafts, uservariants]
-     _ | isFlag "-typing" env -> map (typing (typeNounTable (symbolTable env)) . letDeclared . symbolicRules . lists) ncviafts
-     _ -> map (letDeclared . symbolicRules . lists) ncviafts
+     _ | isFlag "-typing" env -> map (typing (typeNounTable (symbolTable env)) . letDeclared . symbolicRules . flatCases . lists) ncviafts
+     _ -> map (letDeclared . symbolicRules . flatCases . lists) ncviafts
    -- -bullet-lists; not with labelled hypotheses, which the proof refers to
    lists :: GJmt -> GJmt
    lists = if isFlag "-bullet-lists" env && not labelled && not keepLabels then bulletLists else id
@@ -114,6 +114,20 @@ symbolicRules t = case t of
   GRewriteRule xs (GTermExp a) (GTermExp b) -> GTermsRewriteRule xs a b
   GNoVarRewriteRule (GTermExp a) (GTermExp b) -> GNoVarTermsRewriteRule a b
   _ -> composOp symbolicRules t
+
+-- | A term by cases whose last value is again by cases has them all in one brace.
+flatCases :: Tree a -> Tree a
+flatCases t = case t of
+  GIfElseTerm _ _ _ -> case cases t of
+    ([(cond, a)], b) -> GIfElseTerm (flatCases cond) (flatCases a) (flatCases b)
+    (cs, b) -> GCasesTerm (GListTermCase [GValueTermCase (flatCases a) (flatCases cond) | (cond, a) <- cs]) (flatCases b)
+  _ -> composOp flatCases t
+ where
+  cases :: GTerm -> ([(GTerm, GTerm)], GTerm)
+  cases u = case u of
+    GIfElseTerm cond a b -> let (cs, c) = cases b in ((cond, a) : cs, c)
+    GParenthTerm v@(GIfElseTerm _ _ _) -> cases v
+    _ -> ([], u)
 
 -- | Propositions that would be hard to read with "and", "or" or a nested "if
 -- and only if" as bullet lists (-bullet-lists): the assumptions between two

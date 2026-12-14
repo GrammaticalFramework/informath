@@ -404,6 +404,7 @@ exp2exp exp = case specialDedukti2Informath callBacks exp of
   Just (expr, "Exp") -> fg expr
   Just (expr, "Kind") -> GKindExp (fg expr)
   Just (expr, "Prop") -> GPropExp (fg expr)
+  Just (expr, "Term") -> GTermExp (fg expr)
   _ -> case exp of
     EIdent ident@(QIdent s) -> case lookupConstant s of  ---- TODO: more high level 
       Just ("Name", c) -> GNameExp (fgTree c)

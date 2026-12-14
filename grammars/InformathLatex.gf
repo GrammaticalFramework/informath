@@ -6,7 +6,7 @@
 concrete InformathLatex of Informath =
   MathCoreLatex,
   SymbolicConstantsLatex
-  ** open Formal, Prelude in {
+  ** open Formal, CasesLayout, Prelude in {
 
 lincat
   Predicate = Str ;
@@ -18,6 +18,8 @@ lin
   -- (Dedukti2MathCore makes it of Mizar's predicate formula)
   IdentPredicate id = id ;
   AppPredicateFormula P xs = tconstant (P ++ "(" ++ xs.s ++ ")") ;
+
+  IfElseTerm cond value other = bracedCases (caseRow "if" value cond) (top other) "otherwise" ;
 
   IdentsArgKind kind idents =
     {q = "\\forall" ++ idents ++ "\\in" ++ top kind ++ "." ; d = kind} ;

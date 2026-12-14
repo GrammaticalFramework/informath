@@ -359,6 +359,8 @@ oper
 
   basic_concept_Str : Str ;
   by_cases_Str : Str ;
+  cases_if_Str : Str ;         -- in a term by cases: n if m = 0
+  cases_otherwise_Str : Str ;
   proof_Str : Str ;
   axiom_Str : Str ;
   theorem_Str : Str ;

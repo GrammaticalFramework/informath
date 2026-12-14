@@ -77,6 +77,8 @@ oper
 
   basic_concept_Str = "basic concept" ;
   by_cases_Str = "by cases:" ;
+  cases_if_Str = "if" ;
+  cases_otherwise_Str = "otherwise" ;
   proof_Str = "proof" ;
   axiom_Str = "axiom" ;
   theorem_Str = "theorem" ;

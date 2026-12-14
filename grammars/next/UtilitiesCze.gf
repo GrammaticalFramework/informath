@@ -105,6 +105,8 @@ oper
 
   basic_concept_Str = "základní pojem" ;
   by_cases_Str = "rozborem případů:" ;
+  cases_if_Str = "pokud" ;
+  cases_otherwise_Str = "jinak" ;
   proof_Str = "důkaz" ;
   axiom_Str = "axiom" ;
   theorem_Str = "věta" ;

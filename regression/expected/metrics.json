@@ -36,6 +36,16 @@
   "undefined": 0,
   "seconds": 0.1
  },
+ "cases": {
+  "lines": 5,
+  "undefined": 0,
+  "seconds": 0.1
+ },
+ "cases-nlg": {
+  "lines": 17,
+  "undefined": 0,
+  "seconds": 0.1
+ },
  "dk-gflean": {
   "lines": 7,
   "undefined": 0,

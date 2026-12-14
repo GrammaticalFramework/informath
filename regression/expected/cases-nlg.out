@@ -1,0 +1,27 @@
+# The semantics of NLG: an empirical check
+
+20 MathCore trees, 117 variants checked.
+
+Same hypotheses: equivalent, with the hypotheses of t in number and order.
+
+| stage | variants | exact | same hypotheses | equivalent | lost |
+|---|---:|---:|---:|---:|---:|
+| flatten (passes 1-5) | 20 | 20 | 0 | 0 | 0 |
+| variations | 81 | 25 | 0 | 56 | 0 |
+| letDeclared (default output) | 16 | 16 | 0 | 0 | 0 |
+| **all** | 117 | 61 | 0 | 56 | 0 |
+
+## Where the lost ones differ
+
+The smallest subtrees in which the normalized t and the normalized semantics of t' differ,
+by their head functions (t's first), with the number of variants and an example.
+
+| t | semantics of t' | variants | stages | example |
+|---|---|---:|---|---|
+
+## Examples of lost variants
+
+
+## Examples of the default output with other hypotheses
+
+Equivalent, but the hypotheses of the semantics differ from those of t in number or order.

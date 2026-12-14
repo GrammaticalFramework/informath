@@ -200,6 +200,14 @@ dict(name='binder-formula', tier='dev',
      cmd='{RUN} -base=test/binder_formula_base.dk -add-symboltables=test/binder_formula.dkgf '
          'test/binder_formula.dk'),
 
+dict(name='cases', tier='dev',
+     what='definitions by cases with = between terms; terms by cases with a brace (ite : IfElseTerm), nested ones flattened',
+     cmd='{RUN} -base=test/cases_base.dk -add-symboltables=test/cases.dkgf test/cases.dk'),
+
+dict(name='cases-nlg', tier='check',
+     what='the semantics of the readings by cases gives back the statements',
+     cmd='{RUN} -base=test/cases_base.dk -add-symboltables=test/cases.dkgf -check-nlg-semantics test/cases.dk'),
+
 dict(name='prop-binder', tier='dev',
      what='constants binding a variable in a proposition (BinderProp, ArgBinderProp): the body is a proposition',
      cmd='{RUN} -base=test/prop_binder_base.dk -add-symboltables=test/prop_binder.dkgf '

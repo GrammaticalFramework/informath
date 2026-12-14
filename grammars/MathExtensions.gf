@@ -6,6 +6,8 @@ abstract MathExtensions =
 cat
   [Adj] {2} ;
   Pred ;
+  TermCase ;        -- a value and its condition in a term by cases
+  [TermCase] {2} ;
   PropItem ;        -- a proposition as an item of a bullet list
   [PropItem] {2} ;
 ----  [Pred] {2} ;
@@ -58,6 +60,14 @@ fun
 -- comprehension with verbal condition
 
   ComprehensionTextTerm : Term -> Ident -> Prop -> Term ;
+
+-- a term by cases, with a left brace: a condition (a formula: FormulaTerm), the
+-- value if it holds and the value otherwise. A symbol table can give it to a
+-- constant: ite : IfElseTerm
+  IfElseTerm : Term -> Term -> Term -> Term ;
+-- with more conditions, the first that holds (NLG, from nested IfElseTerm)
+  CasesTerm : [TermCase] -> Term -> Term ;
+  ValueTermCase : Term -> Term -> TermCase ;  -- the value, the condition
 
 -- to remove parentheses around complex propositions and introduce lists
   AndProp : [Prop] -> Prop ;

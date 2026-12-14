@@ -81,6 +81,8 @@ oper
 
   basic_concept_Str = "Grundbegriff" ;
   by_cases_Str = "per Fallanalyse:" ;
+  cases_if_Str = "falls" ;
+  cases_otherwise_Str = "sonst" ;
   proof_Str = "Beweis" ;
   axiom_Str = "Axiom" ;
   theorem_Str = "Theorem" ;

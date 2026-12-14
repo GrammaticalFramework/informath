@@ -7,7 +7,7 @@ import BuildConstantTable
 import Dedukti.AbsDedukti
 import DeduktiOperations
 import DeduktiTheoryAPI
-import CommonConcepts (lookupConstant, symbolicCats, verbalCats, mainCats)
+import CommonConcepts (lookupConstant, symbolicHead, verbalCats, mainCats)
 import Environment
 
 import PGF hiding (Hypo)
@@ -324,7 +324,7 @@ annotateDkIdentsFb fallback env =
   prune ai bounds (QIdent f) a
     | force_symbolic || symbolic_latex = us
     | otherwise = case lookupConstant f of
-        Just (cat, _) | S.member cat symbolicCats ->
+        Just (cat, _) | symbolicHead cat ->
           case filter ((== 0) . snd) (runWriterT us) of
             [] | fallback -> WriterT (filter ((== 0) . snd) (runWriterT (annotV rawId bounds a)))
             vs -> WriterT vs
@@ -403,7 +403,7 @@ annotateDkIdentsFb fallback env =
   badSymb t = case t of
     EApp _ _ -> case splitApp t of
       (EIdent (QIdent c), ts) -> case lookupConstant c of
-        Just (cat, _) | S.member cat symbolicCats ->
+        Just (cat, _) | symbolicHead cat ->
           not (null
            [u | u <- ts, not (null [k | QIdent k <- identsInTree u,
             Just (kat, _) <- [lookupConstant k], S.member kat verbalCats])])
@@ -432,7 +432,7 @@ annotateDkIdentsFb fallback env =
   badSymbolics t = case t of
     EApp _ _ -> case splitApp t of
       (EIdent (QIdent c), ts) -> case lookupConstant c of
-        Just (cat, _) | S.member cat symbolicCats ->
+        Just (cat, _) | symbolicHead cat ->
           [u | u <- ts, not (null [k | QIdent k <- identsInTree u,
             Just (kat, _) <- [lookupConstant k], S.member kat verbalCats])]
         _  -> concatMap badSymbolics ts
