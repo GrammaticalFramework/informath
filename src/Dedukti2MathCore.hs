@@ -469,7 +469,8 @@ exp2term exp = case specialDedukti2Informath callBacks exp of
     _ -> error ("not yet exp2term: " ++ printTree exp)
 
 -- | A proposition built with the connectives and quantifiers, as a formula,
--- if its atoms are formulas too (In_ x A, Eqt Obj x y, a predicate applied);
+-- if its atoms are formulas too (In_ x A, Eqt Obj x y, a predicate applied),
+-- or a comparison;
 -- a quantifier keeps its set, which bareQuantifiers drops if it is implicit
 exp2formulaM :: Exp -> Maybe GFormula
 exp2formulaM exp = case splitApp exp of
@@ -481,6 +482,8 @@ exp2formulaM exp = case splitApp exp of
     ("not", [a]) -> GNotFormula <$> sub a
     ("forall", [k, EAbs b body]) -> GAllInFormula (bind2coreIdent b) (exp2term k) <$> sub body
     ("exists", [k, EAbs b body]) -> GExistInFormula (bind2coreIdent b) (exp2term k) <$> sub body
+    -- a comparison alone, as the condition of "if m = 0 then ... else ..."
+    (_, [_, _]) | Just ("Compar", _) <- lookupConstant c -> Just (funListFormula (QIdent c) args)
     _ -> Nothing
   _ -> Nothing
  where

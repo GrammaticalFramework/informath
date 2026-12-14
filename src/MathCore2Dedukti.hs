@@ -214,15 +214,23 @@ formula2dedukti formula = case formula of
     foldl EApp (EIdent (QIdent compar)) (map term2dedukti [term1, term2])
   ---- modulo_Formula : Term -> Term -> Term -> Formula
   GMacroFormula ident -> foldl EApp (EIdent (macro2ident ident)) []
-  GApp1MacroFormula ident term -> foldl EApp (EIdent (macro2ident ident)) (map term2dedukti [term])
-  GApp2MacroFormula ident x y -> foldl EApp (EIdent (macro2ident ident)) (map term2dedukti [x, y])
-  GApp3MacroFormula ident x y z -> foldl EApp (EIdent (macro2ident ident)) (map term2dedukti [x, y, z])
-  GApp4MacroFormula ident x y z u -> foldl EApp (EIdent (macro2ident ident)) (map term2dedukti [x, y, z, u])
-  GApp5MacroFormula ident a b c d e -> foldl EApp (EIdent (macro2ident ident)) (map term2dedukti [a, b, c, d, e])
-  GAppMacroFormula ident xs -> foldl EApp (EIdent (macro2ident ident)) (map term2dedukti (macroArgList xs))
+  GApp1MacroFormula ident term -> foldl EApp (EIdent (macro2ident ident)) (map argument2dedukti [term])
+  GApp2MacroFormula ident x y -> foldl EApp (EIdent (macro2ident ident)) (map argument2dedukti [x, y])
+  GApp3MacroFormula ident x y z -> foldl EApp (EIdent (macro2ident ident)) (map argument2dedukti [x, y, z])
+  GApp4MacroFormula ident x y z u -> foldl EApp (EIdent (macro2ident ident)) (map argument2dedukti [x, y, z, u])
+  GApp5MacroFormula ident a b c d e -> foldl EApp (EIdent (macro2ident ident)) (map argument2dedukti [a, b, c, d, e])
+  GAppMacroFormula ident xs -> foldl EApp (EIdent (macro2ident ident)) (map argument2dedukti (macroArgList xs))
   -- R(x, y), a predicate applied to its arguments
   GAppPredicateFormula (GIdentPredicate r) (GListTerm args) ->
-    foldl EApp (EIdent (ident2ident r)) (map term2dedukti args)
+    foldl EApp (EIdent (ident2ident r)) (map argument2dedukti args)
+  -- the connectives and quantifiers, as the propositions that they are
+  GNotFormula a -> prop2dedukti (GCoreNotProp (GFormulaProp a))
+  GAndFormula a b -> prop2dedukti (GCoreAndProp (GFormulaProp a) (GFormulaProp b))
+  GOrFormula a b -> prop2dedukti (GCoreOrProp (GFormulaProp a) (GFormulaProp b))
+  GIfFormula a b -> prop2dedukti (GCoreIfProp (GFormulaProp a) (GFormulaProp b))
+  GIffFormula a b -> prop2dedukti (GCoreIffProp (GFormulaProp a) (GFormulaProp b))
+  GAllInFormula x a b -> prop2dedukti (GCoreAllProp (GExpKind (GTermExp a)) x (GFormulaProp b))
+  GExistInFormula x a b -> prop2dedukti (GCoreExistProp (GExpKind (GTermExp a)) x (GFormulaProp b))
   _ -> eUndefinedDebug formula ----
 
 hypo2dedukti :: GHypo -> [Hypo]
@@ -336,6 +344,14 @@ exp2dedukti exp = case exp of
   
   _ -> eUndefinedDebug exp ---- TODO
 
+-- | An argument of a macro or of a function or predicate applied, which can be a
+-- proposition: "if m = 0 then ...". A side of a comparison or an operand cannot:
+-- A \subseteq B \subseteq A, parsed as A \subseteq (B \subseteq A), stays undefined.
+argument2dedukti :: GTerm -> Exp
+argument2dedukti term = case term of
+  GFormulaTerm formula -> formula2dedukti formula
+  _ -> term2dedukti term
+
 term2dedukti :: GTerm -> Exp
 term2dedukti term = case term of
   GConstTerm (LexConst name) ->
@@ -347,14 +363,14 @@ term2dedukti term = case term of
   GNumberTerm (GInt n) -> int2exp n
   GIdentTerm ident -> EIdent (ident2ident ident)
   GMacroTerm macro -> foldl EApp (EIdent (macro2ident macro)) []
-  GApp1MacroTerm macro term -> foldl EApp (EIdent (macro2ident macro)) (map term2dedukti [term])
-  GApp2MacroTerm macro x y -> foldl EApp (EIdent (macro2ident macro)) (map term2dedukti [x, y])
-  GApp3MacroTerm macro x y z -> foldl EApp (EIdent (macro2ident macro)) (map term2dedukti [x, y, z])
-  GApp4MacroTerm macro a b c d -> foldl EApp (EIdent (macro2ident macro)) (map term2dedukti [a, b, c, d])
-  GApp5MacroTerm macro a b c d e -> foldl EApp (EIdent (macro2ident macro)) (map term2dedukti [a, b, c, d, e])
+  GApp1MacroTerm macro term -> foldl EApp (EIdent (macro2ident macro)) (map argument2dedukti [term])
+  GApp2MacroTerm macro x y -> foldl EApp (EIdent (macro2ident macro)) (map argument2dedukti [x, y])
+  GApp3MacroTerm macro x y z -> foldl EApp (EIdent (macro2ident macro)) (map argument2dedukti [x, y, z])
+  GApp4MacroTerm macro a b c d -> foldl EApp (EIdent (macro2ident macro)) (map argument2dedukti [a, b, c, d])
+  GApp5MacroTerm macro a b c d e -> foldl EApp (EIdent (macro2ident macro)) (map argument2dedukti [a, b, c, d, e])
   -- \\mathrm{c}, parsed as a macro applied to c: the constant c
   GAppMacroTerm (GStringMacro (GString "\\mathrm")) (GOneMacroArg (GIdentTerm c)) -> EIdent (ident2ident c)
-  GAppMacroTerm macro xs -> foldl EApp (EIdent (macro2ident macro)) (map term2dedukti (macroArgList xs))
+  GAppMacroTerm macro xs -> foldl EApp (EIdent (macro2ident macro)) (map argument2dedukti (macroArgList xs))
   GComprehensionTerm kterm x pterm ->
     foldl EApp (EIdent identSuchThat) [ 
       (term2dedukti kterm),
@@ -369,7 +385,7 @@ term2dedukti term = case term of
   GFunTypeTerm arg val -> EFun (HExp (term2dedukti arg)) (term2dedukti val)
   -- f(x, y), a function applied to its arguments
   GAppFunctionTerm (GIdentFunction f) (GListTerm args) ->
-    foldl EApp (EIdent (ident2ident f)) (map term2dedukti args)
+    foldl EApp (EIdent (ident2ident f)) (map argument2dedukti args)
 
   _ -> eUndefinedDebug term ---- TODO
 
