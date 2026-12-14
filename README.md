@@ -18,7 +18,7 @@
 
 17 November 2026: conversions between Dedukti and Agda, Lean and Rocq, in both directions: `-to-formalism=agda|lean|rocq` now translates rewrite rules and structures, and `RunInformath -from-formalism=agda|lean|rocq <file>` informalizes source files directly, proofs included. See [the usage](#formalisms-to-dedukti) and [scripts/agda](./scripts/agda/README.md), [scripts/lean](./scripts/lean/README.md), [scripts/rocq](./scripts/rocq/README.md).
 
-23 October 2026: informalization of Lean Mathlib: [Examples](https://aarneranta.github.io/mathlib-informath/mathlib-informath.html), [Code](https://github.com/aarneranta/mathlib-informath)
+23 October 2026: informalization of Lean Mathlib: [Examples](https://grammaticalframework.github.io/mathlib-informath/mathlib-informath.html), [Code](https://github.com/GrammaticalFramework/mathlib-informath)
 
 23 October 2026: repeatable autoformalization experiments with Claude code: see [instructions](./autoformalize)
 
