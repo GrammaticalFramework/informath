@@ -4,6 +4,8 @@ concrete UserExtensionsGer of UserExtensions =
   HottWordsGer,
   GodementWordsGer,
   ProofUnitsGer,
+  GodementSyntaxGer,
+  MizarGer,
   GodementExamplesGer,
   MathlibGer
   ;

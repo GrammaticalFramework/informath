@@ -4,6 +4,8 @@ concrete UserExtensionsSwe of UserExtensions =
   HottWordsSwe,
   GodementWordsSwe,
   ProofUnitsSwe,
+  GodementSyntaxSwe,
+  MizarSwe,
   GodementExamplesSwe,
   MathlibSwe
   ;
