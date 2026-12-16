@@ -1,6 +1,7 @@
 concrete MathlibGer of Mathlib = CategoriesGer **
 
 open
+  (I=IrregGer),
   UtilitiesGer, SyntaxGer, ParadigmsGer, Prelude
 
 in {
@@ -700,5 +701,31 @@ lin pretransitively_Adverb = ParadigmsGer.mkAdv "prätransitiv" ;
 lin Ore_ProperName = strPN "Ore" ;
 lin Turing_ProperName = strPN "Turing" ;
 lin Young_ProperName = strPN "Young" ;
+
+
+-- written by Claude for the Mathlib informalization (16-17 Dec 2026), to be reviewed:
+-- the words of the English entries of mathlib-informath that had no German
+lin shrink_Noun = mkNoun (mkN "Verkleinerung" "Verkleinerungen" feminine) ;
+lin chosen_Noun = mkNoun (mkN "Auswahl" "Auswahlen" feminine) ;
+lin walking_Noun = mkNoun (mkN "Walking" "Walkings" neuter) ;
+lin archimedean_Noun = mkNoun (mkN "Archimedizität" "Archimedizitäten" feminine) ;
+lin terminal_Noun = mkNoun (mkA "terminal") (mkN "Objekt" "Objekte" neuter) ;
+lin external_Noun = mkNoun (mkN "Äußere" "Äußeren" neuter) ;
+lin nondegenerate_Noun = mkNoun (mkN "Nichtausgeartetheit" "Nichtausgeartetheiten" feminine) ;
+lin oplax_Noun = mkNoun (mkN "Oplax-Funktor" "Oplax-Funktoren" masculine) ;
+lin cofinite_Noun = mkNoun (mkA "kofinit") (mkN "Filter" "Filter" masculine) ;
+lin nonarchimedean_Noun = mkNoun (mkA "nichtarchimedisch") (mkN "Bewertung" "Bewertungen" feminine) ;
+lin antitone_Noun = mkNoun (mkA "antiton") (mkN "Funktion" "Funktionen" feminine) ;
+lin cocompact_Noun = mkNoun (mkA "kokompakt") (mkN "Filter" "Filter" masculine) ;
+lin anodyne_Noun = mkNoun (mkA "anodyn") (mkN "Abbildung" "Abbildungen" feminine) ;
+lin equipartite_Noun = mkNoun (mkN "Äquipartition" "Äquipartitionen" feminine) ;
+lin subnormal_Noun = mkNoun (mkA "subnormal") (mkN "Untergruppe" "Untergruppen" feminine) ;
+lin prelax_Noun = mkNoun (mkA "prälax") (mkN "Funktor" "Funktoren" masculine) ;
+lin protoset_Noun = mkNoun (mkN "Proto" (mkN "Menge" "Mengen" feminine)) ;
+lin cofree_Noun = mkNoun (mkA "kofrei") (mkN "Objekt" "Objekte" neuter) ;
+lin paracompact_Noun = mkNoun (mkA "parakompakt") (mkN "Raum" "Räume" masculine) ;
+lin costar_Adj = mkAdj (mkA "kostern") ;
+lin penultimate_Noun = mkNoun (mkN "Vorletzte" "Vorletzten" neuter) ;
+lin selfadjoint_Noun = mkNoun (mkA "selbstadjungiert") (mkN "Operator" "Operatoren" masculine) ;
 
 }

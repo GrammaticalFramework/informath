@@ -11,8 +11,8 @@ Prop100. Sei $a , b , c \in \Integer$ derart, dass $a + b + c = 0$. Dann $a \tim
 Prop110. Sei $a , c \in \Integer$ derart, dass sowohl $a$ als auch $c$ ungerade ist. Dann für alle ganzen Zahlen $b$, ist $a \times b + b \times c$ gerade.
 Prop120. Sei $a , b \in \Integer$. Dann ist $a \times b$ gerade, genau dann, wenn $a$ oder $b$ gerade ist.
 Prop130. Sei $x , y \in \Integer$. Dann wenn $x \times y$ ungerade ist, dann ist sowohl $x$ als auch $y$ ungerade.
-
-
+Definition. Sei $x , y \in \Integer$. Dann haben $x$ und $y$ die gleiche Parität, wenn sowohl $x$ gerade ist als auch $y$ gerade ist oder sowohl $x$ ungerade ist als auch $y$ ungerade ist.
+Prop140. Sei $x , y \in \Integer$. Dann haben $x$ und $y$ die gleiche Parität, genau dann, wenn $x + y$ gerade ist.
 Prop150. Sei $n \in \Natural$. Dann ist $n ^ {3}- n$ gerade.
-
+Prop160. Sei $a , b \in \Integer$. Dann wenn $a + b$ und $a \times b$ die gleiche Parität haben, dann ist sowohl $a$ als auch $b$ gerade.
 Prop170. Für alle natürlichen Zahlen $x$, ist $x$ nicht gerade und ungerade.
