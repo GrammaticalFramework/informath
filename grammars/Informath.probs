@@ -1,2 +1,7 @@
 TVar 0.00001
 stringVar 0.00001
+FormulaProp 0.5
+TermExp 0.5
+IdentTerm 0.5
+ElemDeclaration 0.5
+LetDeclarationHypo 0.3

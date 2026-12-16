@@ -44,41 +44,41 @@ AssocUnion. Let $A$, $B$ and $C$ be sets. Then $(A \cup B)\cup C = A \cup (B \cu
 
 AssocUnion. Let $A$, $B$ and $C$ be sets. Then $(A \cup B)\cup C$ is equal to $A \cup (B \cup C)$.
 
-AssocUnion. Let $A$, $B$ and $C$ be sets. Then $(A \cup B)\cup C$ is equal to the union of $A$ and $B \cup C$.
-
-AssocUnion. Let $A$, $B$ and $C$ be sets. Then the union of $A \cup B$ and $C$ is equal to $A \cup (B \cup C)$.
-
 AssocUnion. Let $A$, $B$ and $C$ be sets. Then $(A \cup B)\cup C$ is equal to the union of $A$, $B$ and $C$.
 
 AssocUnion. Let $A$, $B$ and $C$ be sets. Then the union of $A$, $B$ and $C$ is equal to $A \cup (B \cup C)$.
 
-AssocUnion. Let $A$, $B$ and $C$ be sets. Then the union of $A \cup B$ and $C$ is equal to the union of $A$ and $B \cup C$.
+AssocUnion. Let $A$, $B$ and $C$ be sets. Then $(A \cup B)\cup C$ is equal to the union of $A$ and $B \cup C$.
+
+AssocUnion. Let $A$, $B$ and $C$ be sets. Then the union of $A \cup B$ and $C$ is equal to $A \cup (B \cup C)$.
+
+AssocUnion. Let $A$, $B$ and $C$ be sets. Then the union of $A$, $B$ and $C$ is equal to the union of $A$, $B$ and $C$.
 
 AssocUnion. Let $A$, $B$ and $C$ be sets. Then the union of $A \cup B$ and $C$ is equal to the union of $A$, $B$ and $C$.
 
 AssocUnion. Let $A$, $B$ and $C$ be sets. Then the union of $A$, $B$ and $C$ is equal to the union of $A$ and $B \cup C$.
 
-AssocUnion. Let $A$, $B$ and $C$ be sets. Then the union of $A$, $B$ and $C$ is equal to the union of $A$, $B$ and $C$.
+AssocUnion. Let $A$, $B$ and $C$ be sets. Then the union of $A \cup B$ and $C$ is equal to the union of $A$ and $B \cup C$.
 
 AssocIntersection. Let $A$, $B$ and $C$ be sets. Then $(A \cap B)\cap C = A \cap (B \cap C)$.
 
 AssocIntersection. Let $A$, $B$ and $C$ be sets. Then $(A \cap B)\cap C$ is equal to $A \cap (B \cap C)$.
 
-AssocIntersection. Let $A$, $B$ and $C$ be sets. Then $(A \cap B)\cap C$ is equal to the intersection of $A$ and $B \cap C$.
-
-AssocIntersection. Let $A$, $B$ and $C$ be sets. Then the intersection of $A \cap B$ and $C$ is equal to $A \cap (B \cap C)$.
-
 AssocIntersection. Let $A$, $B$ and $C$ be sets. Then $(A \cap B)\cap C$ is equal to the intersection of $A$, $B$ and $C$.
 
 AssocIntersection. Let $A$, $B$ and $C$ be sets. Then the intersection of $A$, $B$ and $C$ is equal to $A \cap (B \cap C)$.
 
-AssocIntersection. Let $A$, $B$ and $C$ be sets. Then the intersection of $A \cap B$ and $C$ is equal to the intersection of $A$ and $B \cap C$.
+AssocIntersection. Let $A$, $B$ and $C$ be sets. Then $(A \cap B)\cap C$ is equal to the intersection of $A$ and $B \cap C$.
+
+AssocIntersection. Let $A$, $B$ and $C$ be sets. Then the intersection of $A \cap B$ and $C$ is equal to $A \cap (B \cap C)$.
+
+AssocIntersection. Let $A$, $B$ and $C$ be sets. Then the intersection of $A$, $B$ and $C$ is equal to the intersection of $A$, $B$ and $C$.
 
 AssocIntersection. Let $A$, $B$ and $C$ be sets. Then the intersection of $A \cap B$ and $C$ is equal to the intersection of $A$, $B$ and $C$.
 
 AssocIntersection. Let $A$, $B$ and $C$ be sets. Then the intersection of $A$, $B$ and $C$ is equal to the intersection of $A$ and $B \cap C$.
 
-AssocIntersection. Let $A$, $B$ and $C$ be sets. Then the intersection of $A$, $B$ and $C$ is equal to the intersection of $A$, $B$ and $C$.
+AssocIntersection. Let $A$, $B$ and $C$ be sets. Then the intersection of $A \cap B$ and $C$ is equal to the intersection of $A$ and $B \cap C$.
 
 DistrUnion. Let $A$, $B$ and $C$ be sets. Then $A \cup (B \cap C)= (A \cup B)\cap (A \cup C)$.
 
@@ -340,11 +340,11 @@ ComplEmpty. ${\emptyset }^{\complement} = \mathbb{ U}$.
 
 ComplEmpty. ${\emptyset }^{\complement}$ is equal to $\mathbb{ U}$.
 
-ComplEmpty. The complement of the empty set is equal to $\mathbb{ U}$.
-
 ComplEmpty. The complement of $\emptyset$ is equal to $\mathbb{ U}$.
 
 ComplEmpty. ${\emptyset }^{\complement}$ is equal to the universal set.
+
+ComplEmpty. The complement of the empty set is equal to $\mathbb{ U}$.
 
 ComplEmpty. The complement of the empty set is equal to the universal set.
 
@@ -356,9 +356,9 @@ ComplUniverse. ${\mathbb{ U}}^{\complement}$ is equal to $\emptyset$.
 
 ComplUniverse. ${\mathbb{ U}}^{\complement}$ is equal to the empty set.
 
-ComplUniverse. The complement of the universal set is equal to $\emptyset$.
-
 ComplUniverse. The complement of $\mathbb{ U}$ is equal to $\emptyset$.
+
+ComplUniverse. The complement of the universal set is equal to $\emptyset$.
 
 ComplUniverse. The complement of the universal set is equal to the empty set.
 
@@ -378,29 +378,29 @@ UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to $\mathb
 
 UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to the universal set and $A \cap B$ is equal to the empty set. Then $B = {A }^{\complement}$.
 
+UniqComplement. Let $A$ and $B$ be sets such that the union of $A$ and $B$ is equal to $\mathbb{ U}$ and $A \cap B$ is equal to $\emptyset$. Then $B = {A }^{\complement}$.
+
 UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to $\mathbb{ U}$ and $A \cap B$ is equal to $\emptyset$. Then $B$ is equal to ${A }^{\complement}$.
 
 UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to the universal set and $A \cap B$ is equal to $\emptyset$. Then $B$ is equal to ${A }^{\complement}$.
 
 UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to $\mathbb{ U}$ and $A \cap B$ is equal to the empty set. Then $B$ is equal to ${A }^{\complement}$.
 
+UniqComplement. Let $A$ and $B$ be sets such that the union of $A$ and $B$ is equal to the universal set and $A \cap B$ is equal to $\emptyset$. Then $B = {A }^{\complement}$.
+
+UniqComplement. Let $A$ and $B$ be sets such that the union of $A$ and $B$ is equal to $\mathbb{ U}$ and $A \cap B$ is equal to the empty set. Then $B = {A }^{\complement}$.
+
 UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to the universal set and $A \cap B$ is equal to the empty set. Then $B$ is equal to ${A }^{\complement}$.
 
 UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to $\mathbb{ U}$ and $A \cap B$ is equal to $\emptyset$. Then $B$ is equal to the complement of $A$.
+
+UniqComplement. Let $A$ and $B$ be sets such that the union of $A$ and $B$ is equal to the universal set and $A \cap B$ is equal to the empty set. Then $B = {A }^{\complement}$.
 
 UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to the universal set and $A \cap B$ is equal to $\emptyset$. Then $B$ is equal to the complement of $A$.
 
 UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to $\mathbb{ U}$ and $A \cap B$ is equal to the empty set. Then $B$ is equal to the complement of $A$.
 
-UniqComplement. Let $A$ and $B$ be sets such that the union of $A$ and $B$ is equal to $\mathbb{ U}$ and $A \cap B$ is equal to $\emptyset$. Then $B = {A }^{\complement}$.
-
 UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to the universal set and $A \cap B$ is equal to the empty set. Then $B$ is equal to the complement of $A$.
-
-UniqComplement. Let $A$ and $B$ be sets such that the union of $A$ and $B$ is equal to the universal set and $A \cap B$ is equal to $\emptyset$. Then $B = {A }^{\complement}$.
-
-UniqComplement. Let $A$ and $B$ be sets such that the union of $A$ and $B$ is equal to $\mathbb{ U}$ and $A \cap B$ is equal to the empty set. Then $B = {A }^{\complement}$.
-
-UniqComplement. Let $A$ and $B$ be sets such that the union of $A$ and $B$ is equal to the universal set and $A \cap B$ is equal to the empty set. Then $B = {A }^{\complement}$.
 
 UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to $\mathbb{ U}$ and the intersection of $A$ and $B$ is equal to $\emptyset$. Then $B = {A }^{\complement}$.
 
@@ -428,27 +428,27 @@ UniqComplement. Let $A$ and $B$ be sets such that the union of $A$ and $B$ is eq
 
 UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to $\mathbb{ U}$ and the intersection of $A$ and $B$ is equal to $\emptyset$. Then $B$ is equal to ${A }^{\complement}$.
 
+UniqComplement. Let $A$ and $B$ be sets such that the union of $A$ and $B$ is equal to $\mathbb{ U}$ and the intersection of $A$ and $B$ is equal to $\emptyset$. Then $B = {A }^{\complement}$.
+
 UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to the universal set and the intersection of $A$ and $B$ is equal to $\emptyset$. Then $B$ is equal to ${A }^{\complement}$.
 
 UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to $\mathbb{ U}$ and the intersection of $A$ and $B$ is equal to the empty set. Then $B$ is equal to ${A }^{\complement}$.
-
-UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to the universal set and the intersection of $A$ and $B$ is equal to the empty set. Then $B$ is equal to ${A }^{\complement}$.
-
-UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to $\mathbb{ U}$ and the intersection of $A$ and $B$ is equal to $\emptyset$. Then $B$ is equal to the complement of $A$.
-
-UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to the universal set and the intersection of $A$ and $B$ is equal to $\emptyset$. Then $B$ is equal to the complement of $A$.
-
-UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to $\mathbb{ U}$ and the intersection of $A$ and $B$ is equal to the empty set. Then $B$ is equal to the complement of $A$.
-
-UniqComplement. Let $A$ and $B$ be sets such that the union of $A$ and $B$ is equal to $\mathbb{ U}$ and the intersection of $A$ and $B$ is equal to $\emptyset$. Then $B = {A }^{\complement}$.
-
-UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to the universal set and the intersection of $A$ and $B$ is equal to the empty set. Then $B$ is equal to the complement of $A$.
 
 UniqComplement. Let $A$ and $B$ be sets such that the union of $A$ and $B$ is equal to the universal set and the intersection of $A$ and $B$ is equal to $\emptyset$. Then $B = {A }^{\complement}$.
 
 UniqComplement. Let $A$ and $B$ be sets such that the union of $A$ and $B$ is equal to $\mathbb{ U}$ and the intersection of $A$ and $B$ is equal to the empty set. Then $B = {A }^{\complement}$.
 
+UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to the universal set and the intersection of $A$ and $B$ is equal to the empty set. Then $B$ is equal to ${A }^{\complement}$.
+
+UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to $\mathbb{ U}$ and the intersection of $A$ and $B$ is equal to $\emptyset$. Then $B$ is equal to the complement of $A$.
+
 UniqComplement. Let $A$ and $B$ be sets such that the union of $A$ and $B$ is equal to the universal set and the intersection of $A$ and $B$ is equal to the empty set. Then $B = {A }^{\complement}$.
+
+UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to the universal set and the intersection of $A$ and $B$ is equal to $\emptyset$. Then $B$ is equal to the complement of $A$.
+
+UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to $\mathbb{ U}$ and the intersection of $A$ and $B$ is equal to the empty set. Then $B$ is equal to the complement of $A$.
+
+UniqComplement. Let $A$ and $B$ be sets such that $A \cup B$ is equal to the universal set and the intersection of $A$ and $B$ is equal to the empty set. Then $B$ is equal to the complement of $A$.
 
 UniqComplement. Let $A$ and $B$ be sets such that the union of $A$ and $B$ is equal to $\mathbb{ U}$ and the intersection of $A$ and $B$ is equal to $\emptyset$. Then $B$ is equal to ${A }^{\complement}$.
 
@@ -600,23 +600,21 @@ Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to t
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and the difference of $B \cap C$ and $A \cap C$ is equal to $(B \cap C)\setminus A$.
 
-Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to $(B \cap C)\setminus (A \cap C)$ and $(B \cap C)\setminus (A \cap C)$ is equal to $(B \cap C)\setminus A$.
-
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and $(B \cap C)\setminus (A \cap C)$ is equal to the difference of $B \cap C$ and $A$.
 
+Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to $(B \cap C)\setminus (A \cap C)$ and $(B \cap C)\setminus (A \cap C)$ is equal to $(B \cap C)\setminus A$.
+
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to $(B \cap C)\setminus (A \cap C)$ and $(B \cap C)\setminus (A \cap C)= (B \cap C)\setminus A$.
+
+Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and the difference of $B \cap C$ and $A \cap C$ is equal to the difference of $B \cap C$ and $A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to the difference of $B \cap C$ and $A \cap C$ and $(B \cap C)\setminus (A \cap C)$ is equal to $(B \cap C)\setminus A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to $(B \cap C)\setminus (A \cap C)$ and the difference of $B \cap C$ and $A \cap C$ is equal to $(B \cap C)\setminus A$.
 
-Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and the difference of $B \cap C$ and $A \cap C$ is equal to the difference of $B \cap C$ and $A$.
-
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to $(B \cap C)\setminus (A \cap C)$ and $(B \cap C)\setminus (A \cap C)$ is equal to the difference of $B \cap C$ and $A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to the difference of $B \cap C$ and $A \cap C$ and $(B \cap C)\setminus (A \cap C)= (B \cap C)\setminus A$.
-
-Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to $(B \cap C)\setminus (A \cap C)$ and $(B \cap C)\setminus (A \cap C)$ is equal to $(B \cap C)\setminus A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to the difference of the intersection of $B$ and $C$ and $A \cap C$ and $(B \cap C)\setminus (A \cap C)= (B \cap C)\setminus A$.
 
@@ -626,9 +624,11 @@ Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\s
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and the difference of $B \cap C$ and the intersection of $A$ and $C$ is equal to $(B \cap C)\setminus A$.
 
-Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to the difference of $B \cap C$ and $A \cap C$ and the difference of $B \cap C$ and $A \cap C$ is equal to $(B \cap C)\setminus A$.
+Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to $(B \cap C)\setminus (A \cap C)$ and $(B \cap C)\setminus (A \cap C)$ is equal to $(B \cap C)\setminus A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of the difference of $B$ and $A$ and $C$ is equal to $(B \cap C)\setminus (A \cap C)$ and $(B \cap C)\setminus (A \cap C)= (B \cap C)\setminus A$.
+
+Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to the difference of $B \cap C$ and $A \cap C$ and the difference of $B \cap C$ and $A \cap C$ is equal to $(B \cap C)\setminus A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and $(B \cap C)\setminus (A \cap C)$ is equal to the difference of the intersection of $B$ and $C$ and $A$.
 
@@ -636,9 +636,17 @@ Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to t
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to $(B \cap C)\setminus (A \cap C)$ and the difference of $B \cap C$ and $A \cap C$ is equal to the difference of $B \cap C$ and $A$.
 
+Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of the difference of $B$ and $A$ and $C$ is equal to the difference of $B \cap C$ and $A \cap C$ and $(B \cap C)\setminus (A \cap C)= (B \cap C)\setminus A$.
+
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to the difference of $B \cap C$ and $A \cap C$ and $(B \cap C)\setminus (A \cap C)$ is equal to $(B \cap C)\setminus A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to $(B \cap C)\setminus (A \cap C)$ and the difference of $B \cap C$ and $A \cap C$ is equal to $(B \cap C)\setminus A$.
+
+Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and the difference of the intersection of $B$ and $C$ and $A \cap C$ is equal to the difference of $B \cap C$ and $A$.
+
+Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and the difference of $B \cap C$ and the intersection of $A$ and $C$ is equal to the difference of $B \cap C$ and $A$.
+
+Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and the difference of $B \cap C$ and $A \cap C$ is equal to the difference of the intersection of $B$ and $C$ and $A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to the difference of the intersection of $B$ and $C$ and $A \cap C$ and $(B \cap C)\setminus (A \cap C)$ is equal to $(B \cap C)\setminus A$.
 
@@ -648,31 +656,23 @@ Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to $
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to $(B \cap C)\setminus (A \cap C)$ and the difference of $B \cap C$ and the intersection of $A$ and $C$ is equal to $(B \cap C)\setminus A$.
 
-Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of the difference of $B$ and $A$ and $C$ is equal to the difference of $B \cap C$ and $A \cap C$ and $(B \cap C)\setminus (A \cap C)= (B \cap C)\setminus A$.
-
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to $(B \cap C)\setminus (A \cap C)$ and $(B \cap C)\setminus (A \cap C)$ is equal to the difference of $B \cap C$ and $A$.
-
-Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and the difference of the intersection of $B$ and $C$ and $A \cap C$ is equal to the difference of $B \cap C$ and $A$.
-
-Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and the difference of $B \cap C$ and the intersection of $A$ and $C$ is equal to the difference of $B \cap C$ and $A$.
-
-Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and the difference of $B \cap C$ and $A \cap C$ is equal to the difference of the intersection of $B$ and $C$ and $A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to the difference of $B \cap C$ and $A \cap C$ and the difference of $B \cap C$ and $A \cap C$ is equal to the difference of $B \cap C$ and $A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of the difference of $B$ and $A$ and $C$ is equal to $(B \cap C)\setminus (A \cap C)$ and $(B \cap C)\setminus (A \cap C)$ is equal to $(B \cap C)\setminus A$.
 
-Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to $(B \cap C)\setminus (A \cap C)$ and $(B \cap C)\setminus (A \cap C)$ is equal to the difference of the intersection of $B$ and $C$ and $A$.
-
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to the difference of the intersection of $B$ and $C$ and $A \cap C$ and $(B \cap C)\setminus (A \cap C)= (B \cap C)\setminus A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to the difference of $B \cap C$ and the intersection of $A$ and $C$ and $(B \cap C)\setminus (A \cap C)= (B \cap C)\setminus A$.
 
-Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to the difference of $B \cap C$ and $A \cap C$ and the difference of $B \cap C$ and $A \cap C$ is equal to $(B \cap C)\setminus A$.
+Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to $(B \cap C)\setminus (A \cap C)$ and $(B \cap C)\setminus (A \cap C)$ is equal to the difference of the intersection of $B$ and $C$ and $A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to the difference of the intersection of $B$ and $C$ and the intersection of $A$ and $C$ and $(B \cap C)\setminus (A \cap C)= (B \cap C)\setminus A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and the difference of the intersection of $B$ and $C$ and the intersection of $A$ and $C$ is equal to $(B \cap C)\setminus A$.
+
+Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to the difference of $B \cap C$ and $A \cap C$ and the difference of $B \cap C$ and $A \cap C$ is equal to $(B \cap C)\setminus A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to the difference of the intersection of $B$ and $C$ and $A \cap C$ and the difference of $B \cap C$ and $A \cap C$ is equal to $(B \cap C)\setminus A$.
 
@@ -712,23 +712,23 @@ Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ a
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to $(B \cap C)\setminus (A \cap C)$ and the difference of $B \cap C$ and the intersection of $A$ and $C$ is equal to $(B \cap C)\setminus A$.
 
-Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to the difference of $B \cap C$ and $A \cap C$ and the difference of $B \cap C$ and $A \cap C$ is equal to the difference of $B \cap C$ and $A$.
-
-Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to the difference of the intersection of $B$ and $C$ and the intersection of $A$ and $C$ and $(B \cap C)\setminus (A \cap C)$ is equal to $(B \cap C)\setminus A$.
-
-Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to $(B \cap C)\setminus (A \cap C)$ and the difference of the intersection of $B$ and $C$ and the intersection of $A$ and $C$ is equal to $(B \cap C)\setminus A$.
-
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of the difference of $B$ and $A$ and $C$ is equal to the difference of the intersection of $B$ and $C$ and $A \cap C$ and $(B \cap C)\setminus (A \cap C)= (B \cap C)\setminus A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of the difference of $B$ and $A$ and $C$ is equal to the difference of $B \cap C$ and the intersection of $A$ and $C$ and $(B \cap C)\setminus (A \cap C)= (B \cap C)\setminus A$.
 
-Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to $(B \cap C)\setminus (A \cap C)$ and $(B \cap C)\setminus (A \cap C)$ is equal to the difference of the intersection of $B$ and $C$ and $A$.
+Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to the difference of $B \cap C$ and $A \cap C$ and the difference of $B \cap C$ and $A \cap C$ is equal to the difference of $B \cap C$ and $A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and the difference of the intersection of $B$ and $C$ and the intersection of $A$ and $C$ is equal to the difference of $B \cap C$ and $A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and the difference of the intersection of $B$ and $C$ and $A \cap C$ is equal to the difference of the intersection of $B$ and $C$ and $A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and the difference of $B \cap C$ and the intersection of $A$ and $C$ is equal to the difference of the intersection of $B$ and $C$ and $A$.
+
+Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to the difference of the intersection of $B$ and $C$ and the intersection of $A$ and $C$ and $(B \cap C)\setminus (A \cap C)$ is equal to $(B \cap C)\setminus A$.
+
+Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to $(B \cap C)\setminus (A \cap C)$ and the difference of the intersection of $B$ and $C$ and the intersection of $A$ and $C$ is equal to $(B \cap C)\setminus A$.
+
+Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to $(B \cap C)\setminus (A \cap C)$ and $(B \cap C)\setminus (A \cap C)$ is equal to the difference of the intersection of $B$ and $C$ and $A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of the difference of $B$ and $A$ and $C$ is equal to the difference of $B \cap C$ and $A \cap C$ and the difference of $B \cap C$ and $A \cap C$ is equal to $(B \cap C)\setminus A$.
 
@@ -742,11 +742,11 @@ Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to t
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C$ is equal to the difference of $B \cap C$ and $A \cap C$ and the difference of $B \cap C$ and $A \cap C$ is equal to the difference of the intersection of $B$ and $C$ and $A$.
 
+Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to the difference of the intersection of $B$ and $C$ and the intersection of $A$ and $C$ and $(B \cap C)\setminus (A \cap C)= (B \cap C)\setminus A$.
+
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of the difference of $B$ and $A$ and $C$ is equal to the difference of $B \cap C$ and $A \cap C$ and $(B \cap C)\setminus (A \cap C)$ is equal to the difference of $B \cap C$ and $A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of the difference of $B$ and $A$ and $C$ is equal to $(B \cap C)\setminus (A \cap C)$ and the difference of $B \cap C$ and $A \cap C$ is equal to the difference of $B \cap C$ and $A$.
-
-Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to the difference of the intersection of $B$ and $C$ and the intersection of $A$ and $C$ and $(B \cap C)\setminus (A \cap C)= (B \cap C)\setminus A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to the difference of the intersection of $B$ and $C$ and $A \cap C$ and the difference of $B \cap C$ and $A \cap C$ is equal to $(B \cap C)\setminus A$.
 
@@ -808,6 +808,10 @@ Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ a
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to $(B \cap C)\setminus (A \cap C)$ and the difference of the intersection of $B$ and $C$ and the intersection of $A$ and $C$ is equal to $(B \cap C)\setminus A$.
 
+Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of the difference of $B$ and $A$ and $C$ is equal to the difference of the intersection of $B$ and $C$ and the intersection of $A$ and $C$ and $(B \cap C)\setminus (A \cap C)= (B \cap C)\setminus A$.
+
+Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and the difference of the intersection of $B$ and $C$ and the intersection of $A$ and $C$ is equal to the difference of the intersection of $B$ and $C$ and $A$.
+
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to the difference of the intersection of $B$ and $C$ and $A \cap C$ and the difference of $B \cap C$ and $A \cap C$ is equal to the difference of $B \cap C$ and $A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to the difference of $B \cap C$ and the intersection of $A$ and $C$ and the difference of $B \cap C$ and $A \cap C$ is equal to the difference of $B \cap C$ and $A$.
@@ -817,10 +821,6 @@ Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ a
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to the difference of $B \cap C$ and $A \cap C$ and the difference of $B \cap C$ and the intersection of $A$ and $C$ is equal to the difference of $B \cap C$ and $A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of $B \setminus A$ and $C$ is equal to the difference of $B \cap C$ and $A \cap C$ and the difference of $B \cap C$ and $A \cap C$ is equal to the difference of the intersection of $B$ and $C$ and $A$.
-
-Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of the difference of $B$ and $A$ and $C$ is equal to the difference of the intersection of $B$ and $C$ and the intersection of $A$ and $C$ and $(B \cap C)\setminus (A \cap C)= (B \cap C)\setminus A$.
-
-Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)$ and the difference of the intersection of $B$ and $C$ and the intersection of $A$ and $C$ is equal to the difference of the intersection of $B$ and $C$ and $A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then the intersection of the difference of $B$ and $A$ and $C$ is equal to the difference of the intersection of $B$ and $C$ and $A \cap C$ and the difference of $B \cap C$ and $A \cap C$ is equal to $(B \cap C)\setminus A$.
 

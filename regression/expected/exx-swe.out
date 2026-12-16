@@ -12,7 +12,7 @@ Prop110. Låt $a , c \in \Integer$ så att både $a$ och $c$ är udda. Då för 
 Prop120. Låt $a , b \in \Integer$. Då är $a \times b$ jämnt, om och endast om $a$ eller $b$ är jämnt.
 Prop130. Låt $x , y \in \Integer$. Då om $x \times y$ är udda, så är $x$ och $y$ udda.
 Definition. Låt $x , y \in \Integer$. Då har $x$ och $y$ den [parity_Noun] [same_Adj], om både är $x$ jämnt och $y$ är jämnt eller både är $x$ udda och $y$ är udda.
-Prop140. Låt $x$ och $y$ vara heltal. Då har $x$ och $y$ den [parity_Noun] [same_Adj], om och endast om $x + y$ är jämnt.
+Prop140. Låt $x , y \in \Integer$. Då har $x$ och $y$ den [parity_Noun] [same_Adj], om och endast om $x + y$ är jämnt.
 Prop150. Låt $n \in \Natural$. Då är $n ^ {3}- n$ jämnt.
 Prop160. Låt $a , b \in \Integer$. Då om $a + b$ och $a \times b$ har den [parity_Noun] [same_Adj], så är $a$ och $b$ jämna.
 Prop170. För alla naturliga tal $x$, är $x$ inte jämnt och udda.

@@ -80,7 +80,15 @@ readEnv :: [Flag] -> IO Env
 readEnv args = do
   root <- getEnv informathRootVar
   mo <- readDeduktiModule (argValues "-base" (root ++ "/" ++ baseConstantFile) args)
-  gr <- readGFGrammar (argValue "-grammar" (root ++ "/" ++ grammarFile args) args)
+  gr0 <- readGFGrammar (argValue "-grammar" (root ++ "/" ++ grammarFile args) args)
+  -- -probs=FILE: the probabilities of GF functions (lines "fun prob", as in
+  -- grammars/Informath.probs), set without recompiling the grammar; they rank
+  -- the readings (Ranking.treeImprobability)
+  gr <- if flagHasValue "-probs" args
+        then do
+          ps <- readProbabilitiesFromFile (argValue "-probs" "" args) gr0
+          return (setProbabilities ps gr0)
+        else return gr0
   let symboltables =
         if flagHasValue "-add-symboltables" args
         then (root ++ "/" ++ constantTableFile) : argValues "-add-symboltables" "" args

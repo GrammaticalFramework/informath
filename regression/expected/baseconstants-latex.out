@@ -104,9 +104,9 @@ Definition. Let $x$ be a digit. Let $y$ be a natural number. Then $\mathrm{nn}$ 
 
 Definition. Let $x$ and $y$ be numbers. Then we can say that $x = y$.
 
-Definition. Let $x$ and $y$ be numbers. Then we can say that $x$ is equal to $y$.
-
 Definition. Let $x$ and $y$ be numbers. Then we can say that $x$ and $y$ are equal.
+
+Definition. Let $x$ and $y$ be numbers. Then we can say that $x$ is equal to $y$.
 
 Definition. Let $x$ and $y$ be numbers. Then we can say that $x < y$.
 
@@ -118,9 +118,9 @@ Definition. Let $x$ and $y$ be numbers. Then we can say that $x$ is greater than
 
 Definition. Let $x$ and $y$ be numbers. Then we can say that $x \neq y$.
 
-Definition. Let $x$ and $y$ be numbers. Then we can say that $x$ is distinct from $y$.
-
 Definition. Let $x$ and $y$ be numbers. Then we can say that $x$ and $y$ are distinct.
+
+Definition. Let $x$ and $y$ be numbers. Then we can say that $x$ is distinct from $y$.
 
 Definition. Let $x$ and $y$ be numbers. Then we can say that $x \leq y$.
 
@@ -180,13 +180,13 @@ Definition. Let $x \in \Natural$. Then the successor of $x$ is an element of $\N
 
 Definition. Let $x$ be a natural number. Then the successor of $x$ is an element of $\Natural$.
 
-Definition. Let $x$ and $y$ be integers. Then the greatest common divisor of $x$ and $y$ is an integer.
-
 Definition. Let $x , y \in \Integer$. Then the greatest common divisor of $x$ and $y$ is an integer.
 
-Definition. Let $x$ and $y$ be integers. Then the greatest common divisor of $x$ and $y$ is an element of $\Integer$.
+Definition. Let $x$ and $y$ be integers. Then the greatest common divisor of $x$ and $y$ is an integer.
 
 Definition. Let $x , y \in \Integer$. Then the greatest common divisor of $x$ and $y$ is an element of $\Integer$.
+
+Definition. Let $x$ and $y$ be integers. Then the greatest common divisor of $x$ and $y$ is an element of $\Integer$.
 
 Definition. Let $r \in \Real$. Then $| r |$ is a real number.
 
@@ -194,9 +194,9 @@ Definition. Let $r$ be a real number. Then $| r |$ is a real number.
 
 Definition. Let $r \in \Real$. Then $| r |$ is an element of $\Real$.
 
-Definition. Let $r$ be a real number. Then $| r |$ is an element of $\Real$.
-
 Definition. Let $r \in \Real$. Then the absolute value of $r$ is a real number.
+
+Definition. Let $r$ be a real number. Then $| r |$ is an element of $\Real$.
 
 Definition. Let $r$ be a real number. Then the absolute value of $r$ is a real number.
 
@@ -220,179 +220,179 @@ Definition. Let $x \in \Natural$. Then the factorial of $x$ is an element of $\N
 
 Definition. Let $x$ be a natural number. Then the factorial of $x$ is an element of $\Natural$.
 
-Definition. Let $x$ be an integer. Then we can say that $x$ is even.
-
 Definition. Let $x \in \Integer$. Then we can say that $x$ is even.
 
-Definition. Let $n$ be an integer. Then $n$ is odd, if $n$ is not even.
+Definition. Let $x$ be an integer. Then we can say that $x$ is even.
 
 Definition. Let $n \in \Integer$. Then $n$ is odd, if $n$ is not even.
+
+Definition. Let $n$ be an integer. Then $n$ is odd, if $n$ is not even.
 
 Definition. Let $n , m \in \Integer$. Then $n$ is divisible by $m$, if there exists an integer $k$, such that $n = k \times m$.
 
 Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an integer $k$, such that $n = k \times m$.
 
-Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an integer $k$, such that $n$ is equal to $k \times m$.
-
 Definition. Let $n , m \in \Integer$. Then $n$ is divisible by $m$, if there exists an integer $k$, such that $n$ is equal to $k \times m$.
-
-Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an integer $k$, such that $n$ and $k \times m$ are equal.
 
 Definition. Let $n , m \in \Integer$. Then $n$ is divisible by $m$, if there exists an integer $k$, such that $n$ and $k \times m$ are equal.
 
 Definition. Let $n , m \in \Integer$. Then $n$ is divisible by $m$, if there exists an element $k$ of $\Integer$, such that $n = k \times m$.
 
-Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an element $k$ of $\Integer$, such that $n = k \times m$.
+Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an integer $k$, such that $n$ is equal to $k \times m$.
 
-Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an integer $k$, such that $n$ is equal to the product of $k$ and $m$.
+Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an integer $k$, such that $n$ and $k \times m$ are equal.
+
+Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an element $k$ of $\Integer$, such that $n = k \times m$.
 
 Definition. Let $n , m \in \Integer$. Then $n$ is divisible by $m$, if there exists an integer $k$, such that $n$ is equal to the product of $k$ and $m$.
 
-Definition. Let $n , m \in \Integer$. Then $n$ is divisible by $m$, if there exists an element $k$ of $\Integer$, such that $n$ is equal to $k \times m$.
-
-Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an element $k$ of $\Integer$, such that $n$ is equal to $k \times m$.
-
-Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an integer $k$, such that $n$ and the product of $k$ and $m$ are equal.
-
 Definition. Let $n , m \in \Integer$. Then $n$ is divisible by $m$, if there exists an integer $k$, such that $n$ and the product of $k$ and $m$ are equal.
+
+Definition. Let $n , m \in \Integer$. Then $n$ is divisible by $m$, if there exists an element $k$ of $\Integer$, such that $n$ is equal to $k \times m$.
 
 Definition. Let $n , m \in \Integer$. Then $n$ is divisible by $m$, if there exists an element $k$ of $\Integer$, such that $n$ and $k \times m$ are equal.
 
-Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an element $k$ of $\Integer$, such that $n$ and $k \times m$ are equal.
+Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an integer $k$, such that $n$ is equal to the product of $k$ and $m$.
+
+Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an integer $k$, such that $n$ and the product of $k$ and $m$ are equal.
 
 Definition. Let $n , m \in \Integer$. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an integer $k$, such that $n = k \times m$.
+
+Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an element $k$ of $\Integer$, such that $n$ is equal to $k \times m$.
+
+Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an element $k$ of $\Integer$, such that $n$ and $k \times m$ are equal.
 
 Definition. Let $n$ and $m$ be integers. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an integer $k$, such that $n = k \times m$.
 
 Definition. Let $n , m \in \Integer$. Then $n$ is divisible by $m$, if there exists an element $k$ of $\Integer$, such that $n$ is equal to the product of $k$ and $m$.
 
-Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an element $k$ of $\Integer$, such that $n$ is equal to the product of $k$ and $m$.
-
 Definition. Let $n , m \in \Integer$. Then $n$ is divisible by $m$, if there exists an element $k$ of $\Integer$, such that $n$ and the product of $k$ and $m$ are equal.
-
-Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an element $k$ of $\Integer$, such that $n$ and the product of $k$ and $m$ are equal.
 
 Definition. Let $n , m \in \Integer$. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an integer $k$, such that $n$ is equal to $k \times m$.
 
-Definition. Let $n$ and $m$ be integers. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an integer $k$, such that $n$ is equal to $k \times m$.
-
 Definition. Let $n , m \in \Integer$. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an integer $k$, such that $n$ and $k \times m$ are equal.
 
-Definition. Let $n$ and $m$ be integers. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an integer $k$, such that $n$ and $k \times m$ are equal.
+Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an element $k$ of $\Integer$, such that $n$ is equal to the product of $k$ and $m$.
+
+Definition. Let $n$ and $m$ be integers. Then $n$ is divisible by $m$, if there exists an element $k$ of $\Integer$, such that $n$ and the product of $k$ and $m$ are equal.
 
 Definition. Let $n , m \in \Integer$. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Integer$, such that $n = k \times m$.
 
+Definition. Let $n$ and $m$ be integers. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an integer $k$, such that $n$ is equal to $k \times m$.
+
+Definition. Let $n$ and $m$ be integers. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an integer $k$, such that $n$ and $k \times m$ are equal.
+
 Definition. Let $n$ and $m$ be integers. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Integer$, such that $n = k \times m$.
-
-Definition. Let $n , m \in \Integer$. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an integer $k$, such that $n$ is equal to the product of $k$ and $m$.
-
-Definition. Let $n$ and $m$ be integers. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an integer $k$, such that $n$ is equal to the product of $k$ and $m$.
-
-Definition. Let $n , m \in \Integer$. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Integer$, such that $n$ is equal to $k \times m$.
 
 Definition. Let $n , m \in \Integer$. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an integer $k$, such that $n$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $n$ and $m$ be integers. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Integer$, such that $n$ is equal to $k \times m$.
+Definition. Let $n , m \in \Integer$. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an integer $k$, such that $n$ is equal to the product of $k$ and $m$.
 
-Definition. Let $n$ and $m$ be integers. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an integer $k$, such that $n$ and the product of $k$ and $m$ are equal.
+Definition. Let $n , m \in \Integer$. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Integer$, such that $n$ is equal to $k \times m$.
 
 Definition. Let $n , m \in \Integer$. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Integer$, such that $n$ and $k \times m$ are equal.
 
+Definition. Let $n$ and $m$ be integers. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an integer $k$, such that $n$ and the product of $k$ and $m$ are equal.
+
+Definition. Let $n$ and $m$ be integers. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an integer $k$, such that $n$ is equal to the product of $k$ and $m$.
+
+Definition. Let $n$ and $m$ be integers. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Integer$, such that $n$ is equal to $k \times m$.
+
 Definition. Let $n$ and $m$ be integers. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Integer$, such that $n$ and $k \times m$ are equal.
-
-Definition. Let $n , m \in \Integer$. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Integer$, such that $n$ is equal to the product of $k$ and $m$.
-
-Definition. Let $n$ and $m$ be integers. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Integer$, such that $n$ is equal to the product of $k$ and $m$.
 
 Definition. Let $n , m \in \Integer$. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Integer$, such that $n$ and the product of $k$ and $m$ are equal.
 
+Definition. Let $n , m \in \Integer$. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Integer$, such that $n$ is equal to the product of $k$ and $m$.
+
 Definition. Let $n$ and $m$ be integers. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Integer$, such that $n$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $n$ and $m$ be integers. Then $n$ divides $m$, if $\divisible {m}{n}$.
+Definition. Let $n$ and $m$ be integers. Then $\divisible {n}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Integer$, such that $n$ is equal to the product of $k$ and $m$.
 
 Definition. Let $n , m \in \Integer$. Then $n$ divides $m$, if $\divisible {m}{n}$.
 
-Definition. Let $n$ and $m$ be integers. Then $n$ divides $m$, if $m$ is divisible by $n$.
+Definition. Let $n$ and $m$ be integers. Then $n$ divides $m$, if $\divisible {m}{n}$.
 
 Definition. Let $n , m \in \Integer$. Then $n$ divides $m$, if $m$ is divisible by $n$.
 
-Definition. Let $n$ and $m$ be integers. Then $\divides {n}{m}$ is a proposition defined as $\divisible {m}{n}$.
-
 Definition. Let $n , m \in \Integer$. Then $\divides {n}{m}$ is a proposition defined as $\divisible {m}{n}$.
 
-Definition. Let $n$ and $m$ be integers. Then $\divides {n}{m}$ is a proposition defined as the proposition that $m$ is divisible by $n$.
+Definition. Let $n$ and $m$ be integers. Then $n$ divides $m$, if $m$ is divisible by $n$.
+
+Definition. Let $n$ and $m$ be integers. Then $\divides {n}{m}$ is a proposition defined as $\divisible {m}{n}$.
 
 Definition. Let $n , m \in \Integer$. Then $\divides {n}{m}$ is a proposition defined as the proposition that $m$ is divisible by $n$.
 
-Definition. Let $x$ and $y$ be integers. Then $x$ is a divisor of $y$, if $x$ divides $y$.
-
-Definition. Let $x , y \in \Integer$. Then $x$ is a divisor of $y$, if $x$ divides $y$.
-
-Definition. Let $x$ and $y$ be integers. Then $x$ is a divisor of $y$, if $\divides {x}{y}$.
+Definition. Let $n$ and $m$ be integers. Then $\divides {n}{m}$ is a proposition defined as the proposition that $m$ is divisible by $n$.
 
 Definition. Let $x , y \in \Integer$. Then $x$ is a divisor of $y$, if $\divides {x}{y}$.
 
-Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no natural number $m$, such that $1 < m < n$ and $\divisible {n}{m}$.
+Definition. Let $x$ and $y$ be integers. Then $x$ is a divisor of $y$, if $\divides {x}{y}$.
 
-Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no natural number $m$, such that $1 < m < n$ and $n$ is divisible by $m$.
+Definition. Let $x , y \in \Integer$. Then $x$ is a divisor of $y$, if $x$ divides $y$.
+
+Definition. Let $x$ and $y$ be integers. Then $x$ is a divisor of $y$, if $x$ divides $y$.
+
+Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no natural number $m$, such that $1 < m < n$ and $\divisible {n}{m}$.
 
 Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no natural number $m$, such that $1 < m < n$ and $\divisible {n}{m}$.
 
-Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no natural number $m$, such that $1 < m < n$ and $n$ is divisible by $m$.
-
 Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1 < m < n$ and $\divisible {n}{m}$.
-
-Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1 < m < n$ and $n$ is divisible by $m$.
 
 Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1 < m < n$ and $\divisible {n}{m}$.
 
-Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1 < m < n$ and $n$ is divisible by $m$.
-
-Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no natural number $m$, such that $1$ is less than $m$, $m < n$ and $\divisible {n}{m}$.
+Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no natural number $m$, such that $1 < m < n$ and $n$ is divisible by $m$.
 
 Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no natural number $m$, such that $1 < m$, $m$ is less than $n$ and $\divisible {n}{m}$.
 
-Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no natural number $m$, such that $1$ is less than $m$, $m < n$ and $n$ is divisible by $m$.
+Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no natural number $m$, such that $1 < m < n$ and $n$ is divisible by $m$.
 
-Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no natural number $m$, such that $1 < m$, $m$ is less than $n$ and $n$ is divisible by $m$.
+Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1 < m < n$ and $n$ is divisible by $m$.
 
-Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no natural number $m$, such that $1$ is less than $m$, $m < n$ and $\divisible {n}{m}$.
+Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no natural number $m$, such that $1$ is less than $m$, $m < n$ and $\divisible {n}{m}$.
 
 Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no natural number $m$, such that $1 < m$, $m$ is less than $n$ and $\divisible {n}{m}$.
 
-Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no natural number $m$, such that $1$ is less than $m$, $m < n$ and $n$ is divisible by $m$.
+Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1 < m$, $m$ is less than $n$ and $\divisible {n}{m}$.
 
-Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no natural number $m$, such that $1 < m$, $m$ is less than $n$ and $n$ is divisible by $m$.
+Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1 < m < n$ and $n$ is divisible by $m$.
+
+Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no natural number $m$, such that $1$ is less than $m$, $m < n$ and $\divisible {n}{m}$.
 
 Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1$ is less than $m$, $m < n$ and $\divisible {n}{m}$.
 
-Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1 < m$, $m$ is less than $n$ and $\divisible {n}{m}$.
-
 Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no natural number $m$, such that $1$ is less than $m$, $m$ is less than $n$ and $\divisible {n}{m}$.
 
-Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1$ is less than $m$, $m < n$ and $n$ is divisible by $m$.
-
-Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1 < m$, $m$ is less than $n$ and $n$ is divisible by $m$.
-
-Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1$ is less than $m$, $m < n$ and $\divisible {n}{m}$.
+Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no natural number $m$, such that $1 < m$, $m$ is less than $n$ and $n$ is divisible by $m$.
 
 Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1 < m$, $m$ is less than $n$ and $\divisible {n}{m}$.
 
-Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no natural number $m$, such that $1$ is less than $m$, $m$ is less than $n$ and $n$ is divisible by $m$.
+Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no natural number $m$, such that $1$ is less than $m$, $m < n$ and $n$ is divisible by $m$.
+
+Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1$ is less than $m$, $m < n$ and $\divisible {n}{m}$.
 
 Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no natural number $m$, such that $1$ is less than $m$, $m$ is less than $n$ and $\divisible {n}{m}$.
 
-Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1$ is less than $m$, $m < n$ and $n$ is divisible by $m$.
-
-Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1 < m$, $m$ is less than $n$ and $n$ is divisible by $m$.
-
-Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no natural number $m$, such that $1$ is less than $m$, $m$ is less than $n$ and $n$ is divisible by $m$.
+Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no natural number $m$, such that $1 < m$, $m$ is less than $n$ and $n$ is divisible by $m$.
 
 Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1$ is less than $m$, $m$ is less than $n$ and $\divisible {n}{m}$.
 
-Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1$ is less than $m$, $m$ is less than $n$ and $n$ is divisible by $m$.
+Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1 < m$, $m$ is less than $n$ and $n$ is divisible by $m$.
+
+Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no natural number $m$, such that $1$ is less than $m$, $m < n$ and $n$ is divisible by $m$.
+
+Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1$ is less than $m$, $m < n$ and $n$ is divisible by $m$.
+
+Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no natural number $m$, such that $1$ is less than $m$, $m$ is less than $n$ and $n$ is divisible by $m$.
 
 Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1$ is less than $m$, $m$ is less than $n$ and $\divisible {n}{m}$.
+
+Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1 < m$, $m$ is less than $n$ and $n$ is divisible by $m$.
+
+Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1$ is less than $m$, $m < n$ and $n$ is divisible by $m$.
+
+Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no natural number $m$, such that $1$ is less than $m$, $m$ is less than $n$ and $n$ is divisible by $m$.
+
+Definition. Let $n \in \Natural$. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1$ is less than $m$, $m$ is less than $n$ and $n$ is divisible by $m$.
 
 Definition. Let $n$ be a natural number. Then $n$ is prime, if there exists no element $m$ of $\Natural$, such that $1$ is less than $m$, $m$ is less than $n$ and $n$ is divisible by $m$.
 
@@ -454,23 +454,23 @@ Definition. Let $x$ and $y$ be sets. Then we can say that $x$ is a superset of $
 
 Definition. Let $x$ and $y$ be sets. Then we can say that $x = y$.
 
-Definition. Let $x$ and $y$ be sets. Then we can say that $x$ is equal to $y$.
-
 Definition. Let $x$ and $y$ be sets. Then we can say that $x$ and $y$ are equal.
+
+Definition. Let $x$ and $y$ be sets. Then we can say that $x$ is equal to $y$.
 
 Definition. Let $x \in \mathbb{ U}$. Let $y$ be a set. Then we can say that $x \in y$.
 
-Definition. Let $x$ be an element of the universal set. Let $y$ be a set. Then we can say that $x \in y$.
-
 Definition. Let $x \in \mathbb{ U}$. Let $y$ be a set. Then we can say that $x$ is an element of $y$.
+
+Definition. Let $x$ be an element of the universal set. Let $y$ be a set. Then we can say that $x \in y$.
 
 Definition. Let $x$ be an element of the universal set. Let $y$ be a set. Then we can say that $x$ is an element of $y$.
 
 Definition. Let $x \in \mathbb{ U}$. Let $y$ be a set. Then we can say that $x \notin y$.
 
-Definition. Let $x$ be an element of the universal set. Let $y$ be a set. Then we can say that $x \notin y$.
-
 Definition. Let $x \in \mathbb{ U}$. Let $y$ be a set. Then we can say that $x$ is a non-element of $y$.
+
+Definition. Let $x$ be an element of the universal set. Let $y$ be a set. Then we can say that $x \notin y$.
 
 Definition. Let $x$ be an element of the universal set. Let $y$ be a set. Then we can say that $x$ is a non-element of $y$.
 
@@ -492,287 +492,287 @@ Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congr
 
 Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b = k \times m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b = k \times m$.
-
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b = k \times m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b = k \times m$.
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b = k \times m$.
 
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ is equal to $k \times m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ is equal to $k \times m$.
-
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ and $k \times m$ are equal.
+
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b = k \times m$.
 
 Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ and $k \times m$ are equal.
 
 Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b = k \times m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b = k \times m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ is equal to $k \times m$.
-
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ is equal to $k \times m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ and $k \times m$ are equal.
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ is equal to $k \times m$.
 
 Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ and $k \times m$ are equal.
 
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ is equal to $k \times m$.
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ is equal to $k \times m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ is equal to $k \times m$.
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b = k \times m$.
+
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ is equal to $k \times m$.
 
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ and $k \times m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ and $k \times m$ are equal.
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ and $k \times m$ are equal.
 
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ is equal to $k \times m$.
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ is equal to $k \times m$.
 
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ is equal to the product of $k$ and $m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ is equal to $k \times m$.
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ is equal to the product of $k$ and $m$.
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ is equal to $k \times m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ and $k \times m$ are equal.
 
 Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ and $k \times m$ are equal.
 
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ and the product of $k$ and $m$ are equal.
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ is equal to $k \times m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ and $k \times m$ are equal.
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ is equal to the product of $k$ and $m$.
 
 Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b = k \times m$.
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b = k \times m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ is equal to the product of $k$ and $m$.
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ and $k \times m$ are equal.
 
 Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ is equal to the product of $k$ and $m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ and the product of $k$ and $m$ are equal.
-
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ and the product of $k$ and $m$ are equal.
-
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b = k \times m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b = k \times m$.
-
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to $k \times m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to $k \times m$.
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ is equal to $k \times m$.
 
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ is equal to the product of $k$ and $m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ is equal to the product of $k$ and $m$.
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ and the product of $k$ and $m$ are equal.
+
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to $k \times m$.
 
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ and the product of $k$ and $m$ are equal.
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that $a - b$ is equal to the product of $k$ and $m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ is equal to the product of $k$ and $m$.
 
 Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b = k \times m$.
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to $k \times m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to $k \times m$.
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
 
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to $k \times m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b = k \times m$.
-
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ is equal to $k \times m$.
-
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ is equal to the product of $k$ and $m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ is equal to $k \times m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ is equal to the product of $k$ and $m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
-
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
-
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ and $k \times m$ are equal.
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b = k \times m$.
 
 Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ and $k \times m$ are equal.
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ and the product of $k$ and $m$ are equal.
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ is equal to the product of $k$ and $m$.
 
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b = k \times m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b = k \times m$.
-
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ is equal to $k \times m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ is equal to $k \times m$.
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to $k \times m$.
 
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to $k \times m$.
 
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ and $k \times m$ are equal.
-
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to $k \times m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ and $k \times m$ are equal.
-
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b = k \times m$.
 
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to $k \times m$.
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
 
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to $k \times m$.
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to $k \times m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
-
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ is equal to $k \times m$.
-
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that $a - b$ is equal to the product of $k$ and $m$.
 
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ is equal to $k \times m$.
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to $k \times m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
+
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
+
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b = k \times m$.
+
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b = k \times m$.
+
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to $k \times m$.
+
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
+
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ and $k \times m$ are equal.
 
 Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ and $k \times m$ are equal.
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ is equal to $k \times m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ and $k \times m$ are equal.
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b = k \times m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b = k \times m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
 
 Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
 
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ is equal to the product of $k$ and $m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ is equal to the product of $k$ and $m$.
-
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ is equal to $k \times m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
-
 Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ is equal to $k \times m$.
-
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ and the product of $k$ and $m$ are equal.
-
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ and the product of $k$ and $m$ are equal.
-
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ and $k \times m$ are equal.
-
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ and $k \times m$ are equal.
-
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ is equal to the product of $k$ and $m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ is equal to the product of $k$ and $m$.
-
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
-
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ and the product of $k$ and $m$ are equal.
-
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ and the product of $k$ and $m$ are equal.
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to $k \times m$.
 
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
 
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ and $k \times m$ are equal.
+
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ is equal to $k \times m$.
+
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b = k \times m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists a natural number $k$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
+
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ is equal to $k \times m$.
+
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ and $k \times m$ are equal.
+
 Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to $k \times m$.
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ and $k \times m$ are equal.
+
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b = k \times m$.
+
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ is equal to $k \times m$.
 
 Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to $k \times m$.
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ is equal to $k \times m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ and $k \times m$ are equal.
+
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ and the product of $k$ and $m$ are equal.
+
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ is equal to the product of $k$ and $m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ and $k \times m$ are equal.
+
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ is equal to $k \times m$.
 
 Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
 
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ is equal to the product of $k$ and $m$.
-
-Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
-
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
-
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ is equal to the product of $k$ and $m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
-
 Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $a$ is congruent to $b$ modulo $m$, if there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
+
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ and the product of $k$ and $m$ are equal.
+
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ is equal to $k \times m$.
+
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ and $k \times m$ are equal.
+
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ is equal to the product of $k$ and $m$.
+
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ and the product of $k$ and $m$ are equal.
+
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ is equal to the product of $k$ and $m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ is equal to $k \times m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ and $k \times m$ are equal.
 
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ and the product of $k$ and $m$ are equal.
 
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to $k \times m$.
+
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
+
+Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ is equal to the product of $k$ and $m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ is equal to the product of $k$ and $m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that $a - b$ and the product of $k$ and $m$ are equal.
+
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
+
 Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to $k \times m$.
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to $k \times m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to $k \times m$.
-
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ is equal to the product of $k$ and $m$.
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ is equal to the product of $k$ and $m$.
 
 Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ is equal to the product of $k$ and $m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
-
 Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ and the product of $k$ and $m$ are equal.
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to $k \times m$.
+
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ is equal to the product of $k$ and $m$.
 
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to $k \times m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to $k \times m$.
-
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ is equal to the product of $k$ and $m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that $a - b$ and the product of $k$ and $m$ are equal.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to $k \times m$.
 
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
-
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to $k \times m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to $k \times m$.
-
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
+
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to $k \times m$.
 
 Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
 
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to $k \times m$.
 
 Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and $k \times m$ are equal.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to $k \times m$.
 
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
 
-Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
-
 Definition. Let $a , b \in \Integer$. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists a natural number $k$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
+
+Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
 
 Definition. Let $a$ and $b$ be integers. Let $m \in \Natural$. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
 
-Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
-
-Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
-
 Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
 
+Definition. Let $a , b \in \Integer$. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
+
 Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ and the product of $k$ and $m$ are equal.
+
+Definition. Let $a$ and $b$ be integers. Let $m$ be a natural number. Then $\congruent {a}{b}{m}$ is a proposition defined as the proposition that there exists an element $k$ of $\Natural$, such that the difference between $a$ and $b$ is equal to the product of $k$ and $m$.
 
 Definition. The elements of $\mathrm{Enum}$ form a set.
 
@@ -788,241 +788,241 @@ Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q \neq 0$ and $x = \frac{ p}{q}$.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q \neq 0$ and $x$ is equal to $\frac{ p}{q}$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x = \frac{ p}{q}$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x = \frac{ p}{q}$.
-
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q \neq 0$ and $x$ and $\frac{ p}{q}$ are equal.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q \neq 0$ and $x$ is equal to $\frac{ p}{q}$.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q \neq 0$ and $x$ is equal to $\frac{ p}{q}$.
 
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q \neq 0$ and $x = \frac{ p}{q}$.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x = \frac{ p}{q}$.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x = \frac{ p}{q}$.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x = \frac{ p}{q}$.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x = \frac{ p}{q}$.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q \neq 0$ and $x$ is equal to $\frac{ p}{q}$.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q \neq 0$ and $x$ and $\frac{ p}{q}$ are equal.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q \neq 0$ and $x = \frac{ p}{q}$.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q \neq 0$ and $x$ is equal to the quotient of $p$ and $q$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x$ is equal to $\frac{ p}{q}$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x = \frac{ p}{q}$.
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x = \frac{ p}{q}$.
 
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q \neq 0$ and $x$ and the quotient of $p$ and $q$ are equal.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x$ and $\frac{ p}{q}$ are equal.
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x = \frac{ p}{q}$.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x$ and $\frac{ p}{q}$ are equal.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q \neq 0$ and $x$ is equal to $\frac{ p}{q}$.
-
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q \neq 0$ and $x$ is equal to the quotient of $p$ and $q$.
-
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
-
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x$ is equal to $\frac{ p}{q}$.
-
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x = \frac{ p}{q}$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x = \frac{ p}{q}$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x = \frac{ p}{q}$.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q \neq 0$ and $x$ is equal to the quotient of $p$ and $q$.
 
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q \neq 0$ and $x$ and $\frac{ p}{q}$ are equal.
 
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q \neq 0$ and $x$ is equal to $\frac{ p}{q}$.
+
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q \neq 0$ and $x$ and the quotient of $p$ and $q$ are equal.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x$ and $\frac{ p}{q}$ are equal.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x$ is equal to $\frac{ p}{q}$.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x$ and $\frac{ p}{q}$ are equal.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x$ and $\frac{ p}{q}$ are equal.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q \neq 0$ and $x$ is equal to the quotient of $p$ and $q$.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x$ and $\frac{ p}{q}$ are equal.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x = \frac{ p}{q}$.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x = \frac{ p}{q}$.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x = \frac{ p}{q}$.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q \neq 0$ and $x$ is equal to $\frac{ p}{q}$.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x = \frac{ p}{q}$.
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q \neq 0$ and $x$ and $\frac{ p}{q}$ are equal.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x$ and $\frac{ p}{q}$ are equal.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x$ is equal to $\frac{ p}{q}$.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x$ and $\frac{ p}{q}$ are equal.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x = \frac{ p}{q}$.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x = \frac{ p}{q}$.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q \neq 0$ and $x$ and $\frac{ p}{q}$ are equal.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x$ is equal to $\frac{ p}{q}$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x = \frac{ p}{q}$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x$ is equal to the quotient of $p$ and $q$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x$ is equal to the quotient of $p$ and $q$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x$ and $\frac{ p}{q}$ are equal.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x$ and the quotient of $p$ and $q$ are equal.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x$ and the quotient of $p$ and $q$ are equal.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q \neq 0$ and $x$ and the quotient of $p$ and $q$ are equal.
 
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q \neq 0$ and $x$ is equal to the quotient of $p$ and $q$.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x$ is equal to $\frac{ p}{q}$.
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x = \frac{ p}{q}$.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x$ and the quotient of $p$ and $q$ are equal.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ is equal to $\frac{ p}{q}$.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x$ and the quotient of $p$ and $q$ are equal.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x = \frac{ p}{q}$.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x$ is equal to the quotient of $p$ and $q$.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x$ is equal to the quotient of $p$ and $q$.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x$ is equal to the quotient of $p$ and $q$.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x$ is equal to the quotient of $p$ and $q$.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x$ is equal to $\frac{ p}{q}$.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q \neq 0$ and $x$ and the quotient of $p$ and $q$ are equal.
-
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x$ and $\frac{ p}{q}$ are equal.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ and $\frac{ p}{q}$ are equal.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ and $\frac{ p}{q}$ are equal.
-
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x$ and the quotient of $p$ and $q$ are equal.
-
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x$ and the quotient of $p$ and $q$ are equal.
-
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q \neq 0$ and $x$ is equal to the quotient of $p$ and $q$.
-
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
-
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ is equal to $\frac{ p}{q}$.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x$ and $\frac{ p}{q}$ are equal.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q \neq 0$ and $x$ and the quotient of $p$ and $q$ are equal.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ and $\frac{ p}{q}$ are equal.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ is equal to $\frac{ p}{q}$.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ and $\frac{ p}{q}$ are equal.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x = \frac{ p}{q}$.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q \neq 0$ and $x$ is equal to the quotient of $p$ and $q$.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ and $\frac{ p}{q}$ are equal.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x$ is equal to the quotient of $p$ and $q$.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ and $0$ are distinct and $x$ and the quotient of $p$ and $q$ are equal.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x$ is equal to the quotient of $p$ and $q$.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist integers $p$ and $q$, such that $q$ is distinct from $0$ and $x$ and the quotient of $p$ and $q$ are equal.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x$ and $\frac{ p}{q}$ are equal.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x$ is equal to $\frac{ p}{q}$.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ and $\frac{ p}{q}$ are equal.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x$ is equal to the quotient of $p$ and $q$.
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x = \frac{ p}{q}$.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x$ is equal to $\frac{ p}{q}$.
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ is equal to $\frac{ p}{q}$.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ and $\frac{ p}{q}$ are equal.
 
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x$ and the quotient of $p$ and $q$ are equal.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x$ is equal to the quotient of $p$ and $q$.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ and the quotient of $p$ and $q$ are equal.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ and the quotient of $p$ and $q$ are equal.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ is equal to the quotient of $p$ and $q$.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to the quotient of $p$ and $q$.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x$ is equal to $\frac{ p}{q}$.
 
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x$ and $\frac{ p}{q}$ are equal.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x$ is equal to the quotient of $p$ and $q$.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to the quotient of $p$ and $q$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ is equal to the quotient of $p$ and $q$.
-
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x$ is equal to $\frac{ p}{q}$.
-
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists $q \neq 0$ in $\Integer$, such that $x$ and the quotient of $p$ and $q$ are equal.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ and the quotient of $p$ and $q$ are equal.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ and the quotient of $p$ and $q$ are equal.
-
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x$ and $\frac{ p}{q}$ are equal.
-
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to the quotient of $p$ and $q$.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ is equal to the quotient of $p$ and $q$.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ and the quotient of $p$ and $q$ are equal.
-
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ and the quotient of $p$ and $q$ are equal.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x$ is equal to the quotient of $p$ and $q$.
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to the quotient of $p$ and $q$.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ and the quotient of $p$ and $q$ are equal.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x$ is equal to $\frac{ p}{q}$.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x$ and $\frac{ p}{q}$ are equal.
 
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x$ and the quotient of $p$ and $q$ are equal.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x = \frac{ p}{q}$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ and $0$ are distinct and $x = \frac{ p}{q}$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x = \frac{ p}{q}$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x = \frac{ p}{q}$.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x$ is equal to the quotient of $p$ and $q$.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x$ is equal to the quotient of $p$ and $q$.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x$ and the quotient of $p$ and $q$ are equal.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x = \frac{ p}{q}$.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ and $0$ are distinct and $x = \frac{ p}{q}$.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x = \frac{ p}{q}$.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x = \frac{ p}{q}$.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x = \frac{ p}{q}$.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ and $0$ are distinct and $x = \frac{ p}{q}$.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x = \frac{ p}{q}$.
-
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x = \frac{ p}{q}$.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x = \frac{ p}{q}$.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x = \frac{ p}{q}$.
 
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ and $0$ are distinct and $x$ is equal to $\frac{ p}{q}$.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ and $0$ are distinct and $x$ and $\frac{ p}{q}$ are equal.
 
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ is equal to $\frac{ p}{q}$.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x$ and $\frac{ p}{q}$ are equal.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ and $\frac{ p}{q}$ are equal.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ and $0$ are distinct and $x$ and $\frac{ p}{q}$ are equal.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x$ and $\frac{ p}{q}$ are equal.
 
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ and $\frac{ p}{q}$ are equal.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ and $\frac{ p}{q}$ are equal.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ and $0$ are distinct and $x$ is equal to $\frac{ p}{q}$.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ and $0$ are distinct and $x$ and $\frac{ p}{q}$ are equal.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ is equal to $\frac{ p}{q}$.
 
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ and $\frac{ p}{q}$ are equal.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
+
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x$ and $\frac{ p}{q}$ are equal.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ and $0$ are distinct and $x$ and $\frac{ p}{q}$ are equal.
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ and $\frac{ p}{q}$ are equal.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ and $\frac{ p}{q}$ are equal.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x$ is equal to the quotient of $p$ and $q$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ and $0$ are distinct and $x$ is equal to the quotient of $p$ and $q$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to the quotient of $p$ and $q$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ is equal to the quotient of $p$ and $q$.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x$ and the quotient of $p$ and $q$ are equal.
-
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ and $0$ are distinct and $x$ and the quotient of $p$ and $q$ are equal.
-
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ and the quotient of $p$ and $q$ are equal.
 
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ and the quotient of $p$ and $q$ are equal.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x$ is equal to the quotient of $p$ and $q$.
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x$ and the quotient of $p$ and $q$ are equal.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ and $0$ are distinct and $x$ is equal to the quotient of $p$ and $q$.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ and the quotient of $p$ and $q$ are equal.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ is equal to the quotient of $p$ and $q$.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x$ is equal to the quotient of $p$ and $q$.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to the quotient of $p$ and $q$.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ and $0$ are distinct and $x$ is equal to the quotient of $p$ and $q$.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to the quotient of $p$ and $q$.
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ and $0$ are distinct and $x$ and the quotient of $p$ and $q$ are equal.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ is equal to the quotient of $p$ and $q$.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x$ and the quotient of $p$ and $q$ are equal.
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ and the quotient of $p$ and $q$ are equal.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ and $0$ are distinct and $x$ and the quotient of $p$ and $q$ are equal.
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x$ and the quotient of $p$ and $q$ are equal.
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ and the quotient of $p$ and $q$ are equal.
 
-Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ and the quotient of $p$ and $q$ are equal.
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q$, such that $q$ is distinct from $0$ and $x$ is equal to the quotient of $p$ and $q$.
+
+Definition. Let $x$ be a real number. Then $x$ is rational, if there exists an integer $p$, such that there exists an element $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to the quotient of $p$ and $q$.
 
 Definition. Let $x \in \Real$. Then $x$ is irrational, if $x$ is not rational.
 
@@ -1042,9 +1042,9 @@ Definition. Let $x$ be a real number. Then $x ^{ 2}$ is an element of $\Real$ de
 
 Definition. Let $x \in \Real$. Then the square of $x$ is an element of $\Real$ defined as $x ^ {2}$.
 
-Definition. Let $x$ be a real number. Then the square of $x$ is an element of $\Real$ defined as $x ^ {2}$.
-
 Definition. Let $x \in \Real$. Then $x ^{ 2}$ is a real number defined as the exponentiation of $x$ to $2$.
+
+Definition. Let $x$ be a real number. Then the square of $x$ is an element of $\Real$ defined as $x ^ {2}$.
 
 Definition. Let $x$ be a real number. Then $x ^{ 2}$ is a real number defined as the exponentiation of $x$ to $2$.
 
@@ -1066,9 +1066,9 @@ Definition. Let $P$ be a polynomial. Then the degree of $P$ is a natural number.
 
 Definition. Let $P$ be a polynomial. Then the degree of $P$ is an element of $\Natural$.
 
-Definition. Let $c$ be a complex. Let $P$ be a polynomial. Then we can say that $c$ is a root of $P$.
-
 Definition. Let $c \in \Complex$. Let $P$ be a polynomial. Then we can say that $c$ is a root of $P$.
+
+Definition. Let $c$ be a complex. Let $P$ be a polynomial. Then we can say that $c$ is a root of $P$.
 
 Definition. Let $A$ be a set. Then $| A |$ is a cardinal.
 
@@ -1076,9 +1076,9 @@ Definition. Let $A$ be a set. Then the cardinality of $A$ is a cardinal.
 
 Definition. Let $A$ be a set. Then $A$ is denumerable, if $| A | = | \Natural |$.
 
-Definition. Let $A$ be a set. Then $A$ is denumerable, if $| A |$ is equal to $| \Natural |$.
-
 Definition. Let $A$ be a set. Then $A$ is denumerable, if $| A |$ and $| \Natural |$ are equal.
+
+Definition. Let $A$ be a set. Then $A$ is denumerable, if $| A |$ is equal to $| \Natural |$.
 
 Definition. Let $A$ be a set. Then $A$ is denumerable, if the cardinality of $A$ is equal to $| \Natural |$.
 
@@ -1088,13 +1088,13 @@ Definition. Let $A$ be a set. Then $A$ is denumerable, if the cardinality of $A$
 
 Definition. Let $A$ be a set. Then $A$ is denumerable, if $| A |$ and the cardinality of $\Natural$ are equal.
 
-Definition. Let $A$ be a set. Then $A$ is denumerable, if the cardinality of $A$ is equal to the cardinality of $\Natural$.
-
-Definition. Let $A$ be a set. Then $A$ is denumerable, if $| A |$ is equal to the cardinality of the set of natural numbers.
-
 Definition. Let $A$ be a set. Then $A$ is denumerable, if the cardinality of $A$ and the cardinality of $\Natural$ are equal.
 
+Definition. Let $A$ be a set. Then $A$ is denumerable, if the cardinality of $A$ is equal to the cardinality of $\Natural$.
+
 Definition. Let $A$ be a set. Then $A$ is denumerable, if $| A |$ and the cardinality of the set of natural numbers are equal.
+
+Definition. Let $A$ be a set. Then $A$ is denumerable, if $| A |$ is equal to the cardinality of the set of natural numbers.
 
 Definition. Let $A$ be a set. Then $A$ is denumerable, if the cardinality of $A$ is equal to the cardinality of the set of natural numbers.
 
@@ -1126,11 +1126,11 @@ Definition. Let $v$ be a vector. Then $\| v \|$ is a real number defined as the 
 
 Definition. Let $v$ be a vector. Then the norm of $v$ is a real number defined as the norm of $v$.
 
-Definition. Let $v$ be a vector. Then $\| v \|$ is an element of $\Real$ defined as $\| v \|$.
-
 Definition. Let $v$ be a vector. Then the length of $v$ is a real number defined as the norm of $v$.
 
 Definition. Let $v$ be a vector. Then the norm of $v$ is a real number defined as the length of $v$.
+
+Definition. Let $v$ be a vector. Then $\| v \|$ is an element of $\Real$ defined as $\| v \|$.
 
 Definition. Let $v$ be a vector. Then the length of $v$ is a real number defined as the length of $v$.
 
@@ -1152,17 +1152,17 @@ Definition. Let $v$ be a vector. Then the length of $v$ is an element of $\Real$
 
 Definition. Let $x , y \in \Natural$. Then $\left(\frac{ x }{ y }\right)$ is an integer.
 
-Definition. Let $x$ and $y$ be natural numbers. Then $\left(\frac{ x }{ y }\right)$ is an integer.
-
 Definition. Let $x , y \in \Natural$. Then the Legendre symbol of $x$ over $y$ is an integer.
+
+Definition. Let $x$ and $y$ be natural numbers. Then $\left(\frac{ x }{ y }\right)$ is an integer.
 
 Definition. Let $x$ and $y$ be natural numbers. Then the Legendre symbol of $x$ over $y$ is an integer.
 
 Definition. Let $x , y \in \Natural$. Then $\left(\frac{ x }{ y }\right)$ is an element of $\Integer$.
 
-Definition. Let $x$ and $y$ be natural numbers. Then $\left(\frac{ x }{ y }\right)$ is an element of $\Integer$.
-
 Definition. Let $x , y \in \Natural$. Then the Legendre symbol of $x$ over $y$ is an element of $\Integer$.
+
+Definition. Let $x$ and $y$ be natural numbers. Then $\left(\frac{ x }{ y }\right)$ is an element of $\Integer$.
 
 Definition. Let $x$ and $y$ be natural numbers. Then the Legendre symbol of $x$ over $y$ is an element of $\Integer$.
 
@@ -1192,63 +1192,61 @@ Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is an element of $\
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of $n !$ and $k ! \times (n - k)!$.
 
-Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as $\frac{ n !}{k ! \times (n - k)!}$.
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as $\frac{ n !}{k ! \times (n - k)!}$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of $n !$ and $k ! \times (n - k)!$.
 
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as $\frac{ n !}{k ! \times (n - k)!}$.
-
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of $n !$ and $k ! \times (n - k)!$.
+
+Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as $\frac{ n !}{k ! \times (n - k)!}$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of the factorial of $n$ and $k ! \times (n - k)!$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of $n !$ and the product of $k !$ and $(n - k)!$.
 
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as $\frac{ n !}{k ! \times (n - k)!}$.
+
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as $\frac{ n !}{k ! \times (n - k)!}$.
+
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and $k ! \times (n - k)!$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of $n !$ and $k ! \times (n - k)!$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of the factorial of $n$ and $k ! \times (n - k)!$.
 
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as $\frac{ n !}{k ! \times (n - k)!}$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and $k ! \times (n - k)!$.
+Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and $k ! \times (n - k)!$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of $n !$ and the product of $k !$ and $(n - k)!$.
-
-Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and $k ! \times (n - k)!$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and $(n - k)!$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of $n !$ and the product of $k !$ and the factorial of $n - k$.
 
-Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as $\frac{ n !}{k ! \times (n - k)!}$.
-
-Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and $k ! \times (n - k)!$.
-
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of the factorial of $n$ and the product of $k !$ and $(n - k)!$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of $n !$ and the product of the factorial of $k$ and $(n - k)!$.
 
-Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and $k ! \times (n - k)!$.
-
 Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and $k ! \times (n - k)!$.
 
-Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and $(n - k)!$.
+Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as $\frac{ n !}{k ! \times (n - k)!}$.
+
+Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and $k ! \times (n - k)!$.
+
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and $k ! \times (n - k)!$.
+
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of $k !$ and $(n - k)!$.
+
+Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and $k ! \times (n - k)!$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of $n !$ and the product of $k !$ and the factorial of $n - k$.
 
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and $k ! \times (n - k)!$.
+Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and $(n - k)!$.
+
+Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and the factorial of $n - k$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of the factorial of $n$ and the product of $k !$ and $(n - k)!$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of $n !$ and the product of the factorial of $k$ and $(n - k)!$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of $k !$ and $(n - k)!$.
-
-Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and the factorial of $n - k$.
-
-Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and $k ! \times (n - k)!$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of $k !$ and $(n - k)!$.
 
@@ -1258,15 +1256,25 @@ Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is a natural number
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of $n - k$.
 
-Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and $k ! \times (n - k)!$.
+Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and $k ! \times (n - k)!$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and $(n - k)!$.
 
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and $k ! \times (n - k)!$.
+
+Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and $k ! \times (n - k)!$.
+
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and $(n - k)!$.
+
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of $k !$ and $(n - k)!$.
+
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of $k !$ and the factorial of $n - k$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and the factorial of $n - k$.
 
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and $k ! \times (n - k)!$.
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of $k !$ and $(n - k)!$.
+
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of the factorial of $k$ and $(n - k)!$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of $k !$ and $(n - k)!$.
 
@@ -1276,31 +1284,33 @@ Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is a natu
 
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of $n - k$.
 
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and $(n - k)!$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of $k !$ and the factorial of $n - k$.
-
-Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and $(n - k)!$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of $k !$ and $(n - k)!$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of the factorial of $k$ and $(n - k)!$.
-
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of $k !$ and the factorial of $n - k$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of $n - k$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of $n !$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
 
-Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and $k ! \times (n - k)!$.
+Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and $(n - k)!$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and $(n - k)!$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of $n - k$.
 
+Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and $k ! \times (n - k)!$.
+
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and $(n - k)!$.
 
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and the factorial of $n - k$.
+
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of $k !$ and the factorial of $n - k$.
+
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of $k !$ and $(n - k)!$.
+
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of the factorial of $k$ and $(n - k)!$.
+
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of $k !$ and the factorial of $n - k$.
+
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of $n - k$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of $k !$ and $(n - k)!$.
 
@@ -1312,31 +1322,25 @@ Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an ele
 
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of $n !$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
 
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and the factorial of $n - k$.
-
-Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and $(n - k)!$.
-
-Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of $n - k$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of $k !$ and $(n - k)!$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of the factorial of $k$ and $(n - k)!$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of $k !$ and the factorial of $n - k$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of $n - k$.
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and $(n - k)!$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
 
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and $(n - k)!$.
+Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of $n - k$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of $n - k$.
+
+Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and $(n - k)!$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of the factorial of $n$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and the factorial of $n - k$.
+
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of $k !$ and the factorial of $n - k$.
+
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of $n - k$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of $k !$ and $(n - k)!$.
 
@@ -1346,25 +1350,21 @@ Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of
 
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of $n - k$.
 
-Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
+
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and $(n - k)!$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and $(n - k)!$.
+
+Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
+
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of $n - k$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of $n - k$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of the factorial of $n$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of $k !$ and the factorial of $n - k$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of $n - k$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and $(n - k)!$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of $n - k$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
 
@@ -1376,25 +1376,25 @@ Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of
 
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of $n - k$.
 
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
+
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and $(n - k)!$.
 
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of $n - k$.
+
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of $n - k$.
+
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
+
+Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
 
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
-
 Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is a natural number defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of $n - k$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
-
-Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
 
 Definition. Let $n , k \in \Natural$. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
 
@@ -1402,25 +1402,25 @@ Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of
 
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of $n - k$.
 
-Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
-
-Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
-
-Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
-
 Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
 
 Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
 
+Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
+
+Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
+
 Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
+
+Definition. Let $n$ and $k$ be natural numbers. Then $\binom{ n }{ k}$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of $k !$ and the factorial of the difference between $n$ and $k$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of $n !$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
 
-Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
-
 Definition. Let $n , k \in \Natural$. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
+
+Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is a natural number defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
 
 Definition. Let $n$ and $k$ be natural numbers. Then the binomial coefficient of $n$ over $k$ is an element of $\Natural$ defined as the quotient of the factorial of $n$ and the product of the factorial of $k$ and the factorial of the difference between $n$ and $k$.
 
@@ -1478,9 +1478,9 @@ Definition. Let $x \in \Real$. Then $\cos x$ is an element of $\Real$ defined as
 
 Definition. Let $x$ be a real number. Then the cosine of $x$ is a real number defined as $\sin \frac{ \pi}{2}- x$.
 
-Definition. Let $x$ be a real number. Then $\cos x$ is an element of $\Real$ defined as $\sin \frac{ \pi}{2}- x$.
-
 Definition. Let $x \in \Real$. Then the cosine of $x$ is a real number defined as the sine of $\frac{ \pi}{2}- x$.
+
+Definition. Let $x$ be a real number. Then $\cos x$ is an element of $\Real$ defined as $\sin \frac{ \pi}{2}- x$.
 
 Definition. Let $x \in \Real$. Then $\cos x$ is an element of $\Real$ defined as the sine of $\frac{ \pi}{2}- x$.
 
@@ -1494,37 +1494,37 @@ Definition. Let $x$ be a real number. Then the cosine of $x$ is an element of $\
 
 Definition. Let $x \in \Real$. Then the cosine of $x$ is an element of $\Real$ defined as the sine of $\frac{ \pi}{2}- x$.
 
-Definition. Let $x$ be a real number. Then the cosine of $x$ is an element of $\Real$ defined as the sine of $\frac{ \pi}{2}- x$.
-
 Definition. Let $x \in \Real$. Then $\cos x$ is a real number defined as the sine of the difference between $\frac{ \pi}{2}$ and $x$.
+
+Definition. Let $x$ be a real number. Then the cosine of $x$ is an element of $\Real$ defined as the sine of $\frac{ \pi}{2}- x$.
 
 Definition. Let $x$ be a real number. Then $\cos x$ is a real number defined as the sine of the difference between $\frac{ \pi}{2}$ and $x$.
 
 Definition. Let $x \in \Real$. Then the cosine of $x$ is a real number defined as the sine of the difference between $\frac{ \pi}{2}$ and $x$.
 
+Definition. Let $x \in \Real$. Then $\cos x$ is a real number defined as the sine of the difference between the quotient of $\pi$ and $2$ and $x$.
+
 Definition. Let $x \in \Real$. Then $\cos x$ is an element of $\Real$ defined as the sine of the difference between $\frac{ \pi}{2}$ and $x$.
 
 Definition. Let $x$ be a real number. Then the cosine of $x$ is a real number defined as the sine of the difference between $\frac{ \pi}{2}$ and $x$.
 
-Definition. Let $x \in \Real$. Then $\cos x$ is a real number defined as the sine of the difference between the quotient of $\pi$ and $2$ and $x$.
+Definition. Let $x$ be a real number. Then $\cos x$ is a real number defined as the sine of the difference between the quotient of $\pi$ and $2$ and $x$.
 
 Definition. Let $x$ be a real number. Then $\cos x$ is an element of $\Real$ defined as the sine of the difference between $\frac{ \pi}{2}$ and $x$.
 
-Definition. Let $x$ be a real number. Then $\cos x$ is a real number defined as the sine of the difference between the quotient of $\pi$ and $2$ and $x$.
+Definition. Let $x \in \Real$. Then the cosine of $x$ is a real number defined as the sine of the difference between the quotient of $\pi$ and $2$ and $x$.
 
 Definition. Let $x \in \Real$. Then the cosine of $x$ is an element of $\Real$ defined as the sine of the difference between $\frac{ \pi}{2}$ and $x$.
 
-Definition. Let $x \in \Real$. Then the cosine of $x$ is a real number defined as the sine of the difference between the quotient of $\pi$ and $2$ and $x$.
-
 Definition. Let $x \in \Real$. Then $\cos x$ is a real number defined as the sine of the difference between the quotient of the number \(\pi\) and $2$ and $x$.
-
-Definition. Let $x$ be a real number. Then the cosine of $x$ is an element of $\Real$ defined as the sine of the difference between $\frac{ \pi}{2}$ and $x$.
 
 Definition. Let $x \in \Real$. Then $\cos x$ is an element of $\Real$ defined as the sine of the difference between the quotient of $\pi$ and $2$ and $x$.
 
 Definition. Let $x$ be a real number. Then the cosine of $x$ is a real number defined as the sine of the difference between the quotient of $\pi$ and $2$ and $x$.
 
 Definition. Let $x$ be a real number. Then $\cos x$ is a real number defined as the sine of the difference between the quotient of the number \(\pi\) and $2$ and $x$.
+
+Definition. Let $x$ be a real number. Then the cosine of $x$ is an element of $\Real$ defined as the sine of the difference between $\frac{ \pi}{2}$ and $x$.
 
 Definition. Let $x$ be a real number. Then $\cos x$ is an element of $\Real$ defined as the sine of the difference between the quotient of $\pi$ and $2$ and $x$.
 
@@ -1550,69 +1550,69 @@ Definition. Let $x$ be a real number. Then $\tan x$ is a real number defined as 
 
 Definition. Let $x \in \Real$. Then the tangent of $x$ is a real number defined as $\frac{ \sin x}{\cos x}$.
 
-Definition. Let $x \in \Real$. Then $\tan x$ is an element of $\Real$ defined as $\frac{ \sin x}{\cos x}$.
-
 Definition. Let $x \in \Real$. Then $\tan x$ is a real number defined as the quotient of $\sin x$ and $\cos x$.
+
+Definition. Let $x \in \Real$. Then $\tan x$ is an element of $\Real$ defined as $\frac{ \sin x}{\cos x}$.
 
 Definition. Let $x$ be a real number. Then the tangent of $x$ is a real number defined as $\frac{ \sin x}{\cos x}$.
 
-Definition. Let $x$ be a real number. Then $\tan x$ is an element of $\Real$ defined as $\frac{ \sin x}{\cos x}$.
-
 Definition. Let $x$ be a real number. Then $\tan x$ is a real number defined as the quotient of $\sin x$ and $\cos x$.
 
-Definition. Let $x \in \Real$. Then $\tan x$ is a real number defined as the quotient of the sine of $x$ and $\cos x$.
+Definition. Let $x$ be a real number. Then $\tan x$ is an element of $\Real$ defined as $\frac{ \sin x}{\cos x}$.
 
-Definition. Let $x \in \Real$. Then the tangent of $x$ is an element of $\Real$ defined as $\frac{ \sin x}{\cos x}$.
+Definition. Let $x \in \Real$. Then $\tan x$ is a real number defined as the quotient of the sine of $x$ and $\cos x$.
 
 Definition. Let $x \in \Real$. Then $\tan x$ is a real number defined as the quotient of $\sin x$ and the cosine of $x$.
 
 Definition. Let $x \in \Real$. Then the tangent of $x$ is a real number defined as the quotient of $\sin x$ and $\cos x$.
 
-Definition. Let $x$ be a real number. Then $\tan x$ is a real number defined as the quotient of the sine of $x$ and $\cos x$.
+Definition. Let $x \in \Real$. Then the tangent of $x$ is an element of $\Real$ defined as $\frac{ \sin x}{\cos x}$.
 
 Definition. Let $x \in \Real$. Then $\tan x$ is an element of $\Real$ defined as the quotient of $\sin x$ and $\cos x$.
 
-Definition. Let $x$ be a real number. Then the tangent of $x$ is an element of $\Real$ defined as $\frac{ \sin x}{\cos x}$.
+Definition. Let $x$ be a real number. Then $\tan x$ is a real number defined as the quotient of the sine of $x$ and $\cos x$.
 
 Definition. Let $x$ be a real number. Then $\tan x$ is a real number defined as the quotient of $\sin x$ and the cosine of $x$.
 
 Definition. Let $x$ be a real number. Then the tangent of $x$ is a real number defined as the quotient of $\sin x$ and $\cos x$.
 
-Definition. Let $x$ be a real number. Then $\tan x$ is an element of $\Real$ defined as the quotient of $\sin x$ and $\cos x$.
+Definition. Let $x$ be a real number. Then the tangent of $x$ is an element of $\Real$ defined as $\frac{ \sin x}{\cos x}$.
 
 Definition. Let $x \in \Real$. Then $\tan x$ is a real number defined as the quotient of the sine of $x$ and the cosine of $x$.
 
 Definition. Let $x \in \Real$. Then the tangent of $x$ is a real number defined as the quotient of the sine of $x$ and $\cos x$.
 
+Definition. Let $x$ be a real number. Then $\tan x$ is an element of $\Real$ defined as the quotient of $\sin x$ and $\cos x$.
+
 Definition. Let $x \in \Real$. Then the tangent of $x$ is a real number defined as the quotient of $\sin x$ and the cosine of $x$.
 
 Definition. Let $x \in \Real$. Then $\tan x$ is an element of $\Real$ defined as the quotient of the sine of $x$ and $\cos x$.
 
-Definition. Let $x$ be a real number. Then $\tan x$ is a real number defined as the quotient of the sine of $x$ and the cosine of $x$.
-
 Definition. Let $x \in \Real$. Then $\tan x$ is an element of $\Real$ defined as the quotient of $\sin x$ and the cosine of $x$.
 
-Definition. Let $x$ be a real number. Then the tangent of $x$ is a real number defined as the quotient of the sine of $x$ and $\cos x$.
+Definition. Let $x$ be a real number. Then $\tan x$ is a real number defined as the quotient of the sine of $x$ and the cosine of $x$.
 
 Definition. Let $x \in \Real$. Then the tangent of $x$ is an element of $\Real$ defined as the quotient of $\sin x$ and $\cos x$.
+
+Definition. Let $x$ be a real number. Then the tangent of $x$ is a real number defined as the quotient of the sine of $x$ and $\cos x$.
 
 Definition. Let $x$ be a real number. Then the tangent of $x$ is a real number defined as the quotient of $\sin x$ and the cosine of $x$.
 
 Definition. Let $x$ be a real number. Then $\tan x$ is an element of $\Real$ defined as the quotient of the sine of $x$ and $\cos x$.
 
+Definition. Let $x \in \Real$. Then the tangent of $x$ is a real number defined as the quotient of the sine of $x$ and the cosine of $x$.
+
 Definition. Let $x$ be a real number. Then $\tan x$ is an element of $\Real$ defined as the quotient of $\sin x$ and the cosine of $x$.
 
 Definition. Let $x$ be a real number. Then the tangent of $x$ is an element of $\Real$ defined as the quotient of $\sin x$ and $\cos x$.
-
-Definition. Let $x \in \Real$. Then the tangent of $x$ is a real number defined as the quotient of the sine of $x$ and the cosine of $x$.
 
 Definition. Let $x \in \Real$. Then $\tan x$ is an element of $\Real$ defined as the quotient of the sine of $x$ and the cosine of $x$.
 
 Definition. Let $x \in \Real$. Then the tangent of $x$ is an element of $\Real$ defined as the quotient of the sine of $x$ and $\cos x$.
 
-Definition. Let $x$ be a real number. Then the tangent of $x$ is a real number defined as the quotient of the sine of $x$ and the cosine of $x$.
-
 Definition. Let $x \in \Real$. Then the tangent of $x$ is an element of $\Real$ defined as the quotient of $\sin x$ and the cosine of $x$.
+
+Definition. Let $x$ be a real number. Then the tangent of $x$ is a real number defined as the quotient of the sine of $x$ and the cosine of $x$.
 
 Definition. Let $x$ be a real number. Then $\tan x$ is an element of $\Real$ defined as the quotient of the sine of $x$ and the cosine of $x$.
 
@@ -1676,9 +1676,9 @@ Definition. Let $x$ and $y$ be vectors. Then the angle between $x$ and $y$ is a 
 
 Definition. Let $x$ and $y$ be vectors. Then the angle between $x$ and $y$ is an element of $\Real$.
 
-Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is a real number defined as the product of $\| u \| \times \| v \|$ and the cosine of the angle between $u$ and $v$.
-
 Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is a real number defined as the product of $\| u \|$, $\| v \|$ and the cosine of the angle between $u$ and $v$.
+
+Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is a real number defined as the product of $\| u \| \times \| v \|$ and the cosine of the angle between $u$ and $v$.
 
 Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is a real number defined as the product of $\| u \|$, the norm of $v$ and the cosine of the angle between $u$ and $v$.
 
@@ -1688,17 +1688,17 @@ Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is a real number define
 
 Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is a real number defined as the product of the length of $u$, $\| v \|$ and the cosine of the angle between $u$ and $v$.
 
-Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is an element of $\Real$ defined as the product of $\| u \| \times \| v \|$ and the cosine of the angle between $u$ and $v$.
-
 Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is a real number defined as the product of the norm of $u$, the norm of $v$ and the cosine of the angle between $u$ and $v$.
-
-Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is an element of $\Real$ defined as the product of $\| u \|$, $\| v \|$ and the cosine of the angle between $u$ and $v$.
 
 Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is a real number defined as the product of the length of $u$, the norm of $v$ and the cosine of the angle between $u$ and $v$.
 
 Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is a real number defined as the product of the norm of $u$, the length of $v$ and the cosine of the angle between $u$ and $v$.
 
+Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is an element of $\Real$ defined as the product of $\| u \|$, $\| v \|$ and the cosine of the angle between $u$ and $v$.
+
 Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is a real number defined as the product of the length of $u$, the length of $v$ and the cosine of the angle between $u$ and $v$.
+
+Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is an element of $\Real$ defined as the product of $\| u \| \times \| v \|$ and the cosine of the angle between $u$ and $v$.
 
 Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is an element of $\Real$ defined as the product of $\| u \|$, the norm of $v$ and the cosine of the angle between $u$ and $v$.
 
@@ -1706,29 +1706,27 @@ Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is an element of $\Real
 
 Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is an element of $\Real$ defined as the product of $\| u \|$, the length of $v$ and the cosine of the angle between $u$ and $v$.
 
+Definition. Let $u$ and $v$ be vectors. Then the dot product of $u$ and $v$ is a real number defined as the product of $\| u \|$, $\| v \|$ and the cosine of the angle between $u$ and $v$.
+
 Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is an element of $\Real$ defined as the product of the length of $u$, $\| v \|$ and the cosine of the angle between $u$ and $v$.
 
 Definition. Let $u$ and $v$ be vectors. Then the dot product of $u$ and $v$ is a real number defined as the product of $\| u \| \times \| v \|$ and the cosine of the angle between $u$ and $v$.
 
-Definition. Let $u$ and $v$ be vectors. Then the dot product of $u$ and $v$ is a real number defined as the product of $\| u \|$, $\| v \|$ and the cosine of the angle between $u$ and $v$.
-
 Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is an element of $\Real$ defined as the product of the norm of $u$, the norm of $v$ and the cosine of the angle between $u$ and $v$.
+
+Definition. Let $u$ and $v$ be vectors. Then the dot product of $u$ and $v$ is a real number defined as the product of $\| u \|$, the norm of $v$ and the cosine of the angle between $u$ and $v$.
 
 Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is an element of $\Real$ defined as the product of the length of $u$, the norm of $v$ and the cosine of the angle between $u$ and $v$.
 
 Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is an element of $\Real$ defined as the product of the norm of $u$, the length of $v$ and the cosine of the angle between $u$ and $v$.
 
-Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is an element of $\Real$ defined as the product of the length of $u$, the length of $v$ and the cosine of the angle between $u$ and $v$.
-
-Definition. Let $u$ and $v$ be vectors. Then the dot product of $u$ and $v$ is a real number defined as the product of $\| u \|$, the norm of $v$ and the cosine of the angle between $u$ and $v$.
-
 Definition. Let $u$ and $v$ be vectors. Then the dot product of $u$ and $v$ is a real number defined as the product of the norm of $u$, $\| v \|$ and the cosine of the angle between $u$ and $v$.
 
 Definition. Let $u$ and $v$ be vectors. Then the dot product of $u$ and $v$ is a real number defined as the product of $\| u \|$, the length of $v$ and the cosine of the angle between $u$ and $v$.
 
-Definition. Let $u$ and $v$ be vectors. Then the dot product of $u$ and $v$ is a real number defined as the product of the length of $u$, $\| v \|$ and the cosine of the angle between $u$ and $v$.
+Definition. Let $u$ and $v$ be vectors. Then $u \cdot v$ is an element of $\Real$ defined as the product of the length of $u$, the length of $v$ and the cosine of the angle between $u$ and $v$.
 
-Definition. Let $u$ and $v$ be vectors. Then the dot product of $u$ and $v$ is an element of $\Real$ defined as the product of $\| u \| \times \| v \|$ and the cosine of the angle between $u$ and $v$.
+Definition. Let $u$ and $v$ be vectors. Then the dot product of $u$ and $v$ is a real number defined as the product of the length of $u$, $\| v \|$ and the cosine of the angle between $u$ and $v$.
 
 Definition. Let $u$ and $v$ be vectors. Then the dot product of $u$ and $v$ is a real number defined as the product of the norm of $u$, the norm of $v$ and the cosine of the angle between $u$ and $v$.
 
@@ -1739,6 +1737,8 @@ Definition. Let $u$ and $v$ be vectors. Then the dot product of $u$ and $v$ is a
 Definition. Let $u$ and $v$ be vectors. Then the dot product of $u$ and $v$ is a real number defined as the product of the norm of $u$, the length of $v$ and the cosine of the angle between $u$ and $v$.
 
 Definition. Let $u$ and $v$ be vectors. Then the dot product of $u$ and $v$ is a real number defined as the product of the length of $u$, the length of $v$ and the cosine of the angle between $u$ and $v$.
+
+Definition. Let $u$ and $v$ be vectors. Then the dot product of $u$ and $v$ is an element of $\Real$ defined as the product of $\| u \| \times \| v \|$ and the cosine of the angle between $u$ and $v$.
 
 Definition. Let $u$ and $v$ be vectors. Then the dot product of $u$ and $v$ is an element of $\Real$ defined as the product of $\| u \|$, the norm of $v$ and the cosine of the angle between $u$ and $v$.
 
@@ -1760,29 +1760,29 @@ Definition. Let $u$ and $v$ be vectors. Then $u \perp v$, if the angle between $
 
 Definition. Let $u$ and $v$ be vectors. Then $u \perp v$, if the angle between $u$ and $v$ and $\frac{ \pi}{2}$ are equal.
 
-Definition. Let $u$ and $v$ be vectors. Then $u \perp v$, if the angle between $u$ and $v$ is equal to the quotient of $\pi$ and $2$.
-
-Definition. Let $u$ and $v$ be vectors. Then $u$ is orthogonal to $v$, if the angle between $u$ and $v$ is equal to $\frac{ \pi}{2}$.
-
 Definition. Let $u$ and $v$ be vectors. Then $u \perp v$, if the angle between $u$ and $v$ and the quotient of $\pi$ and $2$ are equal.
+
+Definition. Let $u$ and $v$ be vectors. Then $u \perp v$, if the angle between $u$ and $v$ is equal to the quotient of $\pi$ and $2$.
 
 Definition. Let $u$ and $v$ be vectors. Then $u$ is orthogonal to $v$, if the angle between $u$ and $v$ and $\frac{ \pi}{2}$ are equal.
 
-Definition. Let $u$ and $v$ be vectors. Then $u$ and $v$ are orthogonal, if the angle between $u$ and $v$ is equal to $\frac{ \pi}{2}$.
-
-Definition. Let $u$ and $v$ be vectors. Then $u$ is perpendicular to $v$, if the angle between $u$ and $v$ is equal to $\frac{ \pi}{2}$.
+Definition. Let $u$ and $v$ be vectors. Then $u$ is orthogonal to $v$, if the angle between $u$ and $v$ is equal to $\frac{ \pi}{2}$.
 
 Definition. Let $u$ and $v$ be vectors. Then $u$ and $v$ are orthogonal, if the angle between $u$ and $v$ and $\frac{ \pi}{2}$ are equal.
 
+Definition. Let $u$ and $v$ be vectors. Then $u$ and $v$ are orthogonal, if the angle between $u$ and $v$ is equal to $\frac{ \pi}{2}$.
+
 Definition. Let $u$ and $v$ be vectors. Then $u$ is perpendicular to $v$, if the angle between $u$ and $v$ and $\frac{ \pi}{2}$ are equal.
 
-Definition. Let $u$ and $v$ be vectors. Then $u$ and $v$ are perpendicular, if the angle between $u$ and $v$ is equal to $\frac{ \pi}{2}$.
+Definition. Let $u$ and $v$ be vectors. Then $u$ is perpendicular to $v$, if the angle between $u$ and $v$ is equal to $\frac{ \pi}{2}$.
 
 Definition. Let $u$ and $v$ be vectors. Then $u$ and $v$ are perpendicular, if the angle between $u$ and $v$ and $\frac{ \pi}{2}$ are equal.
 
-Definition. Let $u$ and $v$ be vectors. Then $u \perp v$, if the angle between $u$ and $v$ is equal to the quotient of the number \(\pi\) and $2$.
+Definition. Let $u$ and $v$ be vectors. Then $u$ and $v$ are perpendicular, if the angle between $u$ and $v$ is equal to $\frac{ \pi}{2}$.
 
 Definition. Let $u$ and $v$ be vectors. Then $u \perp v$, if the angle between $u$ and $v$ and the quotient of the number \(\pi\) and $2$ are equal.
+
+Definition. Let $u$ and $v$ be vectors. Then $u \perp v$, if the angle between $u$ and $v$ is equal to the quotient of the number \(\pi\) and $2$.
 
 Definition. Let $u$ and $v$ be vectors. Then $u$ is orthogonal to $v$, if the angle between $u$ and $v$ is equal to the quotient of $\pi$ and $2$.
 
@@ -1790,9 +1790,9 @@ Definition. Let $u$ and $v$ be vectors. Then $u$ is orthogonal to $v$, if the an
 
 Definition. Let $u$ and $v$ be vectors. Then $u$ and $v$ are orthogonal, if the angle between $u$ and $v$ is equal to the quotient of $\pi$ and $2$.
 
-Definition. Let $u$ and $v$ be vectors. Then $u$ is perpendicular to $v$, if the angle between $u$ and $v$ is equal to the quotient of $\pi$ and $2$.
-
 Definition. Let $u$ and $v$ be vectors. Then $u$ and $v$ are orthogonal, if the angle between $u$ and $v$ and the quotient of $\pi$ and $2$ are equal.
+
+Definition. Let $u$ and $v$ be vectors. Then $u$ is perpendicular to $v$, if the angle between $u$ and $v$ is equal to the quotient of $\pi$ and $2$.
 
 Definition. Let $u$ and $v$ be vectors. Then $u$ is perpendicular to $v$, if the angle between $u$ and $v$ and the quotient of $\pi$ and $2$ are equal.
 
@@ -1800,17 +1800,17 @@ Definition. Let $u$ and $v$ be vectors. Then $u$ and $v$ are perpendicular, if t
 
 Definition. Let $u$ and $v$ be vectors. Then $u$ and $v$ are perpendicular, if the angle between $u$ and $v$ and the quotient of $\pi$ and $2$ are equal.
 
-Definition. Let $u$ and $v$ be vectors. Then $u$ is orthogonal to $v$, if the angle between $u$ and $v$ is equal to the quotient of the number \(\pi\) and $2$.
-
 Definition. Let $u$ and $v$ be vectors. Then $u$ is orthogonal to $v$, if the angle between $u$ and $v$ and the quotient of the number \(\pi\) and $2$ are equal.
 
-Definition. Let $u$ and $v$ be vectors. Then $u$ and $v$ are orthogonal, if the angle between $u$ and $v$ is equal to the quotient of the number \(\pi\) and $2$.
+Definition. Let $u$ and $v$ be vectors. Then $u$ is orthogonal to $v$, if the angle between $u$ and $v$ is equal to the quotient of the number \(\pi\) and $2$.
 
-Definition. Let $u$ and $v$ be vectors. Then $u$ is perpendicular to $v$, if the angle between $u$ and $v$ is equal to the quotient of the number \(\pi\) and $2$.
+Definition. Let $u$ and $v$ be vectors. Then $u$ and $v$ are orthogonal, if the angle between $u$ and $v$ is equal to the quotient of the number \(\pi\) and $2$.
 
 Definition. Let $u$ and $v$ be vectors. Then $u$ and $v$ are orthogonal, if the angle between $u$ and $v$ and the quotient of the number \(\pi\) and $2$ are equal.
 
 Definition. Let $u$ and $v$ be vectors. Then $u$ is perpendicular to $v$, if the angle between $u$ and $v$ and the quotient of the number \(\pi\) and $2$ are equal.
+
+Definition. Let $u$ and $v$ be vectors. Then $u$ is perpendicular to $v$, if the angle between $u$ and $v$ is equal to the quotient of the number \(\pi\) and $2$.
 
 Definition. Let $u$ and $v$ be vectors. Then $u$ and $v$ are perpendicular, if the angle between $u$ and $v$ is equal to the quotient of the number \(\pi\) and $2$.
 
@@ -1822,13 +1822,13 @@ Definition. Let $u$ and $v$ be vectors. Then the sum of $u$ and $v$ is a vector.
 
 Definition. Let $u$ and $v$ be vectors. Then the resultant of $u$ and $v$ is a vector.
 
-Definition. Let $m$ and $n$ be natural numbers. Let $f$ be a function from natural numbers $i$ to numbers. Then $\\\Summa {m}{n}{i}{f}$ is a number.
+Definition. Let $m , n \in \Natural$. Let $f$ be a function from elements $i$ of $\Natural$ to numbers. Then $\sigma (m , n , i , f)$ is a number.
 
 Definition. Let $m$ and $n$ be natural numbers. Let $f$ be a function from natural numbers $i$ to numbers. Then $\sigma (m , n , i , f)$ is a number.
 
 Definition. Let $m , n \in \Natural$. Let $f$ be a function from elements $i$ of $\Natural$ to numbers. Then $\\\Summa {m}{n}{i}{f}$ is a number.
 
-Definition. Let $m , n \in \Natural$. Let $f$ be a function from elements $i$ of $\Natural$ to numbers. Then $\sigma (m , n , i , f)$ is a number.
+Definition. Let $m$ and $n$ be natural numbers. Let $f$ be a function from natural numbers $i$ to numbers. Then $\\\Summa {m}{n}{i}{f}$ is a number.
 
 Definition. Let $m$ and $n$ be real numbers. Let $f$ be a function from real numbers $x$ to real numbers. Then $\\\Integral {m}{n}{x}{f}$ is a real number.
 
@@ -1846,21 +1846,21 @@ Definition. Let $m , n \in \Real$. Let $f$ be a function from elements $x$ of $\
 
 Definition. Let $m , n \in \Real$. Let $f$ be a function from elements $x$ of $\Real$ to elements of $\Real$. Then $\mathrm{integral} (m , n , x , f)$ is an element of $\Real$.
 
-Definition. The infinity is a number.
-
 Definition. $\infinity$ is a number.
+
+Definition. The infinity is a number.
 
 Definition. Let $A$ be a set. Let $a \in \mathbb{ U}$. Then $A \ni a$, if $a \in A$.
 
 Definition. Let $A$ be a set. Let $a \in \mathbb{ U}$. Then $A$ contains $a$, if $a \in A$.
 
-Definition. Let $A$ be a set. Let $a$ be an element of the universal set. Then $A \ni a$, if $a \in A$.
-
 Definition. Let $A$ be a set. Let $a \in \mathbb{ U}$. Then $A \ni a$, if $a$ is an element of $A$.
 
-Definition. Let $A$ be a set. Let $a$ be an element of the universal set. Then $A$ contains $a$, if $a \in A$.
+Definition. Let $A$ be a set. Let $a$ be an element of the universal set. Then $A \ni a$, if $a \in A$.
 
 Definition. Let $A$ be a set. Let $a \in \mathbb{ U}$. Then $A$ contains $a$, if $a$ is an element of $A$.
+
+Definition. Let $A$ be a set. Let $a$ be an element of the universal set. Then $A$ contains $a$, if $a \in A$.
 
 Definition. Let $A$ be a set. Let $a$ be an element of the universal set. Then $A \ni a$, if $a$ is an element of $A$.
 
@@ -1872,39 +1872,39 @@ Definition. Let $A$ and $B$ be sets. Then $A$ and $B$ are disjoint, if there exi
 
 Definition. Let $A$ and $B$ be sets. Then $A \notmeets B$, if it is not the case that there exists $x \in A$ in $\mathbb{ U}$, such that $x \in B$.
 
-Definition. Let $A$ and $B$ be sets. Then $A$ is disjoint from $B$, if there exists no element $x \in A$ of the universal set, such that $x \in B$.
-
 Definition. Let $A$ and $B$ be sets. Then $A \notmeets B$, if there exists no element $x \in A$ of the universal set, such that $x$ is an element of $B$.
+
+Definition. Let $A$ and $B$ be sets. Then $A$ is disjoint from $B$, if there exists no element $x \in A$ of the universal set, such that $x \in B$.
 
 Definition. Let $A$ and $B$ be sets. Then $A$ and $B$ are disjoint, if it is not the case that there exists $x \in A$ in $\mathbb{ U}$, such that $x \in B$.
 
-Definition. Let $A$ and $B$ be sets. Then $A$ is disjoint from $B$, if it is not the case that there exists $x \in A$ in $\mathbb{ U}$, such that $x \in B$.
+Definition. Let $A$ and $B$ be sets. Then $A \notmeets B$, if it is not the case that there exists $x \in A$ in $\mathbb{ U}$, such that $x$ is an element of $B$.
 
 Definition. Let $A$ and $B$ be sets. Then $A$ and $B$ are disjoint, if there exists no element $x \in A$ of the universal set, such that $x$ is an element of $B$.
 
-Definition. Let $A$ and $B$ be sets. Then $A \notmeets B$, if it is not the case that there exists $x \in A$ in $\mathbb{ U}$, such that $x$ is an element of $B$.
-
-Definition. Let $A$ and $B$ be sets. Then $A$ is disjoint from $B$, if there exists no element $x \in A$ of the universal set, such that $x$ is an element of $B$.
-
 Definition. Let $A$ and $B$ be sets. Then $A \notmeets B$, if there exists no element $x$ of $\mathbb{ U}$, such that $x$ is an element of $A$ and $x \in B$.
+
+Definition. Let $A$ and $B$ be sets. Then $A$ is disjoint from $B$, if it is not the case that there exists $x \in A$ in $\mathbb{ U}$, such that $x \in B$.
 
 Definition. Let $A$ and $B$ be sets. Then $A \notmeets B$, if there exists no element $x$ of the universal set, such that $x$ is an element of $A$ and $x \in B$.
 
-Definition. Let $A$ and $B$ be sets. Then $A$ and $B$ are disjoint, if it is not the case that there exists $x \in A$ in $\mathbb{ U}$, such that $x$ is an element of $B$.
+Definition. Let $A$ and $B$ be sets. Then $A$ is disjoint from $B$, if there exists no element $x \in A$ of the universal set, such that $x$ is an element of $B$.
 
-Definition. Let $A$ and $B$ be sets. Then $A$ is disjoint from $B$, if it is not the case that there exists $x \in A$ in $\mathbb{ U}$, such that $x$ is an element of $B$.
+Definition. Let $A$ and $B$ be sets. Then $A$ and $B$ are disjoint, if it is not the case that there exists $x \in A$ in $\mathbb{ U}$, such that $x$ is an element of $B$.
 
 Definition. Let $A$ and $B$ be sets. Then $A$ and $B$ are disjoint, if there exists no element $x$ of $\mathbb{ U}$, such that $x$ is an element of $A$ and $x \in B$.
 
 Definition. Let $A$ and $B$ be sets. Then $A$ and $B$ are disjoint, if there exists no element $x$ of the universal set, such that $x$ is an element of $A$ and $x \in B$.
 
+Definition. Let $A$ and $B$ be sets. Then $A \notmeets B$, if there exists no element $x$ of $\mathbb{ U}$, such that $x$ is an element of $A$ and $x$ is an element of $B$.
+
+Definition. Let $A$ and $B$ be sets. Then $A$ is disjoint from $B$, if it is not the case that there exists $x \in A$ in $\mathbb{ U}$, such that $x$ is an element of $B$.
+
+Definition. Let $A$ and $B$ be sets. Then $A \notmeets B$, if there exists no element $x$ of the universal set, such that $x$ is an element of $A$ and $x$ is an element of $B$.
+
 Definition. Let $A$ and $B$ be sets. Then $A$ is disjoint from $B$, if there exists no element $x$ of $\mathbb{ U}$, such that $x$ is an element of $A$ and $x \in B$.
 
 Definition. Let $A$ and $B$ be sets. Then $A$ is disjoint from $B$, if there exists no element $x$ of the universal set, such that $x$ is an element of $A$ and $x \in B$.
-
-Definition. Let $A$ and $B$ be sets. Then $A \notmeets B$, if there exists no element $x$ of $\mathbb{ U}$, such that $x$ is an element of $A$ and $x$ is an element of $B$.
-
-Definition. Let $A$ and $B$ be sets. Then $A \notmeets B$, if there exists no element $x$ of the universal set, such that $x$ is an element of $A$ and $x$ is an element of $B$.
 
 Definition. Let $A$ and $B$ be sets. Then $A$ and $B$ are disjoint, if there exists no element $x$ of $\mathbb{ U}$, such that $x$ is an element of $A$ and $x$ is an element of $B$.
 
@@ -1918,9 +1918,9 @@ Definition. Let $A$ be a set. Then $A$ is empty, if $A = \emptyset$.
 
 Definition. Let $A$ be a set. Then $A$ is empty, if $A$ is equal to $\emptyset$.
 
-Definition. Let $A$ be a set. Then $A$ is empty, if $A$ is equal to the empty set.
-
 Definition. Let $A$ be a set. Then $A$ is empty, if $A$ and $\emptyset$ are equal.
+
+Definition. Let $A$ be a set. Then $A$ is empty, if $A$ is equal to the empty set.
 
 Definition. Let $A$ be a set. Then $A$ is empty, if $A$ and the empty set are equal.
 
@@ -1928,9 +1928,9 @@ Definition. Let $A$ be a set. Then $\isempty {A}$ is a proposition defined as th
 
 Definition. Let $A$ be a set. Then $\isempty {A}$ is a proposition defined as the proposition that $A$ is equal to $\emptyset$.
 
-Definition. Let $A$ be a set. Then $\isempty {A}$ is a proposition defined as the proposition that $A$ is equal to the empty set.
-
 Definition. Let $A$ be a set. Then $\isempty {A}$ is a proposition defined as the proposition that $A$ and $\emptyset$ are equal.
+
+Definition. Let $A$ be a set. Then $\isempty {A}$ is a proposition defined as the proposition that $A$ is equal to the empty set.
 
 Definition. Let $A$ be a set. Then $\isempty {A}$ is a proposition defined as the proposition that $A$ and the empty set are equal.
 

@@ -412,8 +412,14 @@ together, unless `-no-unlex` is given.
 [Ranking.hs](../src/Ranking.hs) scores each (tree, text) pair and sorts by the
 weighted sum of the scores, lowest first (`-no-ranking` leaves them unsorted):
 
-- the size and depth of the tree;
-- the number of characters and tokens;
+- the improbability of the tree, −ln of its probability in the grammar
+  (`probTree`), and its depth; the probabilities are those of
+  `grammars/Informath.probs`, compiled into the grammar, or of `-probs=<file>`,
+  set at run time (`PGF.setProbabilities`). `Informath.probs` raises
+  `FormulaProp` and `TermExp`, so that a formula is preferred to a wording
+  (`$a = b$` to "$a$ is equal to $b$");
+- the number of characters and tokens, of the text with the macros of the
+  symbol table expanded (`\EqtMACRoA {a}{b}` counts as `a = b`);
 - `$...$` parts that follow each other, and sentences that start with one;
 - with `-test-ambiguity`, the number of extra parses of the text.
 

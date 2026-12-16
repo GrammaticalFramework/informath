@@ -26,9 +26,9 @@ Theorem. $\\\Summa {1}{9}{i}{i}$ is equal to $45$.
 
 Theorem. $\\\Summa {1}{9}{i}{i}$ and $45$ are equal.
 
-Theorem. The sum of $i$ where $i$ ranges from $1$ to $9$ is equal to $45$.
-
 Theorem. The sum of $i$ where $i$ ranges from $1$ to $9$ and $45$ are equal.
+
+Theorem. The sum of $i$ where $i$ ranges from $1$ to $9$ is equal to $45$.
 
 Theorem. $\\\Summa {1}{9}{n}{(\frac{ 1}{n})}> 2$.
 
@@ -40,33 +40,33 @@ Theorem. The sum of the quotient of $1$ and $n$ where $n$ ranges from $1$ to $9$
 
 Theorem. $\\\Summa {1}{\infinity}{n}{(\frac{ 1}{n ^{ 2}})}= 1$.
 
-Theorem. $\\\Summa {1}{\infinity}{n}{(\frac{ 1}{n ^{ 2}})}$ is equal to $1$.
-
 Theorem. $\\\Summa {1}{\infinity}{n}{(\frac{ 1}{n ^{ 2}})}$ and $1$ are equal.
 
-Theorem. The sum of $\frac{ 1}{n ^{ 2}}$ where $n$ ranges from $1$ to the infinity is equal to $1$.
+Theorem. $\\\Summa {1}{\infinity}{n}{(\frac{ 1}{n ^{ 2}})}$ is equal to $1$.
 
 Theorem. The sum of $\frac{ 1}{n ^{ 2}}$ where $n$ ranges from $1$ to $\infinity$ is equal to $1$.
 
-Theorem. The sum of $\frac{ 1}{n ^{ 2}}$ where $n$ ranges from $1$ to the infinity and $1$ are equal.
-
 Theorem. The sum of $\frac{ 1}{n ^{ 2}}$ where $n$ ranges from $1$ to $\infinity$ and $1$ are equal.
 
-Theorem. The sum of the quotient of $1$ and $n ^{ 2}$ where $n$ ranges from $1$ to the infinity is equal to $1$.
+Theorem. The sum of $\frac{ 1}{n ^{ 2}}$ where $n$ ranges from $1$ to the infinity and $1$ are equal.
+
+Theorem. The sum of $\frac{ 1}{n ^{ 2}}$ where $n$ ranges from $1$ to the infinity is equal to $1$.
 
 Theorem. The sum of the quotient of $1$ and $n ^{ 2}$ where $n$ ranges from $1$ to $\infinity$ is equal to $1$.
 
-Theorem. The sum of the quotient of $1$ and $n ^{ 2}$ where $n$ ranges from $1$ to the infinity and $1$ are equal.
-
 Theorem. The sum of the quotient of $1$ and $n ^{ 2}$ where $n$ ranges from $1$ to $\infinity$ and $1$ are equal.
 
-Theorem. The sum of the quotient of $1$ and the square of $n$ where $n$ ranges from $1$ to the infinity is equal to $1$.
+Theorem. The sum of the quotient of $1$ and the square of $n$ where $n$ ranges from $1$ to $\infinity$ and $1$ are equal.
 
 Theorem. The sum of the quotient of $1$ and the square of $n$ where $n$ ranges from $1$ to $\infinity$ is equal to $1$.
 
+Theorem. The sum of the quotient of $1$ and $n ^{ 2}$ where $n$ ranges from $1$ to the infinity is equal to $1$.
+
+Theorem. The sum of the quotient of $1$ and $n ^{ 2}$ where $n$ ranges from $1$ to the infinity and $1$ are equal.
+
 Theorem. The sum of the quotient of $1$ and the square of $n$ where $n$ ranges from $1$ to the infinity and $1$ are equal.
 
-Theorem. The sum of the quotient of $1$ and the square of $n$ where $n$ ranges from $1$ to $\infinity$ and $1$ are equal.
+Theorem. The sum of the quotient of $1$ and the square of $n$ where $n$ ranges from $1$ to the infinity is equal to $1$.
 
 Theorem. $\\\Integral {0}{1}{x}{x}> 0$.
 
@@ -84,11 +84,11 @@ Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 
 
 Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}> \\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
 
-Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}> \\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
-
 Theorem. Let $m , n \in \Natural$ such that both $0 < m$ and $m < n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
 
 Theorem. Let $m , n \in \Natural$ such that both $0 < m$ and $m < n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
+
+Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}> \\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
 
@@ -100,25 +100,25 @@ Theorem. Let $m , n \in \Natural$ such that both $0 < m$ and $m < n - 1$. Then $
 
 Theorem. Let $m , n \in \Natural$ such that both $0 < m$ and $m < n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
 
-Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
-
 Theorem. Let $m , n \in \Natural$ such that both $0 < m$ and $m < n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
 Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}> \\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
 
-Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
+Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
 
 Theorem. Let $m , n \in \Natural$ such that both $0 < m$ and $m < n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
+
+Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
+Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
+
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}> \\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
 
 Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
-
-Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
 
 Theorem. Let $m , n \in \Natural$ such that both $0 < m$ and $m < n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
@@ -128,57 +128,59 @@ Theorem. Let $m , n \in \Natural$ such that both $0 < m$ and $m < n - 1$. Then t
 
 Theorem. Let $m , n \in \Natural$ such that both $0 < m$ and $m < n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
 
-Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
-
 Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
+
+Theorem. Let $m , n \in \Natural$ such that both $0 < m$ and $m < n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
+
+Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
 
-Theorem. Let $m , n \in \Natural$ such that both $0 < m$ and $m < n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
-
-Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
-
 Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
 
+Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
+
 Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
+
+Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
 
 Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
-Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
-
 Theorem. Let $m , n \in \Natural$ such that both $0 < m$ and $m < n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
 
-Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
-
 Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
-
-Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
 
 Theorem. Let $m , n \in \Natural$ such that both $0 < m$ and $m < n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
 Theorem. Let $m , n \in \Natural$ such that both $0 < m$ and $m < n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
+Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
+
+Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
+
+Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
+
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
 
-Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
+Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
-
-Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
-
-Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
+
+Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
+
+Theorem. Let $m , n \in \Natural$ such that both $0 < m$ and $m < n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
 Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
 
@@ -186,21 +188,19 @@ Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
 
-Theorem. Let $m , n \in \Natural$ such that both $0 < m$ and $m < n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
-
-Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
-
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
+
+Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
 
 Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
-Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
+Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
+
+Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
-
-Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0 < m$ and $m < n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
@@ -210,9 +210,9 @@ Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ 
 
 Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
 
-Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
-
 Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
+
+Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than $\\\Summa {(m + 1)}{n}{i}{(\frac{ 1}{i})}$.
 
@@ -222,11 +222,11 @@ Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
-Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
-
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
 
 Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
+
+Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
@@ -236,21 +236,21 @@ Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is
 
 Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
 
+Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
+
 Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then $\\\Summa {m}{n}{i}{(\frac{ 1}{i})}$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
-
-Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from $m + 1$ to $n$.
 
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
 
-Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
-
 Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then the sum of $\frac{ 1}{i}$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
 Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from $m + 1$ to $n$.
+
+Theorem. Let $m$ and $n$ be natural numbers such that both $0$ is less than $m$ and $m$ is less than $n - 1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of the quotient of $1$ and $i$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 
 Theorem. Let $m , n \in \Natural$ such that both $0$ is less than $m$ and $m$ is less than the difference between $n$ and $1$. Then the sum of the quotient of $1$ and $i$ where $i$ ranges from $m$ to $n$ is greater than the sum of $\frac{ 1}{i}$ where $i$ ranges from the sum of $m$ and $1$ to $n$.
 

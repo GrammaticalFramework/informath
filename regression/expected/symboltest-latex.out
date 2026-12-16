@@ -35,13 +35,13 @@ Definition. Let $A$ be a proposition. Then we can say that $A$.
 
 Definition. The objects form a set.
 
-Definition. We can say that we have a contradiction.
-
 Definition. $\contradictionMACRoA$ is a proposition.
 
-Definition. The empty set is an object.
+Definition. We can say that we have a contradiction.
 
 Definition. $\empsetMACRoC$ is an object.
+
+Definition. The empty set is an object.
 
 Definition. Let $x$ be an object. Then $\singMACRoD {x}$ is an object.
 
@@ -51,9 +51,9 @@ Definition. Let $x$ be an object. Then we can say that $x$ is empty.
 
 Definition. Let $x$ be an object. Then we can say that $x$ is a prime number.
 
-Definition. Let $x$ and $y$ be objects. Then $\disjMACRoB {x}{y}$ is a proposition.
-
 Definition. Let $x$ and $y$ be objects. Then we can say that $x$ and $y$ are disjoint.
+
+Definition. Let $x$ and $y$ be objects. Then $\disjMACRoB {x}{y}$ is a proposition.
 
 Definition. Let $x$ and $y$ be objects. Then we can say that $x$ is disjoint from $y$.
 
@@ -77,9 +77,9 @@ Definition. The vector spaces form a type.
 
 Definition. The Hilbert spaces form a type.
 
-Definition. Euler's constant is an object.
-
 Definition. $\eulerconstantMACRoE$ is an object.
+
+Definition. Euler's constant is an object.
 
 Definition. Let $x$ be an object. Then the Lebesgue measure of $x$ is an object.
 
@@ -103,9 +103,9 @@ Definition. $E$ is an object.
 
 Definition. $F$ is an object.
 
-A. The empty set is empty.
-
 A. $\empsetMACRoC$ is empty.
+
+A. The empty set is empty.
 
 B. $2$ is a prime number.
 
@@ -133,17 +133,17 @@ K. $F$ is uniformly continuous.
 
 L. $\disjMACRoB {\singMACRoD {\empsetMACRoC}}{\empsetMACRoC}$.
 
-L. $\singMACRoD {\empsetMACRoC}$ and the empty set are disjoint.
-
-L. $\singMACRoD {\empsetMACRoC}$ is disjoint from the empty set.
-
 L. $\singMACRoD {\empsetMACRoC}$ and $\empsetMACRoC$ are disjoint.
 
 L. $\singMACRoD {\empsetMACRoC}$ is disjoint from $\empsetMACRoC$.
 
-L. The singleton of the empty set and the empty set are disjoint.
+L. The singleton of $\empsetMACRoC$ and $\empsetMACRoC$ are disjoint.
 
-L. The singleton of the empty set is disjoint from the empty set.
+L. $\singMACRoD {\empsetMACRoC}$ and the empty set are disjoint.
+
+L. $\singMACRoD {\empsetMACRoC}$ is disjoint from the empty set.
+
+L. The singleton of $\empsetMACRoC$ is disjoint from $\empsetMACRoC$.
 
 L. The singleton of the empty set and $\empsetMACRoC$ are disjoint.
 
@@ -153,7 +153,7 @@ L. The singleton of the empty set is disjoint from $\empsetMACRoC$.
 
 L. The singleton of $\empsetMACRoC$ is disjoint from the empty set.
 
-L. The singleton of $\empsetMACRoC$ and $\empsetMACRoC$ are disjoint.
+L. The singleton of the empty set and the empty set are disjoint.
 
-L. The singleton of $\empsetMACRoC$ is disjoint from $\empsetMACRoC$.
+L. The singleton of the empty set is disjoint from the empty set.
 \end{document}
