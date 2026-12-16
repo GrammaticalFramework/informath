@@ -1,7 +1,7 @@
 concrete MathlibCze of Mathlib = CategoriesCze **
 
 open
-  UtilitiesCze, SyntaxCze, ParadigmsCze
+  UtilitiesCze, SyntaxCze, ParadigmsCze, (G=GrammarCze), (R=ResCze)
 
 in {
 
@@ -553,5 +553,203 @@ lin whisker_Noun = mkNoun (mkN "vous" "vousu" mascInanimate) ;
 -- written by Claude, to be reviewed
 lin penultimate_Noun = mkNoun (mkCN (mkA "předposlední") (mkN "prvek" "prvku" mascInanimate)) ;
 lin prestack_Noun = mkNoun (mkN "prestack" "prestacku" mascInanimate) ;
+
+-- words wanted by the revised symbol table layer (mathlib-informath layers/wanted-words.tsv)
+oper
+  -- nouns in -us: morfismus, morfismu, morfismy
+  usN : Str -> N = \s -> hradN (Predef.tk 2 s) ** {snom, sacc = s} ;
+  -- indeclinable nouns: limes inferior, velké O
+  indeclN : Str -> R.Gender -> N = \s, g -> lin N
+    {snom, sgen, sdat, sacc, svoc, sloc, sins, pnom, pgen, pdat, pacc, ploc, pins = s ; g, gPl = g} ;
+  -- plurale tantum: cykly
+  pluralN : N -> N = \n -> n ** {snom = n.pnom ; sgen = n.pgen ; sdat = n.pdat ; sacc = n.pacc ;
+                                 svoc = n.pnom ; sloc = n.ploc ; sins = n.pins} ;
+  -- a postposed AP: "schéma konečného typu", "X je konečného typu"
+  postAP : Str -> AP = \s -> G.AdvAP (mkAP (invarA "")) (ParadigmsCze.mkAdv s) ;
+  -- an adjective with a postposed complement: "funkce mizející v nekonečnu"
+  advAP : Str -> Str -> AP = \a, s -> G.AdvAP (mkAP (mkA a)) (ParadigmsCze.mkAdv s) ;
+  mez_N : N = pisenN "mez" ** {sgen, pnom, pacc = "meze" ; pins = "mezemi"} ;
+  funkce_N : N = mkN "funkce" "funkce" feminine ;
+  kategorie_N : N = mkN "kategorie" "kategorie" feminine ;
+  ctverec_N : N = mkN "čtverec" "čtverce" mascInanimate ;
+  faktor_N : N = mkN "faktor" "faktoru" mascInanimate ;
+  usporadani_N : N = mkN "uspořádání" "uspořádání" neuter ;
+
+lin two_morphism_Noun = mkNoun (usN "2-morfismus") ;
+lin two_square_Noun = mkNoun (mkN "2-čtverec" "2-čtverce" mascInanimate) ;
+lin CW_complex_Noun = mkNoun (mkN "CW-komplex" "CW-komplexu" mascInanimate) ;
+lin Day_convolution_Noun = mkNoun (mkCN (possNameAP "Day") (mkN "konvoluce" "konvoluce" feminine)) ;
+lin Dialectica_category_Noun = mkNoun (mkCN (mkCN kategorie_N) (ParadigmsCze.mkAdv "Dialectica")) ;
+lin Ext_group_Noun = mkNoun (mkCN (mkCN (mkN "grupa" "grupy" feminine)) (ParadigmsCze.mkAdv "Ext")) ;
+lin R1_space_Noun = mkNoun (mkN "R1-prostor" "R1-prostoru" mascInanimate) ;
+lin T0_space_Noun = mkNoun (mkN "T0-prostor" "T0-prostoru" mascInanimate) ;
+lin T1_space_Noun = mkNoun (mkN "T1-prostor" "T1-prostoru" mascInanimate) ;
+lin ZFC_set_Noun = mkNoun (mkN "ZFC-množina" "ZFC-množiny" feminine) ;
+lin antidiagonal_Noun = mkNoun (mkN "antidiagonála" "antidiagonály" feminine) ;
+lin average_Noun = mkNoun (mkN "průměr" "průměru" mascInanimate) ;
+lin big_O_Noun = mkNoun (mkCN (mkA "velký") (indeclN "O" neuter)) ;
+lin big_Theta_Noun = mkNoun (mkCN (mkA "velký") (indeclN "Theta" neuter)) ;
+lin box_Noun = mkNoun (mkN "kvádr" "kvádru" mascInanimate) ;
+lin coatom_Noun = mkNoun (mkN "koatom" "koatomu" mascInanimate) ;
+lin continued_fraction_Noun = mkNoun (mkCN (mkA "řetězový") (mkN "zlomek" "zlomku" mascInanimate)) ;
+lin coprojection_Noun = mkNoun (mkN "koprojekce" "koprojekce" feminine) ;
+lin cotensorator_Noun = mkNoun (mkN "kotenzorátor" "kotenzorátoru" mascInanimate) ;
+lin cycles_Noun = mkNoun (pluralN (usN "cyklus")) ;
+lin opcycles_Noun = mkNoun (pluralN (usN "opcyklus")) ;
+lin datum_Noun = mkNoun (mkN "údaj" "údaje" mascInanimate) ;
+lin duplicate_Noun = mkNoun (mkN "duplikát" "duplikátu" mascInanimate) ;
+lin hom_set_Noun = mkNoun (mkN "hom-množina" "hom-množiny" feminine) ;
+lin limit_inferior_Noun = mkNoun (indeclN "limes inferior" mascInanimate) ;
+lin limit_superior_Noun = mkNoun (indeclN "limes superior" mascInanimate) ;
+lin Kahler_differential_Noun = mkNoun (mkCN (possNameAP "Kähler") (mkN "diferenciál" "diferenciálu" mascInanimate)) ;
+lin non_zero_divisor_Noun = mkNoun (mkCN (mkCN (mkN "nedělitel" "nedělitele" mascAnimate)) (ParadigmsCze.mkAdv "nuly")) ;
+lin one_point_compactification_Noun = mkNoun (mkCN (mkA "jednobodový") (mkN "kompaktifikace" "kompaktifikace" feminine)) ;
+lin over_category_Noun = mkNoun (mkCN (mkCN kategorie_N) (ParadigmsCze.mkAdv "nad objektem")) ;
+lin under_category_Noun = mkNoun (mkCN (mkCN kategorie_N) (ParadigmsCze.mkAdv "pod objektem")) ;
+lin partial_recursive_function_Noun = mkNoun (mkCN (mkA "částečně rekurzivní") funkce_N) ;
+lin pre_set_Noun = mkNoun (mkN "předmnožina" "předmnožiny" feminine) ;
+lin prelimit_Noun = mkNoun (mkN "prelimita" "prelimity" feminine) ;
+lin pretheory_Noun = mkNoun (mkN "preteorie" "preteorie" feminine) ;
+lin prolongation_Noun = mkNoun (mkN "prodloužení" "prodloužení" neuter) ;
+lin pushforward_Noun = mkNoun (mkCN (mkA "dopředný") (mkN "obraz" "obrazu" mascInanimate)) ;
+lin pullback_square_Noun = mkNoun (mkCN (mkA "pullbackový") ctverec_N) ;
+lin pushout_square_Noun = mkNoun (mkCN (mkA "pushoutový") ctverec_N) ;
+lin rack_Noun = mkNoun (mkN "rack" "racku" mascInanimate) ;
+lin renaming_Noun = mkNoun (mkN "přejmenování" "přejmenování" neuter) ;
+lin shelf_Noun = mkNoun (mkN "shelf" "shelfu" mascInanimate) ;
+lin size_Noun = mkNoun (mkN "velikost" "velikosti" feminine) ;
+lin subgroupoid_Noun = mkNoun (mkN "podgrupoid" "podgrupoidu" mascInanimate) ;
+lin subsite_Noun = mkNoun (usN "podsitus") ;
+lin t_structure_Noun = mkNoun (mkN "t-struktura" "t-struktury" feminine) ;
+lin trim_Noun = mkNoun (mkN "zúžení" "zúžení" neuter) ;
+lin unopposite_Noun = mkNoun (mkCN (mkCN (mkN "zrušení" "zrušení" neuter)) (ParadigmsCze.mkAdv "opaku")) ;
+lin well_order_Noun = mkNoun (mkCN (mkA "dobrý") usporadani_N) ;
+lin weight_Noun = mkNoun (mkN "váha" "váhy" feminine) ;
+lin weak_equivalence_Noun = mkNoun (mkCN (mkA "slabý") (mkN "ekvivalence" "ekvivalence" feminine)) ;
+lin lower_bound_Noun = mkNoun (mkCN (mkA "dolní") mez_N) ;
+lin upper_bound_Noun = mkNoun (mkCN (mkA "horní") mez_N) ;
+lin prime_factor_Noun = mkNoun (mkCN (mkA "prvočíselný") faktor_N) ;
+lin cycle_factor_Noun = mkNoun (mkCN (mkA "cyklický") faktor_N) ;
+lin simple_function_Noun = mkNoun (mkCN (mkA "jednoduchý") funkce_N) ;
+lin open_immersion_Noun = mkNoun (mkCN (mkA "otevřený") (mkN "imerze" "imerze" feminine)) ;
+lin distinguished_triangle_Noun = mkNoun (mkCN (mkA "význačný") (mkN "trojúhelník" "trojúhelníku" mascInanimate)) ;
+lin affine_open_subset_Noun = mkNoun (mkCN (mkA "afinní") (mkCN (mkA "otevřený") (mkN "podmnožina" "podmnožiny" feminine))) ;
+lin abelian_group_Noun = mkNoun (mkCN (mkA "abelovský") (mkN "grupa" "grupy" feminine)) ;
+lin partial_order_Noun = mkNoun (mkCN (mkA "částečný") usporadani_N) ;
+lin order_embedding_Noun = mkNoun (mkCN (mkCN (mkN "vnoření" "vnoření" neuter)) (ParadigmsCze.mkAdv "uspořádání")) ;
+lin quadratic_integer_ring_Noun = mkNoun (mkCN (mkCN (mkN "okruh" "okruhu" mascInanimate)) (ParadigmsCze.mkAdv "kvadratických celých čísel")) ;
+lin Lipschitz_Adj = mkAdj (mkA "lipschitzovský") ;
+lin antilipschitz_Adj = mkAdj (mkA "antilipschitzovský") ;
+lin Hausdorff_Adj = mkAdj (mkA "hausdorffovský") ;
+lin Killing_Adj = mkAdj (possNameAP "Killing") ;
+lin adically_complete_Adj = mkAdj (mkA "adicky úplný") ;
+lin ascending_Adj = mkAdj (mkA "rostoucí") ;
+lin basic_Adj = mkAdj (mkA "základní") ;
+lin box_additive_Adj = mkAdj (mkA "kvádrově aditivní") ;
+lin clopen_Adj = mkAdj (mkA "obojetný") ;
+lin closed_under_isomorphisms_Adj = mkAdj (advAP "uzavřený" "na izomorfismy") ;
+lin co_Heyting_Adj = mkAdj (otcuvA "ko-Heytingův") ;
+lin codirected_Adj = mkAdj (mkA "kousměrněný") ;
+lin codisjoint_Adj = mkAdj (mkA "kodisjunktní") ;
+lin compactly_supported_Adj = mkAdj (postAP "s kompaktním nosičem") ;
+lin countably_generated_Adj = mkAdj (mkA "spočetně generovaný") ;
+lin defined_Adj = mkAdj (mkA "definovaný") ;
+lin dominated_Adj = mkAdj (mkA "dominovaný") ;
+lin essentially_of_finite_type_Adj = mkAdj (postAP "v podstatě konečného typu") ;
+lin finitely_additive_Adj = mkAdj (mkA "konečně aditivní") ;
+lin finitely_cocomplete_Adj = mkAdj (mkA "konečně koúplný") ;
+lin finitely_complete_Adj = mkAdj (mkA "konečně úplný") ;
+lin finitely_generated_Adj = mkAdj (mkA "konečně generovaný") ;
+lin first_countable_Adj = mkAdj (advAP "splňující" "první axiom spočetnosti") ;
+lin first_order_Adj = mkAdj (mkA "prvořádový") ;
+lin half_open_Adj = mkAdj (mkA "polootevřený") ;
+lin in_the_same_ray_Adj = mkAdj (postAP "na stejném paprsku") ;
+lin inducing_Adj = mkAdj (mkA "indukující") ;
+lin lax_Adj = mkAdj (mkA "laxní") ;
+lin lax_monoidal_Adj = mkAdj (mkA "laxně monoidální") ;
+lin locally_of_finite_type_Adj = mkAdj (postAP "lokálně konečného typu") ;
+lin max_tropical_Adj = mkAdj (mkA "max-tropický") ;
+lin min_tropical_Adj = mkAdj (mkA "min-tropický") ;
+lin measure_preserving_Adj = mkAdj (advAP "zachovávající" "míru") ;
+lin monoidal_closed_Adj = mkAdj (mkA "monoidálně uzavřený") ;
+lin multipliable_Adj = mkAdj (mkA "násobitelný") ;
+lin non_associative_Adj = mkAdj (mkA "neasociativní") ;
+lin non_unital_Adj = mkAdj (postAP "bez jednotky") ;
+lin null_measurable_Adj = mkAdj (mkA "nulově měřitelný") ;
+lin of_characteristic_zero_Adj = mkAdj (postAP "charakteristiky nula") ;
+lin of_finite_index_Adj = mkAdj (postAP "konečného indexu") ;
+lin of_finite_type_Adj = mkAdj (postAP "konečného typu") ;
+lin omega_complete_Adj = mkAdj (mkA "ω-úplný") ;
+lin oplax_Adj = mkAdj (mkA "oplaxní") ;
+lin order_connected_Adj = mkAdj (mkA "řádově souvislý") ;
+lin order_reflecting_Adj = mkAdj (advAP "odrážející" "uspořádání") ;
+lin partially_well_ordered_Adj = mkAdj (mkA "částečně dobře uspořádaný") ;
+lin positive_semidefinite_Adj = mkAdj (mkA "pozitivně semidefinitní") ;
+lin possibly_infinite_Adj = mkAdj (mkA "případně nekonečný") ;
+lin primitive_recursive_Adj = mkAdj (mkA "primitivně rekurzivní") ;
+lin primitively_encodable_Adj = mkAdj (mkA "primitivně kódovatelný") ;
+lin quasi_compact_Adj = mkAdj (mkA "kvazikompaktní") ;
+lin quasi_measure_preserving_Adj = mkAdj (advAP "kvazizachovávající" "míru") ;
+lin reachable_Adj = mkAdj (mkA "dosažitelný") ;
+lin s_finite_Adj = mkAdj (mkA "s-konečný") ;
+lin second_countable_Adj = mkAdj (advAP "splňující" "druhý axiom spočetnosti") ;
+lin semitopological_Adj = mkAdj (mkA "semitopologický") ;
+lin short_exact_Adj = mkAdj (mkA "krátký exaktní") ;
+lin slash_invariant_Adj = mkAdj (mkA "slash-invariantní") ;
+lin square_zero_Adj = mkAdj (postAP "s nulovým čtvercem") ;
+lin squarefree_Adj = mkAdj (mkA "bezčtvercový") ;
+lin strongly_measurable_Adj = mkAdj (mkA "silně měřitelný") ;
+lin succ_archimedean_Adj = mkAdj (mkA "succ-archimédovský") ;
+lin sigma_finite_Adj = mkAdj (mkA "σ-konečný") ;
+lin tagged_Adj = mkAdj (mkA "značkovaný") ;
+lin torsion_free_Adj = mkAdj (mkA "beztorzní") ;
+lin triangularizable_Adj = mkAdj (mkA "triangularizovatelný") ;
+lin uniform_inducing_Adj = mkAdj (mkA "stejnoměrně indukující") ;
+lin vanishing_at_infinity_Adj = mkAdj (advAP "mizející" "v nekonečnu") ;
+lin von_Neumann_bounded_Adj = mkAdj (advAP "omezený" "ve smyslu von Neumanna") ;
+lin with_nonempty_interior_Adj = mkAdj (postAP "s neprázdným vnitřkem") ;
+lin zero_preserving_Adj = mkAdj (advAP "zachovávající" "nulu") ;
+lin one_preserving_Adj = mkAdj (advAP "zachovávající" "jedničku") ;
+lin along_Prep = mkPrep "podél" genitive ;
+lin within_Prep = mkPrep "v rámci" genitive ;
+lin away_from_Prep = mkPrep "mimo" accusative ;
+lin through_Prep = mkPrep "přes" accusative ;
+lin outside_Prep = mkPrep "vně" genitive ;
+lin around_Prep = mkPrep "kolem" genitive ;
+lin starting_at_Prep = mkPrep "počínaje" instrumental ;
+lin enriched_over_Prep = mkPrep "obohacený nad" instrumental ;
+lin graded_by_Prep = mkPrep "graduovaný" instrumental ;
+lin in_degree_Prep = mkPrep "ve stupni" nominative ;
+lin modelled_on_Prep = mkPrep "modelovaný na" locative ;
+lin of_arity_Prep = mkPrep "arity" nominative ;
+lin of_cardinality_Prep = mkPrep "mohutnosti" nominative ;
+lin of_characteristic_Prep = mkPrep "charakteristiky" nominative ;
+lin of_class_Prep = mkPrep "třídy" nominative ;
+lin of_dimension_Prep = mkPrep "dimenze" nominative ;
+lin of_index_Prep = mkPrep "indexu" nominative ;
+lin of_length_Prep = mkPrep "délky" nominative ;
+lin of_shape_Prep = mkPrep "tvaru" nominative ;
+lin of_weight_Prep = mkPrep "váhy" nominative ;
+lin up_to_order_Prep = mkPrep "až do řádu" nominative ;
+lin with_values_in_Prep = mkPrep "s hodnotami v" locative ;
+lin with_constant_Prep = mkPrep "s konstantou" nominative ;
+lin with_density_Prep = mkPrep "s hustotou" nominative ;
+lin with_fiber_Prep = mkPrep "s vláknem" nominative ;
+lin with_centre_Prep = mkPrep "se středem" nominative ;
+lin with_radius_Prep = mkPrep "s poloměrem" nominative ;
+lin act_Verb = UtilitiesCze.mkVerb (mkV "působit") ;
+lin invert_Verb = UtilitiesCze.mkVerb (mkV "invertovat") ;
+lin respect_Verb = UtilitiesCze.mkVerb (mkV "respektovat") ;
+lin specialize_Verb = UtilitiesCze.mkVerb (mkV "specializovat") ;
+lin antivary_Verb = UtilitiesCze.mkVerb (mkV "antivariovat") ;
+lin monovary_Verb = UtilitiesCze.mkVerb (mkV "monovariovat") ;
+lin additively_Adverb = ParadigmsCze.mkAdv "aditivně" ;
+lin distributively_Adverb = ParadigmsCze.mkAdv "distributivně" ;
+lin asymptotically_Adverb = ParadigmsCze.mkAdv "asymptoticky" ;
+lin boundedly_Adverb = ParadigmsCze.mkAdv "omezeně" ;
+lin pretransitively_Adverb = ParadigmsCze.mkAdv "pretranzitivně" ;
+lin Ore_ProperName = strPN "Ore" ;
+lin Turing_ProperName = strPN "Turing" ;
+lin Young_ProperName = strPN "Young" ;
 
 }

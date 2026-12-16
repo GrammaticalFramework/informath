@@ -113,6 +113,7 @@ lin
   NounNounNoun noun1 noun2 = compoundCN noun1 noun2 ;
   ProperNameNounNoun name noun = nameCompoundCN name noun ;
   NounPrepNounNoun a prep b = complCN a prep (mkNP b) ;
+  NounPrepPluralNounNoun a prep b = complCN a prep (mkNP aPl_Det b) ;
 
   NounLabel noun = mkLabel (mkNP noun) ;
   DefNounLabel noun = mkLabel (mkNP the_Det noun) ;

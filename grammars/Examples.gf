@@ -87,6 +87,7 @@ fun
   AdjNounNoun : Adj -> Noun -> Noun ;
   NounNounNoun : Noun -> Noun -> Noun ;
   NounPrepNounNoun : Noun -> Prep -> Noun -> Noun ;
+  NounPrepPluralNounNoun : Noun -> Prep -> Noun -> Noun ;  -- category of topological spaces
   ProperNameNounNoun : ProperName -> Noun -> Noun ; -- ProperName in nominative: Hilbert space
 
   NounLabel : Noun -> Label ;                          -- extensionality axiom
