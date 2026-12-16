@@ -149,6 +149,27 @@ mathlib-informath's `definition-table.py` makes `definitions.dkgf` (26922 of
   proper names, words of names that DictEng has otherwise.
 * The other languages: the generated words are English only.
 
+## Collective predicates and list arguments (16 December 2026)
+
+Postponed by decision: entries that take a list of arguments should be handled
+by a general *collective predicate* construction, not by special Fun3/Noun3
+rules or "of #1 and #2 and #3" workarounds. It should allow a varying number of
+arguments, and other list expressions as well, such as "the elements of A".
+Found in mathlib-informath's revised layer (layers/revised.dkgf,
+doc/revised-layer-diff.md; decision `list3` in layers/revised-notes.tsv).
+The constants that need it, with their uses in Mathlib statements:
+
+* three arguments: IsScalarTower (5,305) "#1, #2 and #3 form a scalar tower";
+  SMulCommClass (2,919) "the actions of #1 and #2 on #3 commute";
+  MonoidalCategoryStruct.associator (646) and Functor.associator (231)
+  "the associator of #1, #2 and #3"; Pretriangulated.Triangle.mk (200)
+  "the triangle of #1, #2 and #3"; VAddCommClass (120);
+* four arguments: IsPullback (323), IsPushout (255) "#1, #2, #3 and #4 form a
+  pullback (pushout) square"; TwoSquare (196), CommSq (181).
+
+Until then these keep their round-1 workarounds ("#3 is a scalar tower over #1
+and #2"), or have no entry.
+
 ## Regression tests
 
 23 October: godement-syntax ("The order of $G$ is defined to be the
