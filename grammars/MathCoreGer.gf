@@ -1,7 +1,7 @@
 concrete MathCoreGer of MathCore =
   CategoriesGer
   **
-  MathCoreFunctor - [Adj3Prop, CoercionExp] with
+  MathCoreFunctor - [Adj3Prop, CoercionExp, CoreAllProp] with
     (Utilities=UtilitiesGer),
     (Syntax=SyntaxGer),
     (Grammar=GrammarGer),
@@ -15,6 +15,11 @@ concrete MathCoreGer of MathCore =
     (I=IrregGer)
 
 in {
+
+lin
+  -- "für alle geraden Zahlen $n$": alle_Det, weak adjectives (CategoriesGer)
+  CoreAllProp kind ident prop =
+    simpleProp (GrammarGer.ExtAdvS (SyntaxGer.mkAdv for_Prep (SyntaxGer.mkNP alle_Det (identKindCN ident kind))) (partProp prop)) ;
 
 {- --- too slow to compile even like this
 lin

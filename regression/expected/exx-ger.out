@@ -2,17 +2,17 @@ Prop10. $0$ ist gerade.
 Prop20. Sei $n$ eine gerade natürliche Zahl. Dann ist $n + 1$ ungerade.
 Prop30. Sei $n$ eine ungerade natürliche Zahl. Dann ist $n + 1$ gerade.
 Prop40. Jede natürliche Zahl ist gerade oder ungerade.
-Prop50. Für alle natürliche Zahlen $n$, ist $n$ nicht gerade und ungerade.
-Prop60. Für alle natürliche Zahlen $n$, $n + 0 = n$.
+Prop50. Für alle natürlichen Zahlen $n$, ist $n$ nicht gerade und ungerade.
+Prop60. Für alle natürlichen Zahlen $n$, $n + 0 = n$.
 Prop70. $1$ ist ungerade.
 Prop80. $2$ ist gerade.
 Prop90. Sei $n \in \Natural$. Dann wenn $n$ gerade und prim ist, dann $n = 2$.
 Prop100. Sei $a , b , c \in \Integer$ derart, dass $a + b + c = 0$. Dann $a \times b \times c < 0$.
-Prop110. Sei $a , c \in \Integer$ derart, dass sowohl $a$ als auch $c$ ungerade ist. Dann für alle ganze Zahlen $b$, ist $a \times b + b \times c$ gerade.
+Prop110. Sei $a , c \in \Integer$ derart, dass sowohl $a$ als auch $c$ ungerade ist. Dann für alle ganzen Zahlen $b$, ist $a \times b + b \times c$ gerade.
 Prop120. Sei $a , b \in \Integer$. Dann ist $a \times b$ gerade, genau dann, wenn $a$ oder $b$ gerade ist.
 Prop130. Sei $x , y \in \Integer$. Dann wenn $x \times y$ ungerade ist, dann ist sowohl $x$ als auch $y$ ungerade.
 
 
 Prop150. Sei $n \in \Natural$. Dann ist $n ^ {3}- n$ gerade.
 
-Prop170. Für alle natürliche Zahlen $x$, ist $x$ nicht gerade und ungerade.
+Prop170. Für alle natürlichen Zahlen $x$, ist $x$ nicht gerade und ungerade.

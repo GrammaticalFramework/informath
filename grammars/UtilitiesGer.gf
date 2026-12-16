@@ -98,6 +98,9 @@ oper
   range_V3 = mkV3 (mkV "reichen") from_Prep to_Prep ;
   
   alle_Det = M.mkWeakDet "all" plural ;
+  -- an empty plural determiner after which adjectives are weak: "(alle) geraden Zahlen"
+  weakPl_Det : Det = let d = M.mkWeakDet "" plural in
+    lin Det {s, sp = \\_,_,_ => [] ; n = d.n ; a = d.a ; isDef = False ; hasDefArt = False} ;
 
   let_Str : Bool => Str = \\_ => "sei" ;
   assuming_Str = "Unter folgender Annahme:" ;
