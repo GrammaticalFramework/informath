@@ -4,7 +4,7 @@
     python3 scripts/probs_test.py BASE.probs CAND.probs [CAND2.probs ...]
     python3 scripts/probs_test.py compiled my.probs --lang=Fre --diff=out.md
     python3 scripts/probs_test.py compiled my.probs \\
-        --corpus='mathlib.dk::-add-symboltables=table.dkgf -bullet-lists'
+        --corpus='mathlib.dk::-add-symboltables=table.dkgf -bullet-lists' --chunk=20
 
 Each .probs file has lines "fun prob", as grammars/Informath.probs; the name
 `compiled` stands for the probabilities compiled into the grammar (no -probs).
@@ -50,27 +50,54 @@ def runinformath():
     return built[-1] if built else 'RunInformath'
 
 
-def read(run, probs, corpus, lang):
+def pieces(path, chunk):
+    """The file, or with --chunk its declarations (separated by blank lines) in
+    files of chunk declarations each, so that one that fails or hangs costs only
+    its chunk."""
+    if not chunk:
+        return [path]
+    import tempfile
+    blocks = [b for b in re.split(r'\n\s*\n', open(path, encoding='utf-8').read()) if b.strip()]
+    d = tempfile.mkdtemp(prefix='probs_test')
+    out = []
+    for k in range(0, len(blocks), chunk):
+        f = os.path.join(d, '%05d.dk' % k)
+        open(f, 'w', encoding='utf-8').write('\n\n'.join(blocks[k:k + chunk]) + '\n')
+        out.append(f)
+    return out
+
+
+def read(run, probs, corpus, lang, chunk=0, timeout=120):
     """name -> best reading, for one probability file."""
     out, failures = {}, 0
     for spec in corpus:
         path, _, extra = spec.partition('::')
-        cmd = [run, '-json', '-languages=' + lang] + (['-probs=' + probs] if probs != 'compiled' else []) + \
-              extra.split() + [path]
-        r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
-        if r.returncode:
-            sys.exit('RunInformath failed on %s with %s:\n%s' % (path, probs, r.stderr[-800:]))
-        for i, line in enumerate(r.stdout.split('\n')):
-            if not line.strip().startswith('{'):
+        cmd = [run, '-json', '-no-back-to-dedukti', '-languages=' + lang] + \
+              (['-probs=' + probs] if probs != 'compiled' else []) + extra.split()
+        for piece in pieces(path, chunk):
+            try:
+                r = subprocess.run(cmd + [piece], capture_output=True, text=True, cwd=ROOT,
+                                   timeout=timeout if chunk else None)
+            except subprocess.TimeoutExpired:
+                failures += chunk
                 continue
-            j = json.loads(line)
-            ws = j.get('originalDedukti', '').split()
-            name = '%s:%s' % (os.path.basename(path), (ws[1] if ws and ws[0] in ('def', 'thm', 'inj') else ws[0]) if ws else i)
-            res = (j.get('nlgResults') or {}).get('Informath' + lang) or []
-            if res:
-                out[name] = res[0]['lin']
-            else:
-                failures += 1
+            if r.returncode:
+                if chunk:
+                    failures += chunk
+                    continue
+                sys.exit('RunInformath failed on %s with %s:\n%s' % (path, probs, r.stderr[-800:]))
+            for i, line in enumerate(r.stdout.split('\n')):
+                if not line.strip().startswith('{'):
+                    continue
+                j = json.loads(line)
+                ws = j.get('originalDedukti', '').split()
+                name = '%s:%s' % (os.path.basename(path),
+                                  (ws[1] if ws and ws[0] in ('def', 'thm', 'inj') else ws[0]) if ws else i)
+                res = (j.get('nlgResults') or {}).get('Informath' + lang) or []
+                if res:
+                    out[name] = res[0]['lin']
+                else:
+                    failures += 1
     return out, failures
 
 
@@ -97,6 +124,10 @@ def main():
     ap.add_argument('probs', nargs='+', help='.probs files; "compiled" for the grammar\'s own')
     ap.add_argument('--corpus', action='append', help='file.dk or "file.dk::flags" (repeatable)')
     ap.add_argument('--lang', default='Eng')
+    ap.add_argument('--chunk', type=int, default=0,
+                    help='read in chunks of this many declarations (blank-line separated); '
+                         'a chunk that fails or times out counts as failures')
+    ap.add_argument('--timeout', type=int, default=120, help='seconds per chunk (with --chunk)')
     ap.add_argument('--diff', help='write the changed readings to this Markdown file')
     args = ap.parse_args()
     if 'INFORMATH_ROOT' not in os.environ:
@@ -107,7 +138,7 @@ def main():
     for p in args.probs:
         if p != 'compiled' and not os.path.exists(p):
             sys.exit('no such file: ' + p)
-        readings, failures = read(run, os.path.abspath(p) if p != 'compiled' else p, corpus, args.lang)
+        readings, failures = read(run, os.path.abspath(p) if p != 'compiled' else p, corpus, args.lang, args.chunk, args.timeout)
         results.append((p, readings, failures))
     base = results[0][1]
     print('%-28s %9s %9s %7s %7s %7s  %s' % ('probabilities', 'readings', 'formula%', 'chars', 'verbal', 'let-be',
