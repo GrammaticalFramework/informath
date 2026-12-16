@@ -17,7 +17,20 @@ specification fails.
 
 Written by Claude from the code of 10 November 2026 (informath `1c17d79`),
 by reading it; the findings marked *to be checked* need the empirical test of
-Part 4.
+Part 4. Brought up to date on 16 December 2026: the rules added since then
+(samePredicate, ExistNoProp by default, splitClauses, the typing and
+implicit-kind rules, classKinds, the restoring of function kinds).
+
+**Rules marked `(Claude <commit>)`** were added, or their clause rewritten, by Claude:
+the commit is the one that wrote them, made with Claude (`Co-Authored-By: Claude`).
+They are marked by `scripts/mark-claude-rules.py`, from three kinds of evidence:
+a function of the rule that Claude added (`doc/grammar-provenance.tsv`); the
+first commit that wrote a line of code with the rule's left-hand and right-hand
+functions; the first commits of the present clause's lines. A few, where these
+miss, are set by hand in the script. The evidence is by commit, not by person,
+so a rule of Aarne's that a Claude commit moved or reformatted is also marked:
+the marks show what to check, not who first thought of the rule. Search for
+"(Claude" to find them.
 
 ## Notation
 
@@ -80,7 +93,7 @@ trees of pass 11.
 ### 3. funKinds: function kinds of sets
 
     FunKind [KindArgKind (ExpKind e)] (ExpKind v)
-                      ==>  FunExpKind e v                         -- "function from A to B"
+                      ==>  FunExpKind e v                         -- "function from A to B"   (Claude 0359e14)
     FunKind [KindArgKind (ExpKind (TermExp s1)), ..., KindArgKind (ExpKind (TermExp sn))]
             (ExpKind (TermExp s))
                       ==>  ExpKind (TermExp (FunTypeTerm s1 (... (FunTypeTerm sn s))))   | n ≥ 2
@@ -90,15 +103,15 @@ trees of pass 11.
 ### 4. extendStructure: structures as definitions by extension (top level only)
 
     StructureJmt l [VarClause x k0, PropClause (Noun1Prop (NounNoun1 n) x), rest] k
-        ==>  ExtensionJmt l k (NounKind n) x fields (conj props)
+        ==>  ExtensionJmt l k (NounKind n) x fields (conj props)   (Claude 8793eb1)
                                    | fields, props ≠ []; no other VarClause of kind k0 in rest
-        ==>  ExtensionPropJmt l k (NounKind n) x (conj props)   | fields = []
-        ==>  ExtensionDataJmt l k (NounKind n) x fields         | props = []
+        ==>  ExtensionPropJmt l k (NounKind n) x (conj props)   | fields = []   (Claude 8793eb1)
+        ==>  ExtensionDataJmt l k (NounKind n) x fields         | props = []   (Claude 8793eb1)
       where fields = the VarClause y k' of rest, consecutive equal kinds grouped
                      as IdentsArgKind k' [y1, y2, ...]
             props  = the PropClause q of rest;  conj [q] = q,  conj qs = AndProp qs
     StructureJmt l (params ++ [VarClause x k0, PropClause (Noun1Prop (NounNoun1 n) x), rest]) k
-        ==>  ExtensionHyposJmt l (paramHypos params) k (NounKind n) x fields (conj props)
+        ==>  ExtensionHyposJmt l (paramHypos params) k (NounKind n) x fields (conj props)   (Claude c2c7cd7)
                                    | params ≠ [], x the last variable of kind k0, fields, props ≠ []
       where paramHypos: VarClause y _ , PropClause (Noun1Prop (NounNoun1 m) y)  ↦  VarsHypo [y] (NounKind m)
                         VarClause y k'  ↦  VarsHypo [y] k';   PropClause q  ↦  PropHypo q
@@ -120,10 +133,10 @@ Propositions:
                       ==>  AndProp (groupProps "and" (map aggregate ps))
     OrProp ps         ==>  OrProp (groupProps "or" ps)     -- inner props not aggregated
     CoreAllProp k x (IfProp f b)            -- also with CoreIfProp
-                      ==>  BoundedInAllProp f e b*      | bounding x f, k = ExpKind e, e = TermExp _
+                      ==>  BoundedInAllProp f e b*      | bounding x f, k = ExpKind e, e = TermExp _   (Claude 580b75f)
                       ==>  AllProp [FormulaArgKind k f] b*   | bounding x f
     CoreExistProp k x (AndProp [f, b])      -- also with CoreAndProp f b
-                      ==>  BoundedInExistProp f e b*  /  ExistProp [FormulaArgKind k f] b*  (the same)
+                      ==>  BoundedInExistProp f e b*  /  ExistProp [FormulaArgKind k f] b*  (the same)   (Claude 580b75f)
     CoreAllProp k x (CoreAllProp k y1 (... (CoreAllProp k yn p)))
                       ==>  AllProp [IdentsArgKind k [x, y1, ..., yn]] p*
     CoreExistProp     (the same, ExistProp)
@@ -139,10 +152,12 @@ groupProps, on a flat list of conjuncts or disjuncts, left to right:
                                             ==>  AdjProp (AndAdj [a, b1, ..., bn]) e, ...   (OrAdj for "or")
     AdjProp a e, AdjProp a e1, ..., AdjProp a en, ...
                                             ==>  AdjProp a (AndExp [e, e1, ..., en]), ...   (OrExp)
+    Noun1Prop n e, Noun1Prop n e1, ..., Noun1Prop n en, ...
+                                            ==>  Noun1Prop n (AndExp [e, e1, ..., en]), ...  (OrExp)   -- "x and y are A's"   (Claude 67be119)
     FormulaProp (s0 c1 s1), FormulaProp (s1 c2 s2), ...
                                             ==>  FormulaProp (ChainEquation c1 s0 (... (BinaryEquation cn sn-1 sn))), ...  | "and"
 
-aggregateHypos, on the list of hypotheses, in this order:
+aggregateHypos, on the list of hypotheses, in this order (`samePredicate` after `attachProps`):
 
     splitVars:   VarsHypo [x1, ..., xn] k  ==>  VarsHypo [x1] k, ..., VarsHypo [xn] k
     nounKinds:   VarsHypo [x] set_Noun, ..., PropHypo (Noun1Prop (NounNoun1 n) x), ...
@@ -160,6 +175,10 @@ aggregateHypos, on the list of hypotheses, in this order:
                                                           of qs are exactly AdjProp a x for x in xs
          attached xs k [q]        =  SuchThatHypo xs q* k
          attached xs k qs         =  SuchThatHypo xs (AndProp qs)* k
+    samePredicate: PropHypo p, PropHypo q1, ..., PropHypo qn, ...
+                                           ==>  PropHypo (AndProp [p, q1, ..., qn])*, ...   (Claude 67be119)
+                 | p, q1, ..., qn all Noun1Prop n _ (or all AdjProp a _), of the same n (a):
+                   "assume that $f$ and $g$ are mappings"; labelled hypotheses too
     pairProps:   PropHypo a, PropHypo b, ...  ==>  PropHypo (AndProp [a, b])*, ...
 
 ### 7. insitu: a quantifier into the place of its variable
@@ -194,6 +213,7 @@ aggregateHypos, on the list of hypotheses, in this order:
     CoreNotProp (AdjEProp a e1 e2)  ==>  NotAdjEProp a [e1, e2]
     CoreNotProp (Noun1Prop n e)     ==>  NotNoun1Prop n e
       ... and so for Noun2Prop, Noun3Prop, VerbProp, Verb2Prop, AdvProp, Adv2Prop, AdvCProp
+    CoreNotProp (ExistProp aks p)   ==>  ExistNoProp aks p*     -- "there is no natural number n such that ..."   (Claude 9e031c0)
 
 ### 11. implied: "A implies B"
 
@@ -228,17 +248,17 @@ aggregateHypos, on the list of hypotheses, in this order:
 ### 12'. letDeclared (the default output)
 
     VarsHypo xs (ExpKind (TermExp s))            ==>  LetDeclarationHypo (ElemDeclaration xs s)
-    SuchThatHypo xs p (ExpKind (TermExp s))      ==>  LetDeclarationSuchThatHypo (ElemDeclaration xs s) p
+    SuchThatHypo xs p (ExpKind (TermExp s))      ==>  LetDeclarationSuchThatHypo (ElemDeclaration xs s) p   (Claude 25ea70a)
 
 and, so that the equations of a definition by cases are formulas when both sides are
 symbolic (symbolicRules):
 
-    RewriteRule xs (TermExp a) (TermExp b)       ==>  TermsRewriteRule xs a b
-    NoVarRewriteRule (TermExp a) (TermExp b)     ==>  NoVarTermsRewriteRule a b
+    RewriteRule xs (TermExp a) (TermExp b)       ==>  TermsRewriteRule xs a b   (Claude 13b90a0)
+    NoVarRewriteRule (TermExp a) (TermExp b)     ==>  NoVarTermsRewriteRule a b   (Claude 13b90a0)
 
 and nested terms by cases (`ite : IfElseTerm` in a symbol table) have one brace (flatCases):
 
-    IfElseTerm c1 a1 (... (IfElseTerm cn an b))  ==>  CasesTerm [ValueTermCase a1 c1, ..., ValueTermCase an cn] b   | n > 1
+    IfElseTerm c1 a1 (... (IfElseTerm cn an b))  ==>  CasesTerm [ValueTermCase a1 c1, ..., ValueTermCase an cn] b   | n > 1   (Claude 3fdae67)
 
 ### 12''. bulletLists (with -bullet-lists, before letDeclared)
 
@@ -246,12 +266,12 @@ Only where a list ends its sentence, and no lists inside lists. `hard ps`: four
 propositions or more, or two or more of which one has a connective or a quantifier.
 
     SuchThatHypo xs p k, PropHypo q1, ..., PropHypo qn
-                                      ==>  VarsHypo xs k, ItemsHypo ps      | ps = conjuncts of p, q1, ..., qn; hard ps
-    PropHypo q1, ..., PropHypo qn     ==>  ItemsHypo ps                     | ps = conjuncts of q1, ..., qn; hard ps
-    AndProp [IffProp p q, IffProp q r, ...]  ==>  EquivalentItemsProp [p, q, r, ...]
-    AndProp ps                        ==>  AllItemsProp ps                  | hard ps
-    OrProp ps                         ==>  SomeItemsProp ps                 | hard ps
-    IffProp p (IffProp q r)           ==>  IffProp p (EquivalentItemsProp [q, r])
+                                      ==>  VarsHypo xs k, ItemsHypo ps      | ps = conjuncts of p, q1, ..., qn; hard ps   (Claude 34a69c7)
+    PropHypo q1, ..., PropHypo qn     ==>  ItemsHypo ps                     | ps = conjuncts of q1, ..., qn; hard ps   (Claude 34a69c7)
+    AndProp [IffProp p q, IffProp q r, ...]  ==>  EquivalentItemsProp [p, q, r, ...]   (Claude 34a69c7)
+    AndProp ps                        ==>  AllItemsProp ps                  | hard ps   (Claude 34a69c7)
+    OrProp ps                         ==>  SomeItemsProp ps                 | hard ps   (Claude 34a69c7)
+    IffProp p (IffProp q r)           ==>  IffProp p (EquivalentItemsProp [q, r])   (Claude 34a69c7)
 
 The last four apply to the conclusion or definiens, and to what ends it: the
 right side of "if and only if", the consequent of "if", the body of a quantifier.
@@ -264,18 +284,19 @@ right side of "if and only if", the consequent of "if", the body of a quantifier
     VarsHypo xs (ExpKind (TermExp s))          ==>> LetDeclarationHypo (ElemDeclaration xs s) ; t
     VarsHypo xs (FunExpKind (TermExp s1) (TermExp s2))
                                                ==>> t ; LetDeclarationHypo (ElemDeclaration xs (FunTypeTerm s1 s2))
-    FunExpKind (TermExp s1) (TermExp s2)       ==>> t ; ExpKind (TermExp (FunTypeTerm s1 s2))
+    FunExpKind (TermExp s1) (TermExp s2)       ==>> t ; ExpKind (TermExp (FunTypeTerm s1 s2))   (Claude 0359e14)
     AllProp [ak] p                             ==>> t ; PostQuantProp p q   | q in allQuantVariations ak
     ExistProp [ak] p                           ==>> t ; PostQuantProp p q   | q in existQuantVariations ak
       where allQuantVariations (IdentsArgKind k [x]) = [EveryIdentKindQuant x k]
             allQuantVariations (IdentsArgKind k xs)  = [AllIdentsKindQuant xs k]
             existQuantVariations (IdentsArgKind k xs) = [SomeIdentsKindQuant xs k]
-    CoreNotProp (ExistProp aks p)              ==>> t ; ExistNoProp aks p
+    CoreNotProp (ExistProp aks p)              ==>> t ; ExistNoProp aks p    -- when pass 10 has not made it already
     IfProp (FormulaProp f) (FormulaProp g)     ==>> t ; OnlyIfProp (FormulaProp f) (FormulaProp g) ; FormulaImpliesProp f g
     App4MacroTerm "\Summa" m n (IdentTerm i) s ==>> t ; sum3dots_Term s[i:=m] s[i:=m+1] s[i:=n]
     FormulaProp f                              ==>> t ; DisplayFormulaProp f'   | f' a variant of f of display size
     Oper2Term times_Oper2 s1 s2                ==>> t ; times_Term s1' s2'
-    AndProp [a, b]   ==>> t ; BothAndProp a' b'     -- also AndAdj, AndExp (BothAnd...)
+    AndProp [a, b]   ==>> t ; BothAndProp a' b'     -- also AndAdj, AndExp (BothAnd...); "both x and y are A's":
+                                                    -- AndProp of two Noun1Prop n _ ==>> Noun1Prop n (BothAndExp x y)   (Claude 67be119)
     OrProp [a, b]    ==>> t ; EitherOrProp a' b'    -- also OrAdj, OrExp (EitherOr...)
 
 ### 14. #NLG rules of symbol tables
@@ -285,10 +306,33 @@ with NLG definitions gives the alternatives `rhs[x1 := a1, ..., xn := an]`.
 
 ### 15. bareQuantifiers (in InformathAPI, after NLG)
 
-    AllProp [IdentsArgKind k xs] p    ==>  BareAllProp xs p*      | k marked #IMPLICIT
-    ExistProp [IdentsArgKind k xs] p  ==>  BareExistProp xs p*    | k marked #IMPLICIT
-    CoreAllProp k x p                 ==>  BareAllProp (x : ys) q | k #IMPLICIT; p* = BareAllProp ys q, else ys = [], q = p*
+    AllProp [IdentsArgKind k xs] p    ==>  BareAllProp xs p*      | k marked #IMPLICIT   (Claude d33094e)
+    ExistProp [IdentsArgKind k xs] p  ==>  BareExistProp xs p*    | k marked #IMPLICIT   (Claude d33094e)
+    CoreAllProp k x p                 ==>  BareAllProp (x : ys) q | k #IMPLICIT; p* = BareAllProp ys q, else ys = [], q = p*   (Claude d33094e)
     CoreExistProp (the same)
+    AllInFormula x s f                ==>  AllFormula x f*        | ExpKind (TermExp s) #IMPLICIT  ("\forall x . f")   (Claude 6a5e77e)
+    ExistInFormula x s f              ==>  ExistFormula x f*      | (the same)   (Claude 6a5e77e)
+    FunKind aks v                     ==>  BareFunKind / BareFun2Kind / BareFun3Kind   | aks and v implicit; 1, 2, 3 arguments ("a function")   (Claude 2b3c701)
+                                      ==>  BarePredKind / BarePred2Kind / BarePred3Kind | aks implicit, v = Prop ("a predicate")   (Claude 2b3c701)
+                                      ==>  FamilyKind e / Family2Kind e1 e2            | v implicit, aks sets e, e1 e2 ("a family indexed by N")   (Claude 2b3c701)
+    FunExpKind a b                    ==>  BareFunKind            | a, b implicit   (Claude 0359e14)
+                                      ==>  FamilyKind a           | b implicit   (Claude 2b3c701)
+    LetDeclarationHypo (ElemDeclaration xs (A1 → ... → v))  ==>  VarsHypo xs k  | k the bare kind above of A1, ..., v
+    SuchThatHypo xs p k               ==>  PropHypo p*            | k implicit (the variables of a proof step)   (Claude ed3499f)
+    VarsHypo xs k                     ==>  BareVarsHypo xs        | k implicit  (VarHypo: BareVarHypo)   (Claude 2b3c701)
+
+They apply only with nouns (not with `-to-symbolic-latex`, which keeps $f \in A \rightarrow B$);
+the variables of a proof step that nothing else declares are left out, "let x be arbitrary" only if
+they are all the step says.
+
+### 15'. typing (with -typing, before letDeclared)
+
+Typings as in type theory: "let $x, y : A$", and "then $c : T$".
+
+    ElemDeclaration ts s                ==>  TypingDeclaration ts s   (Claude 2090f81)
+    AxiomExpJmt l hs (TermExp e) k      ==>  AxiomJmt l hs* (DeclarationProp (TypingDeclaration [e] s))   | k = ExpKind (TermExp s) (or ElemKind of it)   (Claude 2090f81)
+                                        ==>  AxiomJmt l hs* (ThereIsDeclarationProp n (TypingDeclaration [e] s))   (Claude 2090f81)
+                                                                    | the head of s has a noun n (#TYPENOUN): "there is an identification $c : T$"
 
 ### 16. GodementNLG (with -godement; all combinations of the transformations)
 
@@ -297,19 +341,19 @@ with NLG definitions gives the alternatives `rhs[x1 := a1, ..., xn := an]`.
                    | obj = mathematical object; typing: Noun1Prop (NounNoun1 n) x ↦ (x, NounKind n),
                      Noun2Prop (NounPrepNoun2 n p) x e ↦ (x, DepKind (NounPrepDep n p) e), ...
     typedDefinition:
-      DefPropJmt l hs (AdjProp a x) df   ==>  DefAdjJmt l (hs − x) (QuantExp (IndefIdentKindQuant x k)) said a df'
+      DefPropJmt l hs (AdjProp a x) df   ==>  DefAdjJmt l (hs − x) (QuantExp (IndefIdentKindQuant x k)) said a df'   (Claude 865eae0)
                                            | df = typing of x as k ∧ df'
       DefPropJmt l hs (Noun2Prop (AdjNoun2Noun2 a n2) x e) df
-                                         ==>  DefAdjJmt l (hs − x) (indef x k) said a df'   | df = Noun2Prop n2 x e ∧ df'
-      DefPropJmt l hs p df               ==>  DefNounJmt l hs x said k df   | p predicates a noun k of x
-      DefPropJmt l hs (AdjProp a x) df   ==>  DefAdjJmt l hs x said a df
+                                         ==>  DefAdjJmt l (hs − x) (indef x k) said a df'   | df = Noun2Prop n2 x e ∧ df'   (Claude 865eae0)
+      DefPropJmt l hs p df               ==>  DefNounJmt l hs x said k df   | p predicates a noun k of x   (Claude 865eae0)
+      DefPropJmt l hs (AdjProp a x) df   ==>  DefAdjJmt l hs x said a df   (Claude 865eae0)
     calledDefinition:  Def(Adj|Noun)Jmt ... said ...  ==>  ... called ...
-    definedExp:        DefExpJmt l hs e _ df  ==>  NamingJmt l hs e defined df
-    typedQuantifiers:  CoreAllProp obj x (IfProp (typing of x as k) b)   ==>  AllProp [IdentsArgKind k [x]] b
-                       CoreExistProp obj x (typing of x as k ∧ b)        ==>  ExistProp [IdentsArgKind k [x]] b
+    definedExp:        DefExpJmt l hs e _ df  ==>  NamingJmt l hs e defined df   (Claude 865eae0)
+    typedQuantifiers:  CoreAllProp obj x (IfProp (typing of x as k) b)   ==>  AllProp [IdentsArgKind k [x]] b   (Claude b63aaf3)
+                       CoreExistProp obj x (typing of x as k ∧ b)        ==>  ExistProp [IdentsArgKind k [x]] b   (Claude 31343d5)
     adjKinds:          AndProp [..., p, AdjProp a x, ...]  ==>  AndProp [..., KindProp x (AdjKind a k), ...]
                        | p predicates the noun k of x (also with p after the AdjProp)
-    necSuff:           IffProp (AdjProp a x) q  ==>  NecSuffProp necsuff x (AdjPred a) q
+    necSuff:           IffProp (AdjProp a x) q  ==>  NecSuffProp necsuff x (AdjPred a) q   (Claude 865eae0)
 
 ---
 
@@ -318,7 +362,10 @@ with NLG definitions gives the alternatives `rhs[x1 := a1, ..., xn := an]`.
 `Informath2MathCore.semantics` applies, in this order:
 
     t' ─#SEMANTICS→ ─removeFonts→ ─godementExpand→ (several Jmts)
-       ─godementSem→ ─sem→ ─addParenth→ ─addCoercions→ ─inSituResults→ (several trees)
+       ─godementSem→ ─sem→ ─splitClauses→ ─addParenth→ ─addCoercions→ ─inSituResults→ (several trees)
+       ─classKinds→
+
+and `InformathAPI.ext2core` then `restoreBareFunKinds` (S9).
 
 ### S1. #SEMANTICS rules of symbol tables
 
@@ -330,20 +377,20 @@ with NLG definitions gives the alternatives `rhs[x1 := a1, ..., xn := an]`.
 
 ### S3. godementExpand (one Jmt to several)
 
-    a Jmt with RespProp a b / RespAdj a b  ==>  [the Jmt with a, the Jmt with b]
+    a Jmt with RespProp a b / RespAdj a b  ==>  [the Jmt with a, the Jmt with b]   (Claude 865eae0)
     Thm/AxiomJmt with CalledExp x n, DenotedExp x n inside
         ==>  the Jmt with x for them, and DefExpJmt noLabel hs n object_Noun x for each
     (a Jmt with an ill-formed declaration (DeclArgKind etc.) gives none)
 
 ### S4. godementSem (selected; `GodementSemantics.hs` has them all)
 
-    DefAdjJmt l hs x _ a p      ==>  DefPropJmt l (hs ++ hs') (AdjProp a x') p     | (hs', x') = liftIndef x
-    DefNounJmt l hs x _ k p     ==>  DefPropJmt l (hs ++ hs') (kindPred k x') p
-    NamingJmt l hs x v y        ==>  DefExpJmt l hs y object_Noun x   | v = called
-                                ==>  DefExpJmt l hs x object_Noun y   | otherwise
+    DefAdjJmt l hs x _ a p      ==>  DefPropJmt l (hs ++ hs') (AdjProp a x') p     | (hs', x') = liftIndef x   (Claude 865eae0)
+    DefNounJmt l hs x _ k p     ==>  DefPropJmt l (hs ++ hs') (kindPred k x') p   (Claude 865eae0)
+    NamingJmt l hs x v y        ==>  DefExpJmt l hs y object_Noun x   | v = called   (Claude 865eae0)
+                                ==>  DefExpJmt l hs x object_Noun y   | otherwise   (Claude 865eae0)
     KindProp x k                ==>  kindPred k x
-    NecSuffProp c x pr q        ==>  IfProp a q / IfProp q a / IffProp a q   (necessary / sufficient / both), a = predProp pr x
-    AdjKind a k                 ==>  SuchThatKind k z (AdjProp a z)      | z fresh (_g0, ...)
+    NecSuffProp c x pr q        ==>  IfProp a q / IfProp q a / IffProp a q   (necessary / sufficient / both), a = predProp pr x   (Claude 865eae0)
+    AdjKind a k                 ==>  SuchThatKind k z (AdjProp a z)      | z fresh (_g0, ...)   (Claude 6b111e8)
     ...
       where liftIndef (QuantExp (IndefIdentKindQuant x k)) = ([VarHypo x k], x)
             kindPred (NounKind n) x = Noun1Prop (NounNoun1 n) x
@@ -354,17 +401,17 @@ with NLG definitions gives the alternatives `rhs[x1 := a1, ..., xn := an]`.
 
 Judgements and hypotheses:
 
-    ExtensionJmt l k par x [aks] p       ==>  StructureJmt l (ext x par aks p) k
+    ExtensionJmt l k par x [aks] p       ==>  StructureJmt l (ext x par aks p) k   (Claude 8793eb1)
     ExtensionPropJmt / ExtensionDataJmt  (the same, without data / without props)
-    ExtensionHyposJmt l hs k par x aks p ==>  StructureJmt l (params hs ++ ext x par aks p) k
+    ExtensionHyposJmt l hs k par x aks p ==>  StructureJmt l (params hs ++ ext x par aks p) k   (Claude c2c7cd7)
       where ext x par aks p = [VarClause x set_Noun, PropClause (ProofProp (par of x))]
                               ++ [VarClause y (ElemKind k') | y : k' in aks]
                               ++ [PropClause (ProofProp q) | q a conjunct of p]
             params: VarsHypo ys (NounKind n) ↦ VarClause y set_Noun, PropClause (ProofProp (Noun1Prop n y))
                     VarsHypo ys k ↦ VarClause y (ElemKind k);  PropHypo q ↦ PropClause (ProofProp q)
-    TermsRewriteRule xs a b              ==>  RewriteRule xs (TermExp a) (TermExp b)
-    NoVarTermsRewriteRule a b            ==>  NoVarRewriteRule (TermExp a) (TermExp b)
-    CasesTerm [ValueTermCase a1 c1, ...] b  ==>  IfElseTerm c1 a1 (... b)
+    TermsRewriteRule xs a b              ==>  RewriteRule xs (TermExp a) (TermExp b)   (Claude 13b90a0)
+    NoVarTermsRewriteRule a b            ==>  NoVarRewriteRule (TermExp a) (TermExp b)   (Claude 13b90a0)
+    CasesTerm [ValueTermCase a1 c1, ...] b  ==>  IfElseTerm c1 a1 (... b)   (Claude 3fdae67)
     DefinedAdjJmt l hs e a p             ==>  DefPropJmt l hs (AdjProp a e) p
     ListHypo hs                          ==>  ListHypo (concatMap semHypo (map sem hs))
       where semHypo (AdjKindHypo xs a k)   = VarsHypo xs k, PropHypo (AdjProp a x1), ..., PropHypo (AdjProp a xn)
@@ -374,13 +421,16 @@ Judgements and hypotheses:
                                          ==>  VarsHypo [x] (ExpKind (TermExp s))    | f* = x ∈ s as an equation
                                          ==>  PropHypo (FormulaProp f*)
     LetDeclarationHypo d                 ==>  VarsHypo xs (ExpKind (TermExp s))     | d* = ElemDeclaration xs s
-    LetDeclarationSuchThatHypo d p       ==>  SuchThatHypo xs p k*                     | (LetDeclarationHypo d)* = VarsHypo xs k
-    LetFormulaSuchThatHypo f p           ==>  SuchThatHypo xs p (ExpKind (TermExp s))*   | f* = ElemFormula xs s
+    LetDeclarationSuchThatHypo d p       ==>  SuchThatHypo xs p k*                     | (LetDeclarationHypo d)* = VarsHypo xs k   (Claude 25ea70a)
+    LetFormulaSuchThatHypo f p           ==>  SuchThatHypo xs p (ExpKind (TermExp s))*   | f* = ElemFormula xs s   (Claude 0b17043)
+    LetDeclarationHypo (TypingDeclaration ts s)  ==>  VarsHypo xs (ExpKind (TermExp s))*     | ts = IdentTerm xs  (-typing)   (Claude 2090f81)
+    DeclarationProp d                    ==>  FormulaProp (ElemFormula ts s)    | d* = ElemDeclaration ts s or TypingDeclaration ts s   (Claude 2090f81)
+    ThereIsDeclarationProp n d           ==>  (DeclarationProp d)*              -- the noun is only wording   (Claude 2090f81)
 
 Propositions:
 
-    BoundedInAllProp f s p      ==>  CoreAllProp (ExpKind s) x (IfProp (FormulaProp f) p)*     | x the variable of f
-    BoundedInExistProp f s p    ==>  CoreExistProp (ExpKind s) x (AndProp [FormulaProp f, p])*
+    BoundedInAllProp f s p      ==>  CoreAllProp (ExpKind s) x (IfProp (FormulaProp f) p)*     | x the variable of f   (Claude 580b75f)
+    BoundedInExistProp f s p    ==>  CoreExistProp (ExpKind s) x (AndProp [FormulaProp f, p])*   (Claude 580b75f)
     IfProp (AndProp [p1, ..., pn]) q  ==>  (IfProp p1 (... (IfProp pn q)))*       -- curried
     IfProp a b                  ==>  IfProp a* b*
     OnlyIfProp a b              ==>  (IfProp a b)*
@@ -406,11 +456,13 @@ Propositions:
     AdjProp a (AndExp [e1, ..., en])  ==>  AndProp [AdjProp a e1, ..., AdjProp a en]       (OrExp: OrProp)
     AdjCCollProp a [e1, e2]           ==>  AdjCProp a e1* e2*
     AdjECollProp a [e1, ..., en]      ==>  AndProp [AdjEProp a e1 e2, AdjEProp a e2 e3, ..., AdjEProp a en-1 en]
-    BothAndProp a b                   ==>  AndProp [a*, b*]   (BothAndAdj, BothAndExp: AndAdj, AndExp)
+    BothAndProp a b                   ==>  AndProp [a*, b*]   (BothAndAdj, BothAndExp: AndAdj, AndExp)   (Claude ed3499f)
+    Noun1Prop n (BothAndExp x y)      ==>  CoreAndProp (Noun1Prop n x)* (Noun1Prop n y)*   (Claude 67be119)
+    Noun1Prop n e                     ==>  AndProp [Noun1Prop n* e1, ..., Noun1Prop n* en]   | e* = AndExp [e1, ..., en]  (OrExp: OrProp)   (Claude 67be119)
     EitherOrProp a b                  ==>  OrProp [a*, b*]    (EitherOr...: Or...)
-    AllItemsProp [p1, ..., pn]        ==>  CoreAndProp (... (CoreAndProp p1* p2*) ...) pn*    -- bullet lists
-    SomeItemsProp [p1, ..., pn]       ==>  OrProp [p1*, ..., pn*]
-    EquivalentItemsProp [p1, ..., pn] ==>  IffProp p1* p2*, IffProp p2* p3*, ... conjoined
+    AllItemsProp [p1, ..., pn]        ==>  CoreAndProp (... (CoreAndProp p1* p2*) ...) pn*    -- bullet lists   (Claude 34a69c7)
+    SomeItemsProp [p1, ..., pn]       ==>  OrProp [p1*, ..., pn*]   (Claude 34a69c7)
+    EquivalentItemsProp [p1, ..., pn] ==>  IffProp p1* p2*, IffProp p2* p3*, ... conjoined   (Claude 34a69c7)
     NotAdjProp a e                    ==>  CoreNotProp (AdjProp a e)*
       ... and so for every Not...Prop of pass 10
     DisplayFormulaProp f              ==>  (FormulaProp f)*
@@ -420,7 +472,7 @@ Propositions:
 
 Kinds, arguments and terms:
 
-    FunExpKind e v              ==>  FunKind [KindArgKind (ExpKind e)] (ExpKind v)*
+    FunExpKind e v              ==>  FunKind [KindArgKind (ExpKind e)] (ExpKind v)*   (Claude 0359e14)
     KindArgKind k               ==>  IdentsArgKind k* [h]           | h fresh
     PluralKindExp k             ==>  KindExp k
     times_Term s1 s2            ==>  Oper2Term times_Oper2 s1* s2*
@@ -429,15 +481,22 @@ Kinds, arguments and terms:
      NoCommaAllProp, BareIdentsArgKind, DeclarationArgKind, NoCommaExistProp,
      NoArticleExistProp, WeDefineAdjJmt)
 
+### S5'. splitClauses: structure clauses one field each
+
+    PropClause p     ==>  PropClause q1, ..., PropClause qn     | q1, ..., qn = fields p   (ProofProp p: the same)   (Claude 8178447)
+      where fields (AndProp ps) = concatMap fields ps
+            fields (AllProp aks q) = [AllProp aks r | r in fields q]   | two or more  (CoreAllProp likewise)
+            fields p = [p]
+
 ### S6. addParenth: lists back to binary connectives, quantifier lists unfolded
 
     AndProp [p1, ..., pn]   ==>  CoreAndProp (... (CoreAndProp p1* p2*) ...) pn*     -- foldl1: left-nested
     OrProp  (the same, CoreOrProp)
     IfProp a b              ==>  CoreIfProp a* b*
     IffProp a b             ==>  CoreIffProp a* b*
-    AllProp aks p           ==>  CoreAllProp k1 x1 (... (CoreAllProp kn xn p*))
+    AllProp aks p           ==>  CoreAllProp k1 x1 (... (CoreAllProp kn xn p*))   (Claude d33094e)
                                  with CoreIfProp c (...) for a FormulaArgKind k f (c = FormulaProp f)
-    ExistProp aks p         ==>  CoreExistProp ... with CoreAndProp c (...) for a FormulaArgKind
+    ExistProp aks p         ==>  CoreExistProp ... with CoreAndProp c (...) for a FormulaArgKind   (Claude 6a81736)
 
 ### S7. addCoercions
 
@@ -455,6 +514,22 @@ Kinds, arguments and terms:
               the prefixes CoreAllProp / CoreExistProp k _x_i ... over the prop
               with _x_i in the places of the QuantExps
     AxiomJmt l hs p   ==>>  AxiomJmt l hs p'   | p' in inSituResults p
+
+### S8'. classKinds: variables of a class of sets (ClassKind) as sets
+
+    CoreAllProp (ClassKind n) x p    ==>  CoreAllProp set_Noun x (CoreIfProp (Noun1Prop n x) p*)   (Claude 6b111e8)
+    CoreExistProp (ClassKind n) x p  ==>  CoreExistProp set_Noun x (CoreAndProp (Noun1Prop n x) p*)   (Claude 6b111e8)
+    VarsHypo xs (ClassKind n)        ==>  VarsHypo xs set_Noun, PropHypo (Noun1Prop n x1), ..., PropHypo (Noun1Prop n xm)   -- in semHypo (S5)   (Claude 6b111e8)
+
+### S9. restoreBareFunKinds (in InformathAPI, after the semantics; with #IMPLICIT kinds)
+
+The function kinds that pass 15 made bare, back as function kinds, one alternative for each
+choice of the implicit kinds k, v, for Dedukti to choose among by type checking:
+
+    BareFunKind      ==>>  FunKind [KindArgKind k] v              (BareFun2Kind, BareFun3Kind: two, three arguments)   (Claude 2b3c701)
+    BarePredKind     ==>>  FunKind [KindArgKind k] Prop           (BarePred2Kind, BarePred3Kind)   (Claude 2b3c701)
+    FamilyKind a     ==>>  FunKind [KindArgKind (ElemKind (ExpKind a))] v   (Claude 2b3c701)
+    Family2Kind a b  ==>>  FunKind [KindArgKind (ElemKind (ExpKind a)), KindArgKind (ElemKind (ExpKind b))] v   (Claude 2b3c701)
 
 ---
 

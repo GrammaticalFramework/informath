@@ -33,6 +33,7 @@ import Data.Maybe (fromMaybe, listToMaybe, mapMaybe)
 import qualified Data.Map as M
 import qualified Data.Set as S
 import System.Environment (getArgs)
+import System.Directory (doesFileExist)
 
 type Sig = ([CId], CId)   -- argument categories, value category
 
@@ -66,7 +67,21 @@ main = do
   let byCat = M.fromListWith (flip (++)) [(c, [r]) | (c, r) <- rules]
       nullary f = maybe False (null . fst) (M.lookup f sigs)
       order = topDown (mkCId "Jmt") byCat cats
-  putStr (document order byCat nullary sigs)
+  -- the functions added by Claude (doc/grammar-provenance.tsv, made by
+  -- scripts/grammar-provenance.py), marked with their commit
+  prov <- doesFileExist provenanceFile
+  claude <- if not prov then return M.empty else do
+    ls <- fmap (drop 1 . lines) (readFile provenanceFile)
+    return (M.fromList [(f, h) | l <- ls, [f, _, h, "yes"] <- [splitTabs l]])
+  putStr (document order byCat nullary sigs claude)
+
+provenanceFile :: FilePath
+provenanceFile = "doc/grammar-provenance.tsv"
+
+splitTabs :: String -> [String]
+splitTabs l = case break (== '\t') l of
+  (a, _ : rest) -> a : splitTabs rest
+  (a, []) -> [a]
 
 -- | The rules of all functions, with these example trees.
 rulesWith :: PGF -> Language -> M.Map CId Sig -> M.Map CId Tree -> IO [(CId, (CId, [String]))]
@@ -197,8 +212,8 @@ topDown start byCat cats = go [start] [] ++ [c | c <- cats, M.member c byCat, c 
           in go (queue ++ used) (c : seen)
 
 -- | The document: a section per category, its rules in a code block.
-document :: [CId] -> M.Map CId [(CId, [String])] -> (CId -> Bool) -> M.Map CId Sig -> String
-document order byCat nullary sigs = unlines $
+document :: [CId] -> M.Map CId [(CId, [String])] -> (CId -> Bool) -> M.Map CId Sig -> M.Map String String -> String
+document order byCat nullary sigs claude = unlines $
   [ "# A BNF grammar of Informath's English"
   , ""
   , "Made by `scripts/InformathBNF.hs` from `share/InformathEng.pgf` (do not edit by hand:"
@@ -216,10 +231,19 @@ document order byCat nullary sigs = unlines $
   , "identifiers and literals. The categories are given top-down, from the judgements"
   , "(`Jmt`) to the words; for a lexical category, a few of its words are shown."
   , ""
+  , "A function marked `(Claude <commit>)` was added by Claude: the commit that first"
+  , "declared it was made with Claude (`doc/grammar-provenance.tsv`, made by"
+  , "`scripts/grammar-provenance.py`, run before this script). " ++ show nClaude ++ " of the "
+      ++ show nRules ++ " functions of the rules are so marked; search for \"(Claude\" to find them."
+  , ""
   , "Categories: " ++ intercalate ", " ["[" ++ catName c ++ "](#" ++ anchor (heading c) ++ ")" | c <- order]
   , ""
   ] ++ concatMap section order
   where
+    ruleFuns = nub [f | c <- order, (f, _) <- M.findWithDefault [] c byCat, not (nullary f)]
+    nRules = length ruleFuns
+    nClaude = length [f | f <- ruleFuns, M.member (showCId f) claude]
+    mark f = showCId f ++ maybe "" (\h -> " (Claude " ++ h ++ ")") (M.lookup (showCId f) claude)
     -- a list's heading names it, as its anchor would be the same as its element's
     heading c = if isList c then catName c ++ " (list of " ++ elemName c ++ ")" else catName c
     -- GitHub's anchors: lower case, spaces as hyphens, other punctuation left out
@@ -238,7 +262,7 @@ document order byCat nullary sigs = unlines $
           grouped = if conjList then [(elemName c ++ " (\",\" " ++ elemName c ++ ")*", [])]
                     else groupRules syntactic
           ruleLines = [ (if k == 0 then lhs ++ " ::= " else pad ++ "  | ") ++ rhs
-                        ++ (if null fs then "" else "   -- " ++ intercalate ", " (map showCId fs))
+                        ++ (if null fs then "" else "   -- " ++ intercalate ", " (map mark fs))
                       | (k, (rhs, fs)) <- zip [0 :: Int ..] grouped ]
           words' = nub [unwords syms | (_, syms) <- lexical, not (null syms)]
           examples = take 5 (filter (`elem` words') (M.findWithDefault [] (showCId c) preferred)
