@@ -18,12 +18,32 @@ import qualified Data.Map as M
 
 
 jmt2dedukti :: BackConstantTable -> DropTable -> GJmt -> [Jmt]
-jmt2dedukti lb dt =
+jmt2dedukti lb dt jmt
+  | not (variableDefiniendum jmt) = []
+  | otherwise =
   map eliminateLocalDefinitions .
   map (restoreFirstArguments dt) .
   filterNoUndefined .
   applyLookBack lb .
-  jmt2jmt
+  jmt2jmt $ jmt
+
+-- | A definition defines a constant applied to distinct variables of its hypotheses:
+-- not "let x be an integer. Then x + 1 is odd, if x is even", which is no definition
+-- of odd (but "x + 1 is odd if x is even" as a theorem)
+variableDefiniendum :: GJmt -> Bool
+variableDefiniendum jmt = case jmt of
+  GDefPropJmt _ (GListHypo hypos) prop _ -> variablesOf hypos (prop2dedukti prop)
+  GDefKindJmt _ (GListHypo hypos) kind _ -> variablesOf hypos (kind2dedukti kind)
+  GDefExpJmt _ (GListHypo hypos) exp _ _ -> variablesOf hypos (exp2dedukti exp)
+  _ -> True
+ where
+  variablesOf hypos d = case splitApp d of
+    (EIdent _, args) ->
+      let vars = [x | HVarExp x _ <- concatMap hypo2dedukti hypos]
+          argVars = [x | EIdent x <- args]
+      in length argVars == length args && all (`elem` vars) argVars && distinct argVars
+    _ -> True  -- other forms of definienda are not checked here
+  distinct xs = and [x /= y | (i, x) <- zip [0 :: Int ..] xs, (j, y) <- zip [0 ..] xs, i < j]
 
 -- remove UNDEFINED trees (coming from the parser) if there are any good ones
 filterNoUndefined :: [Jmt] -> [Jmt]
