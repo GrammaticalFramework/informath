@@ -58,9 +58,9 @@ Thm20b. Let $p \in \Natural$ such that $p$ is prime and $\congruent {p}{1}{4}$. 
 
 Thm22. $\Real$ is not denumerable.
 
-Thm51wilson. Let $n \in \Natural$. Then $n$ is prime, if and only if $\congruent {(n - 1)!}{- 1}{n}$.
+Thm51wilson. Let $n \in \Natural$. Then $n$ is prime if and only if $\congruent {(n - 1)!}{- 1}{n}$.
 
-Thm51b. Let $n \in \Natural$. Then $n$ is prime, if and only if $\divisible {(n - 1)! + 1}{n}$.
+Thm51b. Let $n \in \Natural$. Then $n$ is prime if and only if $\divisible {(n - 1)! + 1}{n}$.
 
 Thm52. Let $A$ be a finite set. Then $| \wp A | = 2 ^ {| A |}$.
 

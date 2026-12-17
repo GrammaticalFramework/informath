@@ -20,21 +20,21 @@
 \newcommand{\divisible}[2]{#2 \mid #1}
 \newcommand{\infinity}{\infty}
 \newcommand{\isempty}[1]{#1 = \emptyset}
-AbbreviationNi. $A \ni a$, if and only if $a \in A$.
+AbbreviationNi. $A \ni a$ if and only if $a \in A$.
 
-AbbreviationNi. $A$ contains $a$, if and only if $a \in A$.
+AbbreviationNi. $A$ contains $a$ if and only if $a \in A$.
 
-AbbreviationNi. $A \ni a$, if and only if $a$ is an element of $A$.
+AbbreviationNi. $A \ni a$ if and only if $a$ is an element of $A$.
 
-AbbreviationNi. $A$ contains $a$, if and only if $a$ is an element of $A$.
+AbbreviationNi. $A$ contains $a$ if and only if $a$ is an element of $A$.
 
-AxiomSetext. Assume that for all elements $a$ of $\mathrm{object\_Noun}$, $a \in A$, if and only if $a \in B$. Then $A = B$.
+AxiomSetext. Assume that for all elements $a$ of $\mathrm{object\_Noun}$, $a \in A$ if and only if $a \in B$. Then $A = B$.
 
-AxiomSetext. Assume that for all elements $a$ of $\mathrm{object\_Noun}$, $a \in A$, if and only if $a \in B$. Then $A$ is equal to $B$.
+AxiomSetext. Assume that for all elements $a$ of $\mathrm{object\_Noun}$, $a \in A$ if and only if $a \in B$. Then $A$ is equal to $B$.
 
-AxiomSetext. Assume that for all elements $a$ of $\mathrm{object\_Noun}$, $a$ is an element of $A$, if and only if $a$ is an element of $B$. Then $A = B$.
+AxiomSetext. Assume that for all elements $a$ of $\mathrm{object\_Noun}$, $a$ is an element of $A$ if and only if $a$ is an element of $B$. Then $A = B$.
 
-AxiomSetext. Assume that for all elements $a$ of $\mathrm{object\_Noun}$, $a$ is an element of $A$, if and only if $a$ is an element of $B$. Then $A$ is equal to $B$.
+AxiomSetext. Assume that for all elements $a$ of $\mathrm{object\_Noun}$, $a$ is an element of $A$ if and only if $a$ is an element of $B$. Then $A$ is equal to $B$.
 
 PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'} \in B$ or both $c \times \mathrm{'\\not'} \in A$ and $c \in B$.
 
@@ -468,21 +468,21 @@ PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists a
 
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and the product of $c$ and $\mathrm{'\\not'}$ is an element of $B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
 
-AbbreviationIsSubset. $A \subseteq B$, if and only if $A \subseteq B$.
+AbbreviationIsSubset. $A \subseteq B$ if and only if $A \subseteq B$.
 
-AbbreviationIsSubset. $A$ is a subset of $B$, if and only if $A \subseteq B$.
+AbbreviationIsSubset. $A$ is a subset of $B$ if and only if $A \subseteq B$.
 
-AbbreviationIsSubset. $A \subseteq B$, if and only if $A$ is a subset of $B$.
+AbbreviationIsSubset. $A \subseteq B$ if and only if $A$ is a subset of $B$.
 
-AbbreviationIsSubset. $A$ is a subset of $B$, if and only if $A$ is a subset of $B$.
+AbbreviationIsSubset. $A$ is a subset of $B$ if and only if $A$ is a subset of $B$.
 
-AbbreviationSupseteq. $B \supseteq A$, if and only if $A \subseteq B$.
+AbbreviationSupseteq. $B \supseteq A$ if and only if $A \subseteq B$.
 
-AbbreviationSupseteq. $B \supseteq A$, if and only if $A$ is a subset of $B$.
+AbbreviationSupseteq. $B \supseteq A$ if and only if $A$ is a subset of $B$.
 
-AbbreviationSupseteq. $B$ is a superset of $A$, if and only if $A \subseteq B$.
+AbbreviationSupseteq. $B$ is a superset of $A$ if and only if $A \subseteq B$.
 
-AbbreviationSupseteq. $B$ is a superset of $A$, if and only if $A$ is a subset of $B$.
+AbbreviationSupseteq. $B$ is a superset of $A$ if and only if $A$ is a subset of $B$.
 
 PropositionSubseteqRefl. $A \subseteq A$.
 
@@ -576,21 +576,21 @@ PropositionSubseteqTransitive. Assume that $A$ is a subset of $B$. Assume that $
 
 PropositionSubseteqTransitive. Assume that $A$ is a subset of $B$. Assume that $B$ is a subset of $C$. Then $A$ is a subset of $C$.
 
-DefinitionSubset. $A \subset B$, if and only if $A \subseteq B$ and $A \neq B$.
+DefinitionSubset. $A \subset B$ if and only if $A \subseteq B$ and $A \neq B$.
 
-DefinitionSubset. $A \subset B$, if and only if $A$ is a subset of $B$ and $A \neq B$.
+DefinitionSubset. $A \subset B$ if and only if $A$ is a subset of $B$ and $A \neq B$.
 
-DefinitionSubset. $A \subset B$, if and only if $A \subseteq B$ and $A$ is distinct from $B$.
+DefinitionSubset. $A \subset B$ if and only if $A \subseteq B$ and $A$ is distinct from $B$.
 
-DefinitionSubset. $A$ is a proper subset of $B$, if and only if $A \subseteq B$ and $A \neq B$.
+DefinitionSubset. $A$ is a proper subset of $B$ if and only if $A \subseteq B$ and $A \neq B$.
 
-DefinitionSubset. $A \subset B$, if and only if $A$ is a subset of $B$ and $A$ is distinct from $B$.
+DefinitionSubset. $A \subset B$ if and only if $A$ is a subset of $B$ and $A$ is distinct from $B$.
 
-DefinitionSubset. $A$ is a proper subset of $B$, if and only if $A$ is a subset of $B$ and $A \neq B$.
+DefinitionSubset. $A$ is a proper subset of $B$ if and only if $A$ is a subset of $B$ and $A \neq B$.
 
-DefinitionSubset. $A$ is a proper subset of $B$, if and only if $A \subseteq B$ and $A$ is distinct from $B$.
+DefinitionSubset. $A$ is a proper subset of $B$ if and only if $A \subseteq B$ and $A$ is distinct from $B$.
 
-DefinitionSubset. $A$ is a proper subset of $B$, if and only if $A$ is a subset of $B$ and $A$ is distinct from $B$.
+DefinitionSubset. $A$ is a proper subset of $B$ if and only if $A$ is a subset of $B$ and $A$ is distinct from $B$.
 
 PropositionSubsetIrrefl. $A \times \mathrm{'\\not'} \subset A$.
 
@@ -644,17 +644,17 @@ AxiomEmptyset. For all elements $a$ of $\mathrm{object\_Noun}$, $a$ is a non-ele
 
 AxiomEmptyset. For all elements $a$ of $\mathrm{object\_Noun}$, $a$ is a non-element of the empty set.
 
-AbbreviationInhabited. $A$ is inhabited, if and only if there exists an element $a$ of $\mathrm{object\_Noun}$, such that $a \in A$.
+AbbreviationInhabited. $A$ is inhabited if and only if there exists an element $a$ of $\mathrm{object\_Noun}$, such that $a \in A$.
 
-AbbreviationInhabited. $A$ is inhabited, if and only if there exists an element $a$ of $\mathrm{object\_Noun}$, such that $a$ is an element of $A$.
+AbbreviationInhabited. $A$ is inhabited if and only if there exists an element $a$ of $\mathrm{object\_Noun}$, such that $a$ is an element of $A$.
 
-AbbreviationEmpty. $\isempty {A}$, if and only if for all elements $x$ of $\mathrm{object\_Noun}$, $x \notin A$.
+AbbreviationEmpty. $\isempty {A}$ if and only if for all elements $x$ of $\mathrm{object\_Noun}$, $x \notin A$.
 
-AbbreviationEmpty. $A$ is empty, if and only if for all elements $x$ of $\mathrm{object\_Noun}$, $x \notin A$.
+AbbreviationEmpty. $A$ is empty if and only if for all elements $x$ of $\mathrm{object\_Noun}$, $x \notin A$.
 
-AbbreviationEmpty. $\isempty {A}$, if and only if for all elements $x$ of $\mathrm{object\_Noun}$, $x$ is a non-element of $A$.
+AbbreviationEmpty. $\isempty {A}$ if and only if for all elements $x$ of $\mathrm{object\_Noun}$, $x$ is a non-element of $A$.
 
-AbbreviationEmpty. $A$ is empty, if and only if for all elements $x$ of $\mathrm{object\_Noun}$, $x$ is a non-element of $A$.
+AbbreviationEmpty. $A$ is empty if and only if for all elements $x$ of $\mathrm{object\_Noun}$, $x$ is a non-element of $A$.
 
 PropositionNonemptyInhabited. Assume that $A \neq \emptyset$. Then $A$ is inhabited.
 
@@ -668,31 +668,31 @@ PropositionEmptysetSubseteq. For all elements $a$ of $\mathrm{object\_Noun}$, $\
 
 PropositionEmptysetSubseteq. For all elements $a$ of $\mathrm{object\_Noun}$, the empty set is a subset of $a$.
 
-PropositionSubseteqEmptysetIff. $A \subseteq \emptyset$, if and only if $A = \emptyset$.
+PropositionSubseteqEmptysetIff. $A \subseteq \emptyset$ if and only if $A = \emptyset$.
 
-PropositionSubseteqEmptysetIff. $A$ is a subset of $\emptyset$, if and only if $A = \emptyset$.
+PropositionSubseteqEmptysetIff. $A$ is a subset of $\emptyset$ if and only if $A = \emptyset$.
 
-PropositionSubseteqEmptysetIff. $A$ is a subset of the empty set, if and only if $A = \emptyset$.
+PropositionSubseteqEmptysetIff. $A$ is a subset of the empty set if and only if $A = \emptyset$.
 
-PropositionSubseteqEmptysetIff. $A \subseteq \emptyset$, if and only if $A$ is equal to $\emptyset$.
+PropositionSubseteqEmptysetIff. $A \subseteq \emptyset$ if and only if $A$ is equal to $\emptyset$.
 
-PropositionSubseteqEmptysetIff. $A \subseteq \emptyset$, if and only if $A$ is equal to the empty set.
+PropositionSubseteqEmptysetIff. $A \subseteq \emptyset$ if and only if $A$ is equal to the empty set.
 
-PropositionSubseteqEmptysetIff. $A$ is a subset of $\emptyset$, if and only if $A$ is equal to $\emptyset$.
+PropositionSubseteqEmptysetIff. $A$ is a subset of $\emptyset$ if and only if $A$ is equal to $\emptyset$.
 
-PropositionSubseteqEmptysetIff. $A$ is a subset of the empty set, if and only if $A$ is equal to $\emptyset$.
+PropositionSubseteqEmptysetIff. $A$ is a subset of the empty set if and only if $A$ is equal to $\emptyset$.
 
-PropositionSubseteqEmptysetIff. $A$ is a subset of $\emptyset$, if and only if $A$ is equal to the empty set.
+PropositionSubseteqEmptysetIff. $A$ is a subset of $\emptyset$ if and only if $A$ is equal to the empty set.
 
-PropositionSubseteqEmptysetIff. $A$ is a subset of the empty set, if and only if $A$ is equal to the empty set.
+PropositionSubseteqEmptysetIff. $A$ is a subset of the empty set if and only if $A$ is equal to the empty set.
 
-AbbreviationNotmeets. $A \notmeets B$, if and only if $A \notmeets B$.
+AbbreviationNotmeets. $A \notmeets B$ if and only if $A \notmeets B$.
 
-AbbreviationNotmeets. $A$ and $B$ are disjoint, if and only if $A \notmeets B$.
+AbbreviationNotmeets. $A$ and $B$ are disjoint if and only if $A \notmeets B$.
 
-AbbreviationNotmeets. $A \notmeets B$, if and only if $A$ and $B$ are disjoint.
+AbbreviationNotmeets. $A \notmeets B$ if and only if $A$ and $B$ are disjoint.
 
-AbbreviationNotmeets. $A$ and $B$ are disjoint, if and only if $A$ and $B$ are disjoint.
+AbbreviationNotmeets. $A$ and $B$ are disjoint if and only if $A$ and $B$ are disjoint.
 
 PropositionDisjointSymmetric. If $A \notmeets B$, then $B \notmeets A$.
 
@@ -702,21 +702,21 @@ PropositionDisjointSymmetric. If $A \notmeets B$, then $B$ and $A$ are disjoint.
 
 PropositionDisjointSymmetric. If $A$ and $B$ are disjoint, then $B$ and $A$ are disjoint.
 
-AxiomConsIff. $x \in \mathrm{'\\cons'} (y , X)$, if and only if $x = y$ or $x \in X$.
+AxiomConsIff. $x \in \mathrm{'\\cons'} (y , X)$ if and only if $x = y$ or $x \in X$.
 
-AxiomConsIff. $x \in \mathrm{'\\cons'} (y , X)$, if and only if $x$ is equal to $y$ or $x \in X$.
+AxiomConsIff. $x \in \mathrm{'\\cons'} (y , X)$ if and only if $x$ is equal to $y$ or $x \in X$.
 
-AxiomConsIff. $x$ is an element of $\mathrm{'\\cons'} (y , X)$, if and only if $x = y$ or $x \in X$.
+AxiomConsIff. $x$ is an element of $\mathrm{'\\cons'} (y , X)$ if and only if $x = y$ or $x \in X$.
 
-AxiomConsIff. $x \in \mathrm{'\\cons'} (y , X)$, if and only if $x = y$ or $x$ is an element of $X$.
+AxiomConsIff. $x \in \mathrm{'\\cons'} (y , X)$ if and only if $x = y$ or $x$ is an element of $X$.
 
-AxiomConsIff. $x$ is an element of $\mathrm{'\\cons'} (y , X)$, if and only if $x$ is equal to $y$ or $x \in X$.
+AxiomConsIff. $x$ is an element of $\mathrm{'\\cons'} (y , X)$ if and only if $x$ is equal to $y$ or $x \in X$.
 
-AxiomConsIff. $x \in \mathrm{'\\cons'} (y , X)$, if and only if $x$ is equal to $y$ or $x$ is an element of $X$.
+AxiomConsIff. $x \in \mathrm{'\\cons'} (y , X)$ if and only if $x$ is equal to $y$ or $x$ is an element of $X$.
 
-AxiomConsIff. $x$ is an element of $\mathrm{'\\cons'} (y , X)$, if and only if $x = y$ or $x$ is an element of $X$.
+AxiomConsIff. $x$ is an element of $\mathrm{'\\cons'} (y , X)$ if and only if $x = y$ or $x$ is an element of $X$.
 
-AxiomConsIff. $x$ is an element of $\mathrm{'\\cons'} (y , X)$, if and only if $x$ is equal to $y$ or $x$ is an element of $X$.
+AxiomConsIff. $x$ is an element of $\mathrm{'\\cons'} (y , X)$ if and only if $x$ is equal to $y$ or $x$ is an element of $X$.
 
 PropositionConsLeft. $x \in \mathrm{'\\cons'} (x , X)$.
 
@@ -1124,325 +1124,325 @@ PropositionUnionSubsetsIsSubset. Assume that both $A$ is a subset of $C$ and $B$
 
 PropositionUnionSubsetsIsSubset. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$, if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$ if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$, if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$ if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$, if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$ if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$, if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$ if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$, if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$ if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$, if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$ if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$, if and only if $A \subseteq C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$ if and only if $A \subseteq C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$, if and only if $A \subseteq C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$ if and only if $A \subseteq C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$, if and only if $A$ is a subset of $C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$ if and only if $A$ is a subset of $C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$, if and only if $A \subseteq C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$ if and only if $A \subseteq C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$, if and only if $A$ is a subset of $C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$ if and only if $A$ is a subset of $C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$, if and only if $A \subseteq C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$ if and only if $A \subseteq C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq C$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B$ is a subset of $C$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A \subseteq C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A \subseteq C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq \mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $C$ and $B \subseteq \mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $\mathrm{complex\_Const}$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $C$ and $B \subseteq C$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $C$ and $B \subseteq C$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A \subseteq C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A \subseteq C$ and $B$ is a subset of $C$.
 
-PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$, if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
+PropositionSubseteqUnionIff. The product of the product of $A$ and $\mathrm{'\\union'}$ and $B$ is a subset of $C$ if and only if $A$ is a subset of $C$ and $B$ is a subset of $C$.
 
 PropositionUnionUpperLeft. $A \subseteq A \times \mathrm{'\\union'} \times B$.
 
@@ -2268,325 +2268,325 @@ PropositionInterEqLeftImpliesSubseteq. Assume that $A \times \mathrm{'\\inter'} 
 
 PropositionInterEqLeftImpliesSubseteq. Assume that the product of $A$, $\mathrm{'\\inter'}$ and $B$ is equal to $A$. Then $A$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $C \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $C \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $C \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $C$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $C \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $C \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $C$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $C \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $C \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $C \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $C \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $C$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $C \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $C \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $C$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $C \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$ if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$ if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $C \subseteq B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $C \subseteq A$ and $C$ is a subset of $B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
+PropositionSubseteqInterIff. $C$ is a subset of the product of the product of $A$ and $\mathrm{'\\inter'}$ and $B$ if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
 
 PropositionInterLowerLeft. $A \times \mathrm{'\\inter'} \times B \subseteq A$.
 
@@ -3442,25 +3442,25 @@ PropositionSetminusAbsorbRight. Assume that the product of $A$, $\mathrm{'\\inte
 
 PropositionSetminusAbsorbRight. Assume that the product of $A$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then the difference of $A$ and $B$ is equal to $A$.
 
-PropositionSetminusEqEmptysetIffSubseteq. $A \setminus B = \emptyset$, if and only if $A \subseteq B$.
+PropositionSetminusEqEmptysetIffSubseteq. $A \setminus B = \emptyset$ if and only if $A \subseteq B$.
 
-PropositionSetminusEqEmptysetIffSubseteq. $A \setminus B = \emptyset$, if and only if $A$ is a subset of $B$.
+PropositionSetminusEqEmptysetIffSubseteq. $A \setminus B = \emptyset$ if and only if $A$ is a subset of $B$.
 
-PropositionSetminusEqEmptysetIffSubseteq. $A \setminus B$ is equal to $\emptyset$, if and only if $A \subseteq B$.
+PropositionSetminusEqEmptysetIffSubseteq. $A \setminus B$ is equal to $\emptyset$ if and only if $A \subseteq B$.
 
-PropositionSetminusEqEmptysetIffSubseteq. $A \setminus B$ is equal to the empty set, if and only if $A \subseteq B$.
+PropositionSetminusEqEmptysetIffSubseteq. $A \setminus B$ is equal to the empty set if and only if $A \subseteq B$.
 
-PropositionSetminusEqEmptysetIffSubseteq. $A \setminus B$ is equal to $\emptyset$, if and only if $A$ is a subset of $B$.
+PropositionSetminusEqEmptysetIffSubseteq. $A \setminus B$ is equal to $\emptyset$ if and only if $A$ is a subset of $B$.
 
-PropositionSetminusEqEmptysetIffSubseteq. $A \setminus B$ is equal to the empty set, if and only if $A$ is a subset of $B$.
+PropositionSetminusEqEmptysetIffSubseteq. $A \setminus B$ is equal to the empty set if and only if $A$ is a subset of $B$.
 
-PropositionSetminusEqEmptysetIffSubseteq. The difference of $A$ and $B$ is equal to $\emptyset$, if and only if $A \subseteq B$.
+PropositionSetminusEqEmptysetIffSubseteq. The difference of $A$ and $B$ is equal to $\emptyset$ if and only if $A \subseteq B$.
 
-PropositionSetminusEqEmptysetIffSubseteq. The difference of $A$ and $B$ is equal to the empty set, if and only if $A \subseteq B$.
+PropositionSetminusEqEmptysetIffSubseteq. The difference of $A$ and $B$ is equal to the empty set if and only if $A \subseteq B$.
 
-PropositionSetminusEqEmptysetIffSubseteq. The difference of $A$ and $B$ is equal to $\emptyset$, if and only if $A$ is a subset of $B$.
+PropositionSetminusEqEmptysetIffSubseteq. The difference of $A$ and $B$ is equal to $\emptyset$ if and only if $A$ is a subset of $B$.
 
-PropositionSetminusEqEmptysetIffSubseteq. The difference of $A$ and $B$ is equal to the empty set, if and only if $A$ is a subset of $B$.
+PropositionSetminusEqEmptysetIffSubseteq. The difference of $A$ and $B$ is equal to the empty set if and only if $A$ is a subset of $B$.
 
 PropositionSubseteqSetminusConsIntro. Assume that $B \subseteq A \setminus \mathrm{complex\_Const}$. Assume that $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
 
@@ -4098,45 +4098,45 @@ PropositionTimesEmptyRight. The cartesian product of $X$ and $\emptyset$ is equa
 
 PropositionTimesEmptyRight. The cartesian product of $X$ and the empty set is equal to the empty set.
 
-PropositionTimesEmptyIff. $\isempty {X \times Y}$, if and only if $X$ or $Y$ is empty.
+PropositionTimesEmptyIff. $\isempty {X \times Y}$ if and only if $X$ or $Y$ is empty.
 
-PropositionTimesEmptyIff. $X \times Y$ is empty, if and only if $X$ or $Y$ is empty.
+PropositionTimesEmptyIff. $X \times Y$ is empty if and only if $X$ or $Y$ is empty.
 
-PropositionTimesEmptyIff. $\isempty {X \times Y}$, if and only if $\isempty {X}$ or $\isempty {Y}$.
+PropositionTimesEmptyIff. $\isempty {X \times Y}$ if and only if $\isempty {X}$ or $\isempty {Y}$.
 
-PropositionTimesEmptyIff. $X \times Y$ is empty, if and only if $\isempty {X}$ or $\isempty {Y}$.
+PropositionTimesEmptyIff. $X \times Y$ is empty if and only if $\isempty {X}$ or $\isempty {Y}$.
 
-PropositionTimesEmptyIff. $\isempty {X \times Y}$, if and only if $X$ is empty or $\isempty {Y}$.
+PropositionTimesEmptyIff. $\isempty {X \times Y}$ if and only if $X$ is empty or $\isempty {Y}$.
 
-PropositionTimesEmptyIff. $\isempty {X \times Y}$, if and only if $\isempty {X}$ or $Y$ is empty.
+PropositionTimesEmptyIff. $\isempty {X \times Y}$ if and only if $\isempty {X}$ or $Y$ is empty.
 
-PropositionTimesEmptyIff. The product of $X$ and $Y$ is empty, if and only if $X$ or $Y$ is empty.
+PropositionTimesEmptyIff. The product of $X$ and $Y$ is empty if and only if $X$ or $Y$ is empty.
 
-PropositionTimesEmptyIff. $X \times Y$ is empty, if and only if $X$ is empty or $\isempty {Y}$.
+PropositionTimesEmptyIff. $X \times Y$ is empty if and only if $X$ is empty or $\isempty {Y}$.
 
-PropositionTimesEmptyIff. $X \times Y$ is empty, if and only if $\isempty {X}$ or $Y$ is empty.
+PropositionTimesEmptyIff. $X \times Y$ is empty if and only if $\isempty {X}$ or $Y$ is empty.
 
-PropositionTimesEmptyIff. The product of $X$ and $Y$ is empty, if and only if $\isempty {X}$ or $\isempty {Y}$.
+PropositionTimesEmptyIff. The product of $X$ and $Y$ is empty if and only if $\isempty {X}$ or $\isempty {Y}$.
 
-PropositionTimesEmptyIff. The product of $X$ and $Y$ is empty, if and only if $X$ is empty or $\isempty {Y}$.
+PropositionTimesEmptyIff. The product of $X$ and $Y$ is empty if and only if $X$ is empty or $\isempty {Y}$.
 
-PropositionTimesEmptyIff. The product of $X$ and $Y$ is empty, if and only if $\isempty {X}$ or $Y$ is empty.
+PropositionTimesEmptyIff. The product of $X$ and $Y$ is empty if and only if $\isempty {X}$ or $Y$ is empty.
 
-PropositionTimesEmptyIff. The cartesian product of $X$ and $Y$ is empty, if and only if $X$ or $Y$ is empty.
+PropositionTimesEmptyIff. The cartesian product of $X$ and $Y$ is empty if and only if $X$ or $Y$ is empty.
 
-PropositionTimesEmptyIff. The cartesian product of $X$ and $Y$ is empty, if and only if $\isempty {X}$ or $\isempty {Y}$.
+PropositionTimesEmptyIff. The cartesian product of $X$ and $Y$ is empty if and only if $\isempty {X}$ or $\isempty {Y}$.
 
-PropositionTimesEmptyIff. The cartesian product of $X$ and $Y$ is empty, if and only if $X$ is empty or $\isempty {Y}$.
+PropositionTimesEmptyIff. The cartesian product of $X$ and $Y$ is empty if and only if $X$ is empty or $\isempty {Y}$.
 
-PropositionTimesEmptyIff. The cartesian product of $X$ and $Y$ is empty, if and only if $\isempty {X}$ or $Y$ is empty.
+PropositionTimesEmptyIff. The cartesian product of $X$ and $Y$ is empty if and only if $\isempty {X}$ or $Y$ is empty.
 
-PropositionTimesEmptyIff. $\isempty {X \times Y}$, if and only if $X$ is empty or $Y$ is empty.
+PropositionTimesEmptyIff. $\isempty {X \times Y}$ if and only if $X$ is empty or $Y$ is empty.
 
-PropositionTimesEmptyIff. $X \times Y$ is empty, if and only if $X$ is empty or $Y$ is empty.
+PropositionTimesEmptyIff. $X \times Y$ is empty if and only if $X$ is empty or $Y$ is empty.
 
-PropositionTimesEmptyIff. The product of $X$ and $Y$ is empty, if and only if $X$ is empty or $Y$ is empty.
+PropositionTimesEmptyIff. The product of $X$ and $Y$ is empty if and only if $X$ is empty or $Y$ is empty.
 
-PropositionTimesEmptyIff. The cartesian product of $X$ and $Y$ is empty, if and only if $X$ is empty or $Y$ is empty.
+PropositionTimesEmptyIff. The cartesian product of $X$ and $Y$ is empty if and only if $X$ is empty or $Y$ is empty.
 
 PropositionFstType. Assume that $c \in A \times B$. Then $\mathrm{'\\fst'} (c)\in A$.
 

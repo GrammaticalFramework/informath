@@ -470,21 +470,21 @@ ReflSubset. Let $A$ be a set. Then $A \subseteq A$.
 
 ReflSubset. Let $A$ be a set. Then $A$ is a subset of $A$.
 
-AntisymmSubset. Let $A$ and $B$ be sets. Then $A \subseteq B \subseteq A$, if and only if $A = B$.
+AntisymmSubset. Let $A$ and $B$ be sets. Then $A \subseteq B \subseteq A$ if and only if $A = B$.
 
-AntisymmSubset. Let $A$ and $B$ be sets. Then $A \subseteq B \subseteq A$, if and only if $A$ is equal to $B$.
+AntisymmSubset. Let $A$ and $B$ be sets. Then $A \subseteq B \subseteq A$ if and only if $A$ is equal to $B$.
 
-AntisymmSubset. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ and $B \subseteq A$, if and only if $A = B$.
+AntisymmSubset. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ and $B \subseteq A$ if and only if $A = B$.
 
-AntisymmSubset. Let $A$ and $B$ be sets. Then $A \subseteq B$ and $B$ is a subset of $A$, if and only if $A = B$.
+AntisymmSubset. Let $A$ and $B$ be sets. Then $A \subseteq B$ and $B$ is a subset of $A$ if and only if $A = B$.
 
-AntisymmSubset. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ and $B$ is a subset of $A$, if and only if $A = B$.
+AntisymmSubset. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ and $B$ is a subset of $A$ if and only if $A = B$.
 
-AntisymmSubset. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ and $B \subseteq A$, if and only if $A$ is equal to $B$.
+AntisymmSubset. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ and $B \subseteq A$ if and only if $A$ is equal to $B$.
 
-AntisymmSubset. Let $A$ and $B$ be sets. Then $A \subseteq B$ and $B$ is a subset of $A$, if and only if $A$ is equal to $B$.
+AntisymmSubset. Let $A$ and $B$ be sets. Then $A \subseteq B$ and $B$ is a subset of $A$ if and only if $A$ is equal to $B$.
 
-AntisymmSubset. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ and $B$ is a subset of $A$, if and only if $A$ is equal to $B$.
+AntisymmSubset. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ and $B$ is a subset of $A$ if and only if $A$ is equal to $B$.
 
 TransitSubset. Let $A$, $B$ and $C$ be sets. Then if $A \subseteq B \subseteq C$, then $A \subseteq C$.
 
@@ -526,69 +526,69 @@ Prop7. Let $S$ and $A$ be sets such that $A$ is a subset of $S$. Then $\emptyset
 
 Prop7. Let $S$ and $A$ be sets such that $A$ is a subset of $S$. Then the empty set is a subset of $A$ and $A$ is a subset of $S$.
 
-Prop8a. Let $A$ and $B$ be sets. Then $A \subseteq B$, if and only if $A \cap B = A$.
+Prop8a. Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if $A \cap B = A$.
 
-Prop8a. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$, if and only if $A \cap B = A$.
+Prop8a. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ if and only if $A \cap B = A$.
 
-Prop8a. Let $A$ and $B$ be sets. Then $A \subseteq B$, if and only if $A \cap B$ is equal to $A$.
+Prop8a. Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if $A \cap B$ is equal to $A$.
 
-Prop8a. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$, if and only if $A \cap B$ is equal to $A$.
+Prop8a. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ if and only if $A \cap B$ is equal to $A$.
 
-Prop8a. Let $A$ and $B$ be sets. Then $A \subseteq B$, if and only if the intersection of $A$ and $B$ is equal to $A$.
+Prop8a. Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if the intersection of $A$ and $B$ is equal to $A$.
 
-Prop8a. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$, if and only if the intersection of $A$ and $B$ is equal to $A$.
+Prop8a. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ if and only if the intersection of $A$ and $B$ is equal to $A$.
 
-Prop8b. Let $A$ and $B$ be sets. Then $A \subseteq B$, if and only if $A \cup B = B$.
+Prop8b. Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if $A \cup B = B$.
 
-Prop8b. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$, if and only if $A \cup B = B$.
+Prop8b. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ if and only if $A \cup B = B$.
 
-Prop8b. Let $A$ and $B$ be sets. Then $A \subseteq B$, if and only if $A \cup B$ is equal to $B$.
+Prop8b. Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if $A \cup B$ is equal to $B$.
 
-Prop8b. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$, if and only if $A \cup B$ is equal to $B$.
+Prop8b. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ if and only if $A \cup B$ is equal to $B$.
 
-Prop8b. Let $A$ and $B$ be sets. Then $A \subseteq B$, if and only if the union of $A$ and $B$ is equal to $B$.
+Prop8b. Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if the union of $A$ and $B$ is equal to $B$.
 
-Prop8b. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$, if and only if the union of $A$ and $B$ is equal to $B$.
+Prop8b. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ if and only if the union of $A$ and $B$ is equal to $B$.
 
-Prop8c. Let $A$ and $B$ be sets. Then $A \subseteq B$, if and only if $A \setminus B = \emptyset$.
+Prop8c. Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if $A \setminus B = \emptyset$.
 
-Prop8c. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$, if and only if $A \setminus B = \emptyset$.
+Prop8c. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ if and only if $A \setminus B = \emptyset$.
 
-Prop8c. Let $A$ and $B$ be sets. Then $A \subseteq B$, if and only if $A \setminus B$ is equal to $\emptyset$.
+Prop8c. Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if $A \setminus B$ is equal to $\emptyset$.
 
-Prop8c. Let $A$ and $B$ be sets. Then $A \subseteq B$, if and only if $A \setminus B$ is equal to the empty set.
+Prop8c. Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if $A \setminus B$ is equal to the empty set.
 
-Prop8c. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$, if and only if $A \setminus B$ is equal to $\emptyset$.
+Prop8c. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ if and only if $A \setminus B$ is equal to $\emptyset$.
 
-Prop8c. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$, if and only if $A \setminus B$ is equal to the empty set.
+Prop8c. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ if and only if $A \setminus B$ is equal to the empty set.
 
-Prop8c. Let $A$ and $B$ be sets. Then $A \subseteq B$, if and only if the difference of $A$ and $B$ is equal to $\emptyset$.
+Prop8c. Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if the difference of $A$ and $B$ is equal to $\emptyset$.
 
-Prop8c. Let $A$ and $B$ be sets. Then $A \subseteq B$, if and only if the difference of $A$ and $B$ is equal to the empty set.
+Prop8c. Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if the difference of $A$ and $B$ is equal to the empty set.
 
-Prop8c. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$, if and only if the difference of $A$ and $B$ is equal to $\emptyset$.
+Prop8c. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ if and only if the difference of $A$ and $B$ is equal to $\emptyset$.
 
-Prop8c. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$, if and only if the difference of $A$ and $B$ is equal to the empty set.
+Prop8c. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ if and only if the difference of $A$ and $B$ is equal to the empty set.
 
-Prop8d. Let $A$ and $B$ be sets. Then $A \subseteq B$, if and only if ${B }^{\complement} \subseteq {A }^{\complement}$.
+Prop8d. Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if ${B }^{\complement} \subseteq {A }^{\complement}$.
 
-Prop8d. Let $A$ and $B$ be sets. Then $A \subseteq B$, if and only if ${B }^{\complement}$ is a subset of ${A }^{\complement}$.
+Prop8d. Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if ${B }^{\complement}$ is a subset of ${A }^{\complement}$.
 
-Prop8d. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$, if and only if ${B }^{\complement} \subseteq {A }^{\complement}$.
+Prop8d. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ if and only if ${B }^{\complement} \subseteq {A }^{\complement}$.
 
-Prop8d. Let $A$ and $B$ be sets. Then $A \subseteq B$, if and only if the complement of $B$ is a subset of ${A }^{\complement}$.
+Prop8d. Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if the complement of $B$ is a subset of ${A }^{\complement}$.
 
-Prop8d. Let $A$ and $B$ be sets. Then $A \subseteq B$, if and only if ${B }^{\complement}$ is a subset of the complement of $A$.
+Prop8d. Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if ${B }^{\complement}$ is a subset of the complement of $A$.
 
-Prop8d. Let $A$ and $B$ be sets. Then $A \subseteq B$, if and only if the complement of $B$ is a subset of the complement of $A$.
+Prop8d. Let $A$ and $B$ be sets. Then $A \subseteq B$ if and only if the complement of $B$ is a subset of the complement of $A$.
 
-Prop8d. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$, if and only if ${B }^{\complement}$ is a subset of ${A }^{\complement}$.
+Prop8d. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ if and only if ${B }^{\complement}$ is a subset of ${A }^{\complement}$.
 
-Prop8d. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$, if and only if the complement of $B$ is a subset of ${A }^{\complement}$.
+Prop8d. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ if and only if the complement of $B$ is a subset of ${A }^{\complement}$.
 
-Prop8d. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$, if and only if ${B }^{\complement}$ is a subset of the complement of $A$.
+Prop8d. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ if and only if ${B }^{\complement}$ is a subset of the complement of $A$.
 
-Prop8d. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$, if and only if the complement of $B$ is a subset of the complement of $A$.
+Prop8d. Let $A$ and $B$ be sets. Then $A$ is a subset of $B$ if and only if the complement of $B$ is a subset of the complement of $A$.
 
 Prop9d. Let $A$, $B$ and $C$ be sets. Then $(B \setminus A)\cap C = (B \cap C)\setminus (A \cap C)= (B \cap C)\setminus A$.
 

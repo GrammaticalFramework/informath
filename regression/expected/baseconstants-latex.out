@@ -42,7 +42,7 @@ Definition. Let $A$ be a set. Let $B$ be a function from elements $x$ of $A$ to 
 
 Definition. Let $A$ be a proposition. Then it is not the case that $A$, if if $A$, then we have a contradiction.
 
-Definition. Let $A$ and $B$ be propositions. Then $A$, if and only if $B$, if if $A$, then $B$ and if $B$, then $A$.
+Definition. Let $A$ and $B$ be propositions. Then $A$ if and only if $B$, if if $A$, then $B$ and if $B$, then $A$.
 
 Definition. The numbers form a set.
 

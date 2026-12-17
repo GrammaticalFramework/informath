@@ -42,7 +42,7 @@ Definition. Let $A$ and $B$ be propositions. Then we can say that $A$ or $B$.
 
 Definition. Let $x$ and $y$ be propositions. Then we can say that if $x$, then $y$.
 
-Definition. Let $A$ and $B$ be propositions. Then $A$, if and only if $B$, if if $A$, then $B$ and if $B$, then $A$.
+Definition. Let $A$ and $B$ be propositions. Then $A$ if and only if $B$, if if $A$, then $B$ and if $B$, then $A$.
 
 Definition. Let $A$ be a proposition. Then it is not the case that $A$, if if $A$, then we have a contradiction.
 

@@ -420,9 +420,10 @@ sem env t = case t of
 -- Naproche extensions
   GSupposePropHypo prop -> sem env (GPropHypo prop)
   GIffIffProp a b -> sem env (GIffProp a b)
-  GNoCommaIffProp a b -> sem env (GIffProp a b)
-  -- "A if B": if B then A
-  GNoCommaInverseIfProp a b -> sem env (GIfProp b a)
+  GCommaIffProp a b -> sem env (GIffProp a b)
+  -- InverseIfProp a b is "b if a", CommaInverseIfProp a b "b, if a": both if a then b
+  GInverseIfProp a b -> sem env (GIfProp a b)
+  GCommaInverseIfProp a b -> sem env (GIfProp a b)
   GWeHaveProp prop -> sem env prop
   GNoCommaAllProp argkinds prop -> sem env (GAllProp argkinds prop)
   GBareIdentsArgKind idents -> sem env (GIdentsArgKind unspecifiedKind idents) ---- TODO: get from env

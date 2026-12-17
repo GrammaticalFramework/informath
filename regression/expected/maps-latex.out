@@ -50,7 +50,7 @@ CompAssoc. Let $X$, $Y$, $Z$ and $T$ be sets. Let $f \in \F {X}{Y}$. Let $g \in 
 
 Definition. Let $X$ and $Y$ be sets. Let $g \in \F {Y}{X}$. Let $f \in \F {X}{Y}$. Then $g$ is an inverse of $f$, if $\mathrm{Equ} (\F {X}{X}, \comp {g}{f}, \id {X})$ and $\mathrm{Equ} (\F {Y}{Y}, \comp {f}{g}, \id {Y})$.
 
-InverseProp. Let $X$ and $Y$ be sets. Let $f \in \F {X}{Y}$. Then $f$ is bijective, if and only if there exists a map $g$ from $Y$ to $X$, such that $g$ is an inverse of $f$.
+InverseProp. Let $X$ and $Y$ be sets. Let $f \in \F {X}{Y}$. Then $f$ is bijective if and only if there exists a map $g$ from $Y$ to $X$, such that $g$ is an inverse of $f$.
 
 Definition. Let $X$ and $Y$ be sets. Let $f$ be a bijective map from $X$ to $Y$. Then $\inv {f}{u}$ is a map from $Y$ to $X$.
 

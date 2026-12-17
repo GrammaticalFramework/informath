@@ -17,7 +17,7 @@ Definition. Let $u$ and $v$ be instances of vectors. Then $\mathrm{AppExp} (u , 
 CoreAndProp. We can prove that $2$ is even and $3$ is odd.
 CoreOrProp. We can prove that $2$ is even or $3$ is odd.
 CoreIfProp. We can prove that if $2$ is even, then $3$ is odd.
-CoreIffProp. We can prove that $2$ is even, if and only if $3$ is odd.
+CoreIffProp. We can prove that $2$ is even if and only if $3$ is odd.
 CoreNotProp. We can prove that it is not the case that $3$ is even and $2$ is odd.
 FalseProp. We can prove that we have a contradiction.
 CoreAllProp. We can prove that for all integers $x$, $x + 1 > x$.

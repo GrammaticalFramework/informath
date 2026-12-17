@@ -3068,53 +3068,53 @@ Thm22. $\Real$ is not denumerable.
 
 Thm22. The set of real numbers is not denumerable.
 
-Thm51wilson. Let $n \in \Natural$. Then $n$ is prime, if and only if $\congruent {(n - 1)!}{- 1}{n}$.
+Thm51wilson. Let $n \in \Natural$. Then $n$ is prime if and only if $\congruent {(n - 1)!}{- 1}{n}$.
 
-Thm51wilson. Let $n \in \Natural$. Then $n$ is prime, if and only if $(n - 1)!$ is congruent to $- 1$ modulo $n$.
+Thm51wilson. Let $n \in \Natural$. Then $n$ is prime if and only if $(n - 1)!$ is congruent to $- 1$ modulo $n$.
 
-Thm51wilson. Let $n$ be a natural number. Then $n$ is prime, if and only if $\congruent {(n - 1)!}{- 1}{n}$.
+Thm51wilson. Let $n$ be a natural number. Then $n$ is prime if and only if $\congruent {(n - 1)!}{- 1}{n}$.
 
-Thm51wilson. Let $n$ be a natural number. Then $n$ is prime, if and only if $(n - 1)!$ is congruent to $- 1$ modulo $n$.
+Thm51wilson. Let $n$ be a natural number. Then $n$ is prime if and only if $(n - 1)!$ is congruent to $- 1$ modulo $n$.
 
-Thm51wilson. Let $n \in \Natural$. Then $n$ is prime, if and only if the factorial of $n - 1$ is congruent to $- 1$ modulo $n$.
+Thm51wilson. Let $n \in \Natural$. Then $n$ is prime if and only if the factorial of $n - 1$ is congruent to $- 1$ modulo $n$.
 
-Thm51wilson. Let $n \in \Natural$. Then $n$ is prime, if and only if $(n - 1)!$ is congruent to the negation of $1$ modulo $n$.
+Thm51wilson. Let $n \in \Natural$. Then $n$ is prime if and only if $(n - 1)!$ is congruent to the negation of $1$ modulo $n$.
 
-Thm51wilson. Let $n$ be a natural number. Then $n$ is prime, if and only if the factorial of $n - 1$ is congruent to $- 1$ modulo $n$.
+Thm51wilson. Let $n$ be a natural number. Then $n$ is prime if and only if the factorial of $n - 1$ is congruent to $- 1$ modulo $n$.
 
-Thm51wilson. Let $n$ be a natural number. Then $n$ is prime, if and only if $(n - 1)!$ is congruent to the negation of $1$ modulo $n$.
+Thm51wilson. Let $n$ be a natural number. Then $n$ is prime if and only if $(n - 1)!$ is congruent to the negation of $1$ modulo $n$.
 
-Thm51wilson. Let $n \in \Natural$. Then $n$ is prime, if and only if the factorial of $n - 1$ is congruent to the negation of $1$ modulo $n$.
+Thm51wilson. Let $n \in \Natural$. Then $n$ is prime if and only if the factorial of $n - 1$ is congruent to the negation of $1$ modulo $n$.
 
-Thm51wilson. Let $n$ be a natural number. Then $n$ is prime, if and only if the factorial of $n - 1$ is congruent to the negation of $1$ modulo $n$.
+Thm51wilson. Let $n$ be a natural number. Then $n$ is prime if and only if the factorial of $n - 1$ is congruent to the negation of $1$ modulo $n$.
 
-Thm51wilson. Let $n \in \Natural$. Then $n$ is prime, if and only if the factorial of the difference between $n$ and $1$ is congruent to $- 1$ modulo $n$.
+Thm51wilson. Let $n \in \Natural$. Then $n$ is prime if and only if the factorial of the difference between $n$ and $1$ is congruent to $- 1$ modulo $n$.
 
-Thm51wilson. Let $n$ be a natural number. Then $n$ is prime, if and only if the factorial of the difference between $n$ and $1$ is congruent to $- 1$ modulo $n$.
+Thm51wilson. Let $n$ be a natural number. Then $n$ is prime if and only if the factorial of the difference between $n$ and $1$ is congruent to $- 1$ modulo $n$.
 
-Thm51wilson. Let $n \in \Natural$. Then $n$ is prime, if and only if the factorial of the difference between $n$ and $1$ is congruent to the negation of $1$ modulo $n$.
+Thm51wilson. Let $n \in \Natural$. Then $n$ is prime if and only if the factorial of the difference between $n$ and $1$ is congruent to the negation of $1$ modulo $n$.
 
-Thm51wilson. Let $n$ be a natural number. Then $n$ is prime, if and only if the factorial of the difference between $n$ and $1$ is congruent to the negation of $1$ modulo $n$.
+Thm51wilson. Let $n$ be a natural number. Then $n$ is prime if and only if the factorial of the difference between $n$ and $1$ is congruent to the negation of $1$ modulo $n$.
 
-Thm51b. Let $n \in \Natural$. Then $n$ is prime, if and only if $\divisible {(n - 1)! + 1}{n}$.
+Thm51b. Let $n \in \Natural$. Then $n$ is prime if and only if $\divisible {(n - 1)! + 1}{n}$.
 
-Thm51b. Let $n$ be a natural number. Then $n$ is prime, if and only if $\divisible {(n - 1)! + 1}{n}$.
+Thm51b. Let $n$ be a natural number. Then $n$ is prime if and only if $\divisible {(n - 1)! + 1}{n}$.
 
-Thm51b. Let $n \in \Natural$. Then $n$ is prime, if and only if $(n - 1)! + 1$ is divisible by $n$.
+Thm51b. Let $n \in \Natural$. Then $n$ is prime if and only if $(n - 1)! + 1$ is divisible by $n$.
 
-Thm51b. Let $n$ be a natural number. Then $n$ is prime, if and only if $(n - 1)! + 1$ is divisible by $n$.
+Thm51b. Let $n$ be a natural number. Then $n$ is prime if and only if $(n - 1)! + 1$ is divisible by $n$.
 
-Thm51b. Let $n \in \Natural$. Then $n$ is prime, if and only if the sum of $(n - 1)!$ and $1$ is divisible by $n$.
+Thm51b. Let $n \in \Natural$. Then $n$ is prime if and only if the sum of $(n - 1)!$ and $1$ is divisible by $n$.
 
-Thm51b. Let $n$ be a natural number. Then $n$ is prime, if and only if the sum of $(n - 1)!$ and $1$ is divisible by $n$.
+Thm51b. Let $n$ be a natural number. Then $n$ is prime if and only if the sum of $(n - 1)!$ and $1$ is divisible by $n$.
 
-Thm51b. Let $n \in \Natural$. Then $n$ is prime, if and only if the sum of the factorial of $n - 1$ and $1$ is divisible by $n$.
+Thm51b. Let $n \in \Natural$. Then $n$ is prime if and only if the sum of the factorial of $n - 1$ and $1$ is divisible by $n$.
 
-Thm51b. Let $n$ be a natural number. Then $n$ is prime, if and only if the sum of the factorial of $n - 1$ and $1$ is divisible by $n$.
+Thm51b. Let $n$ be a natural number. Then $n$ is prime if and only if the sum of the factorial of $n - 1$ and $1$ is divisible by $n$.
 
-Thm51b. Let $n \in \Natural$. Then $n$ is prime, if and only if the sum of the factorial of the difference between $n$ and $1$ and $1$ is divisible by $n$.
+Thm51b. Let $n \in \Natural$. Then $n$ is prime if and only if the sum of the factorial of the difference between $n$ and $1$ and $1$ is divisible by $n$.
 
-Thm51b. Let $n$ be a natural number. Then $n$ is prime, if and only if the sum of the factorial of the difference between $n$ and $1$ and $1$ is divisible by $n$.
+Thm51b. Let $n$ be a natural number. Then $n$ is prime if and only if the sum of the factorial of the difference between $n$ and $1$ and $1$ is divisible by $n$.
 
 Thm52. Let $A$ be a finite set. Then $| \wp A | = 2 ^ {| A |}$.
 

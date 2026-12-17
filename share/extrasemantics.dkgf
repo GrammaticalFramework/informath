@@ -1,8 +1,8 @@
-#SEMANTICS InverseIfProp a b = IfProp b a
+#SEMANTICS InverseIfProp a b = IfProp a b
 #SEMANTICS OnlyIfProp a b = IfProp a b
 #SEMANTICS PluralKindExp a = KindExp a
 
-#NLG IfProp a b = InverseIfProp b a
+#NLG IfProp a b = InverseIfProp a b
 #NLG IfProp a b = OnlyIfProp a b
 #NLG KindExp a = PluralKindExp a
 

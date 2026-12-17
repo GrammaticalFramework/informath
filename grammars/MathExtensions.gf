@@ -131,7 +131,7 @@ fun
   EquivalentItemsProp : [PropItem] -> Prop ; -- the following are equivalent:
 
   OnlyIfProp : Prop -> Prop -> Prop ;    -- A only if B <-> if A then B
-  InverseIfProp : Prop -> Prop -> Prop ; -- B if A <-> if A then B
+  InverseIfProp : Prop -> Prop -> Prop ; -- InverseIfProp A B = "B if A" <-> if A then B
 
   Adj2Adj : Adj2 -> Exp -> Adj ;
   Adj3Adj : Adj3 -> Exp -> Exp -> Adj ;

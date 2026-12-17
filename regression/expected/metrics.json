@@ -29,7 +29,7 @@
  "bullet-lists-nlg": {
   "lines": 7,
   "undefined": 0,
-  "seconds": 0.0
+  "seconds": 0.1
  },
  "cartesian": {
   "lines": 33,
@@ -205,7 +205,7 @@
  "naproche-interpret": {
   "lines": 2114,
   "undefined": 0,
-  "seconds": 13.4,
+  "seconds": 11.3,
   "latex_pages": 134,
   "latex_errors": 0
  },
@@ -299,7 +299,7 @@
  "sets-latex": {
   "lines": 1553,
   "undefined": 0,
-  "seconds": 1.2,
+  "seconds": 1.1,
   "latex_pages": 116,
   "latex_errors": 0
  },
@@ -337,7 +337,7 @@
  "top100-force-symbolic": {
   "lines": 50,
   "undefined": 0,
-  "seconds": 0.0,
+  "seconds": 0.1,
   "latex_pages": 2,
   "latex_errors": 0
  },
@@ -349,7 +349,7 @@
  "top100-latex": {
   "lines": 1746,
   "undefined": 0,
-  "seconds": 1.1,
+  "seconds": 1.2,
   "latex_pages": 134,
   "latex_errors": 0
  },
@@ -363,7 +363,7 @@
  "topo-latex": {
   "lines": 70,
   "undefined": 0,
-  "seconds": 0.2,
+  "seconds": 0.3,
   "latex_pages": 3,
   "latex_errors": 0
  }
