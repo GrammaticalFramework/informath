@@ -84,6 +84,10 @@ unindexGFTrees env termindex expr = case take max_number_unindexed (unind expr) 
   ts -> [tracs env ("FOUND " ++ showExpr [] t) t | t <- ts]
  where
   unind expr = case unApp expr of
+    Just (f, [h, x]) | showCId f == "AndIndexedFormulaHypo", Just i <- unInt x -> do
+      formula <- parsed "Formula" (filter (/='$') (look i))
+      uh <- unind h
+      return $ mkApp (mkCId "AndLetHypo") [uh, mkApp (mkCId "LetFormulaHypo") [formula]]
     Just (f, [x, p]) | showCId f == "IndexedLetFormulaSuchThatHypo", Just i <- unInt x -> do
       formula <- parsed "Formula" (filter (/='$') (look i))
       up <- unind p

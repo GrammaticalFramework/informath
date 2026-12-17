@@ -36,7 +36,7 @@ Definition. $\mathrm{NounKind}$ is an instance of natural numbers.
 Definition. $\mathrm{NameExp}$ is defined as $\emptyset$.
 Definition. $\mathrm{FunExp}$ is defined as $\cos 1$.
 Definition. $\mathrm{Fun2Exp}$ is defined as $8 - 7$.
-Definition. $\mathrm{FunCExp}$ is defined as the greatest common divisor of $9$ and $6$.
+Definition. $\mathrm{FunCExp}$ is defined as $\gcd (9 , 6)$.
 Definition. $\mathrm{FamKind}$ is an instance of elements of $\mathrm{list} (N)$.
 Definition. $\mathrm{Fam2Kind}$ is an instance of functions from real numbers to real numbers.
 VerbProp. We can prove that $f$ converges.

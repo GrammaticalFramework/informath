@@ -19,6 +19,10 @@ lin
   SupposePropHypo prop =
     mkUtt (mkImp (E.ComplBareVS suppose_VS (topProp prop))) ;
   IffIffProp a b = simpleProp (lin S {s = a.s.s ++ "iff" ++ b.s.s}) ;
+  NoCommaIffProp a b = simpleProp (lin S {s = (partProp a).s ++ "if and only if" ++ (partProp b).s}) ;
+  NoCommaInverseIfProp a b = simpleProp (lin S {s = (partProp a).s ++ "if" ++ (partProp b).s}) ;
+  AndLetHypo a b = lin Utt {s = a.s ++ "and" ++ b.s} ;
+  AndIndexedFormulaHypo a i = lin Utt {s = a.s ++ "and" ++ "\\INDEXEDTERM {" ++ i.s ++ "}"} ;
   WeHaveProp prop =
     simpleProp (mkS (mkCl we_NP (E.ComplBareVS have_VS prop.s))) ;
   NoCommaAllProp argkinds prop =

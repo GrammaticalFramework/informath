@@ -222,9 +222,20 @@ lexCode ss = case lex ss of
 -- | LaTeX lexer in the math mode: \ should not be separated from the next word
 
 lexLatexCode :: String -> [String]
-lexLatexCode = restoreBackslash . lexCode where --- quick hack: postprocess Haskell's lex
+lexLatexCode = braceScripts . restoreBackslash . lexCode where --- quick hack: postprocess Haskell's lex
   restoreBackslash ws = case ws of
     "\\":w:ww -> ("\\" ++ w) : restoreBackslash ww
     w:ww -> w:restoreBackslash ww
     _ -> ws
+  -- a superscript or subscript without braces is one token, as in LaTeX, and the
+  -- grammar has it in braces: x ^ 2 is x ^ { 2 }, a _ n is a _ { n } (only a name,
+  -- a number or a command: not the #k of symbol table entries)
+  braceScripts ws = case ws of
+    s:w:ww | elem s ["^", "_"] && simple w -> s : "{" : w : "}" : braceScripts ww
+    w:ww -> w : braceScripts ww
+    [] -> []
+  simple w = case w of
+    '\\':c:_ -> isAlpha c
+    c:_ -> isAlpha c || elem c "0123456789"
+    [] -> False
 

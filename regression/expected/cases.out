@@ -1,5 +1,5 @@
 By cases: \begin{itemize} \item $0 ! = 1$. \item for $n$, $(n + 1)! = (n + 1)\times n !$. \end{itemize}
-Gcd_rec. Let $m , n \in \Natural$. Then $\mathrm{gcd} (m , n)= \begin {cases}n & \text {if}\; m = 0 \\ \mathrm{gcd} (n , m)& \text {otherwise}\end {cases}$.
-Gcd_and. Let $m , n \in \Natural$. Then $\mathrm{gcd} (m , n)= \begin {cases}n & \text {if}\; m < n \wedge 0 < n \\ \mathrm{gcd} (n , m)& \text {otherwise}\end {cases}$.
-Gcd_nested. Let $m , n \in \Natural$. Then $\mathrm{gcd} (m , n)= \begin {cases}n & \text {if}\; m = 0 \\ m & \text {if}\; n = 0 \\ 1 & \text {if}\; m < n \\ \mathrm{gcd} (m , 2)& \text {otherwise}\end {cases}$.
+Gcd_rec. Let $m , n \in \Natural$. Then $\gcd (m , n)= \begin {cases}n & \text {if}\; m = 0 \\ \gcd (n , m)& \text {otherwise}\end {cases}$.
+Gcd_and. Let $m , n \in \Natural$. Then $\gcd (m , n)= \begin {cases}n & \text {if}\; m < n \wedge 0 < n \\ \gcd (n , m)& \text {otherwise}\end {cases}$.
+Gcd_nested. Let $m , n \in \Natural$. Then $\gcd (m , n)= \begin {cases}n & \text {if}\; m = 0 \\ m & \text {if}\; n = 0 \\ 1 & \text {if}\; m < n \\ \gcd (m , 2)& \text {otherwise}\end {cases}$.
 Sum_cases. Let $m , n \in \Natural$. Then $\begin {cases}n & \text {if}\; m = 0 \\ m & \text {otherwise}\end {cases}+ \begin {cases}n ! & \text {if}\; n = 0 \\ 3 & \text {otherwise}\end {cases}= m$.

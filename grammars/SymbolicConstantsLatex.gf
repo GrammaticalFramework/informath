@@ -22,7 +22,8 @@ lin
   
   plus_Oper2 = mkOper2 "+" <1 : Prec> <1 : Prec> <2 : Prec> ;
   minus_Oper2 = mkOper2 "-" <1 : Prec> <1 : Prec> <2 : Prec> ;
-  times_Oper2 = mkOper2 "\\times"  <2 : Prec> <2 : Prec> <3 : Prec> ;
+  -- (\cdot is parsed as multiplication too, also with dot_product_Oper2; \times is generated)
+  times_Oper2 = mkOper2 (variants {"\\times" ; "\\cdot"}) <2 : Prec> <2 : Prec> <3 : Prec> ;
   div_Oper2 = mkOper2 "\\frac{" "} {" "}" <3 : Prec> <0 : Prec> <0 : Prec> ;
   pow_Oper2 = mkOper2 "" "^ {" "}" <3 : Prec> <4 : Prec> <2 : Prec> ;
   neg_Oper = prefixOper "-" <1 : Prec> <2 : Prec> ;
@@ -60,6 +61,8 @@ lin
   legendre_symbol_Oper2 = mkOper2 "\\left(\\frac{" "}{" "}\\right)" <4 : Prec> ;
   pi_Const = "\\pi" ;
   binomial_Oper2 = mkOper2 "\\binom{" "}{" "}" <4 : Prec> ;
+  -- (the tokens as the lexer gives them: \gcd ( a , b ))
+  gcd_Oper2 = mkOper2 ("\\gcd" ++ "(") "," ")" <4 : Prec> <0 : Prec> <0 : Prec> ;
   combinations_Oper2 = mkOper2 "C^{" "}_{" "}" <4 : Prec> ;
 
   sin_Oper = mkOper  "\\sin" ;

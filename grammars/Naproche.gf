@@ -19,6 +19,10 @@ fun
   IndexedDeclarationArgKind : Int -> ArgKind ;
   NoCommaExistProp : [ArgKind] -> Prop -> Prop ;
   NoArticleExistProp : ArgKind -> Prop -> Prop ;  -- there exists x such that P
+  NoCommaIffProp : Prop -> Prop -> Prop ;  -- A if and only if B, without the comma of IffProp
+  NoCommaInverseIfProp : Prop -> Prop -> Prop ;  -- A if B, without the comma of InverseIfProp: if B then A
+  AndLetHypo : Hypo -> Hypo -> Hypo ;  -- let A and let B: two hypotheses
+  AndIndexedFormulaHypo : Hypo -> Int -> Hypo ;  -- let A and $formula$, as AndLetHypo A (LetFormulaHypo formula)
 
 -- proof units
 

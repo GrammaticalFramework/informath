@@ -54,6 +54,7 @@ fun
   legendre_symbol_Oper2 : Oper2 ; -- top100
   pi_Const : Const ; -- top100
   binomial_Oper2 : Oper2 ; -- top100
+  gcd_Oper2 : Oper2 ; -- \gcd(a, b)
   combinations_Oper2 : Oper2 ; -- top100
   
   sin_Oper : Oper ;

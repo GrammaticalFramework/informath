@@ -80,6 +80,8 @@ PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ 
 
 PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or both the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
 
+PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or both $c \times \mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
+
 PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and the product of $c$ and $\mathrm{'\\not'}$ is an element of $B$ or both $c \times \mathrm{'\\not'} \in A$ and $c \in B$.
 
 PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and $c \times \mathrm{'\\not'} \in B$ or both the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
@@ -87,8 +89,6 @@ PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ 
 PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and the product of $c$ and $\mathrm{'\\not'}$ is an element of $B$ or both $c \times \mathrm{'\\not'} \in A$ and $c$ is an element of $B$.
 
 PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'} \in B$ or both the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
-
-PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or both $c \times \mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
 
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or both $c \times \mathrm{'\\not'} \in A$ and $c \in B$.
 
@@ -130,13 +130,13 @@ PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ 
 
 PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or both the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
 
-PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or both $c \times \mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
-
-PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or both $c \times \mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
-
 PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and the product of $c$ and $\mathrm{'\\not'}$ is an element of $B$ or both $c \times \mathrm{'\\not'} \in A$ and $c$ is an element of $B$.
 
 PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and $c \times \mathrm{'\\not'} \in B$ or both the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
+
+PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or both $c \times \mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
+
+PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or both $c \times \mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
 
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or both $c \times \mathrm{'\\not'} \in A$ and $c$ is an element of $B$.
 
@@ -228,15 +228,15 @@ PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ 
 
 PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that either both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
 
-PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that either both $c$ is an element of $A$ and $c \times \mathrm{'\\not'} \in B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
-
-PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that either both $c \in A$ and $c \times \mathrm{'\\not'} \in B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
-
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that either both $c$ is an element of $A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or $c \times \mathrm{'\\not'} \in A$ and $c \in B$.
 
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that either both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or $c \times \mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
 
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that either both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or $c \times \mathrm{'\\not'} \in A$ and $c$ is an element of $B$.
+
+PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that either both $c$ is an element of $A$ and $c \times \mathrm{'\\not'} \in B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
+
+PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that either both $c \in A$ and $c \times \mathrm{'\\not'} \in B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
 
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that either both $c$ is an element of $A$ and $c \times \mathrm{'\\not'} \in B$ or $c \times \mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
 
@@ -276,13 +276,13 @@ PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ 
 
 PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that either both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
 
+PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that either both $c$ is an element of $A$ and $c \times \mathrm{'\\not'} \in B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
+
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that either both $c$ is an element of $A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or $c \times \mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
 
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that either both $c$ is an element of $A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or $c \times \mathrm{'\\not'} \in A$ and $c$ is an element of $B$.
 
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that either both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or $c \times \mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
-
-PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that either both $c$ is an element of $A$ and $c \times \mathrm{'\\not'} \in B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
 
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that either both $c$ is an element of $A$ and $c \times \mathrm{'\\not'} \in B$ or $c \times \mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
 
@@ -338,9 +338,9 @@ PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ 
 
 PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and the product of $c$ and $\mathrm{'\\not'}$ is an element of $B$ or $c \times \mathrm{'\\not'} \in A$ and $c \in B$.
 
-PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'} \in B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
-
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or $c \times \mathrm{'\\not'} \in A$ and $c \in B$.
+
+PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'} \in B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
 
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and $c \times \mathrm{'\\not'} \in B$ or $c \times \mathrm{'\\not'} \in A$ and $c \in B$.
 
@@ -372,15 +372,15 @@ PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ 
 
 PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
 
+PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and $c \times \mathrm{'\\not'} \in B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
+
+PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'} \in B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
+
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or $c \times \mathrm{'\\not'} \in A$ and $c \in B$.
 
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or $c \times \mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
 
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or $c \times \mathrm{'\\not'} \in A$ and $c$ is an element of $B$.
-
-PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and $c \times \mathrm{'\\not'} \in B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
-
-PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'} \in B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
 
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and $c \times \mathrm{'\\not'} \in B$ or $c \times \mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
 
@@ -420,13 +420,13 @@ PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ 
 
 PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
 
+PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and $c \times \mathrm{'\\not'} \in B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
+
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or $c \times \mathrm{'\\not'}$ is an element of $A$ and $c \in B$.
 
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or $c \times \mathrm{'\\not'} \in A$ and $c$ is an element of $B$.
 
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c \in A$ and $c \times \mathrm{'\\not'}$ is an element of $B$ or $c \times \mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
-
-PropositionNeqWitness. Assume that $A \neq B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and $c \times \mathrm{'\\not'} \in B$ or the product of $c$ and $\mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
 
 PropositionNeqWitness. Assume that $A$ is distinct from $B$. Then there exists an element $c$ of $\mathrm{object\_Noun}$, such that both $c$ is an element of $A$ and $c \times \mathrm{'\\not'} \in B$ or $c \times \mathrm{'\\not'}$ is an element of $A$ and $c$ is an element of $B$.
 
@@ -512,22 +512,6 @@ PropositionElemSubseteq. Assume that $a$ is an element of $A$. Assume that $A \s
 
 PropositionElemSubseteq. Assume that $a$ is an element of $A$. Assume that $A$ is a subset of $B$. Then $a$ is an element of $B$.
 
-PropositionNotInSubseteq. Assume that both $A \subseteq B$ and $c \notin B$. Then $c \notin A$.
-
-PropositionNotInSubseteq. Assume that both $A$ is a subset of $B$ and $c \notin B$. Then $c \notin A$.
-
-PropositionNotInSubseteq. Assume that both $A \subseteq B$ and $c$ is a non-element of $B$. Then $c \notin A$.
-
-PropositionNotInSubseteq. Assume that both $A \subseteq B$ and $c \notin B$. Then $c$ is a non-element of $A$.
-
-PropositionNotInSubseteq. Assume that both $A$ is a subset of $B$ and $c$ is a non-element of $B$. Then $c \notin A$.
-
-PropositionNotInSubseteq. Assume that both $A$ is a subset of $B$ and $c \notin B$. Then $c$ is a non-element of $A$.
-
-PropositionNotInSubseteq. Assume that both $A \subseteq B$ and $c$ is a non-element of $B$. Then $c$ is a non-element of $A$.
-
-PropositionNotInSubseteq. Assume that both $A$ is a subset of $B$ and $c$ is a non-element of $B$. Then $c$ is a non-element of $A$.
-
 PropositionNotInSubseteq. Assume that $A \subseteq B$. Assume that $c \notin B$. Then $c \notin A$.
 
 PropositionNotInSubseteq. Assume that $A$ is a subset of $B$. Assume that $c \notin B$. Then $c \notin A$.
@@ -543,6 +527,22 @@ PropositionNotInSubseteq. Assume that $A$ is a subset of $B$. Assume that $c \no
 PropositionNotInSubseteq. Assume that $A \subseteq B$. Assume that $c$ is a non-element of $B$. Then $c$ is a non-element of $A$.
 
 PropositionNotInSubseteq. Assume that $A$ is a subset of $B$. Assume that $c$ is a non-element of $B$. Then $c$ is a non-element of $A$.
+
+PropositionNotInSubseteq. Assume that both $A \subseteq B$ and $c \notin B$. Then $c \notin A$.
+
+PropositionNotInSubseteq. Assume that both $A$ is a subset of $B$ and $c \notin B$. Then $c \notin A$.
+
+PropositionNotInSubseteq. Assume that both $A \subseteq B$ and $c$ is a non-element of $B$. Then $c \notin A$.
+
+PropositionNotInSubseteq. Assume that both $A \subseteq B$ and $c \notin B$. Then $c$ is a non-element of $A$.
+
+PropositionNotInSubseteq. Assume that both $A$ is a subset of $B$ and $c$ is a non-element of $B$. Then $c \notin A$.
+
+PropositionNotInSubseteq. Assume that both $A$ is a subset of $B$ and $c \notin B$. Then $c$ is a non-element of $A$.
+
+PropositionNotInSubseteq. Assume that both $A \subseteq B$ and $c$ is a non-element of $B$. Then $c$ is a non-element of $A$.
+
+PropositionNotInSubseteq. Assume that both $A$ is a subset of $B$ and $c$ is a non-element of $B$. Then $c$ is a non-element of $A$.
 
 PropositionSubseteqTransitive. Assume that $A \subseteq B$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \subseteq \mathrm{complex\_Const}$.
 
@@ -868,6 +868,134 @@ PropositionUnionIdempotent. The product of $A$, $\mathrm{'\\union'}$ and $A$ is 
 
 PropositionUnionIdempotent. The product of $A \times \mathrm{'\\union'}$ and $A$ is equal to $A$.
 
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq C$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq C$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $C$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $C$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq C$. Then $A \times \mathrm{'\\union'} \times B \subseteq C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq C$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $C$. Then $A \times \mathrm{'\\union'} \times B \subseteq C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $C$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq C$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq C$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $C$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $C$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq C$. Then $A \times \mathrm{'\\union'} \times B \subseteq C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq C$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $C$. Then $A \times \mathrm{'\\union'} \times B \subseteq C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $C$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
+
+PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
+
 PropositionUnionSubsetsIsSubset. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
 
 PropositionUnionSubsetsIsSubset. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
@@ -995,134 +1123,6 @@ PropositionUnionSubsetsIsSubset. Assume that both $A$ is a subset of $C$ and $B$
 PropositionUnionSubsetsIsSubset. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
 
 PropositionUnionSubsetsIsSubset. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq C$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq C$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $C$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $C$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq C$. Then $A \times \mathrm{'\\union'} \times B \subseteq C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq C$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $C$. Then $A \times \mathrm{'\\union'} \times B \subseteq C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $C$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $\mathrm{complex\_Const}$. Assume that $B$ is a subset of $C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B \subseteq C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq \mathrm{complex\_Const}$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $\mathrm{complex\_Const}$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq C$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq C$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $C$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $C$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const}$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq C$. Then $A \times \mathrm{'\\union'} \times B \subseteq C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq C$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $C$. Then $A \times \mathrm{'\\union'} \times B \subseteq C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A \subseteq C$. Assume that $B \subseteq C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $C$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $C$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C$.
-
-PropositionUnionSubsetsIsSubset. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $C$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C$.
 
 PropositionSubseteqUnionIff. $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const}$, if and only if $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq \mathrm{complex\_Const}$.
 
@@ -1460,166 +1460,6 @@ PropositionUnionUpperRight. $B$ is a subset of the product of $A$, $\mathrm{'\\u
 
 PropositionUnionUpperRight. $B$ is a subset of the product of $A \times \mathrm{'\\union'}$ and $B$.
 
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B \subseteq C \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B \subseteq C \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B \subseteq C \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B \subseteq C \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
-
-PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
-
 PropositionUnionSubseteqUnion. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
 
 PropositionUnionSubseteqUnion. Assume that $A \subseteq \mathrm{complex\_Const}$. Assume that $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
@@ -1780,6 +1620,166 @@ PropositionUnionSubseteqUnion. Assume that $A$ is a subset of $C$. Assume that $
 
 PropositionUnionSubseteqUnion. Assume that $A$ is a subset of $C$. Assume that $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
 
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B \subseteq C \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B \subseteq C \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq \mathrm{complex\_Const}$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $\mathrm{complex\_Const}$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B \subseteq \mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $\mathrm{complex\_Const} \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const}$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $\mathrm{complex\_Const} \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B \subseteq C \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B \subseteq C \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A \subseteq C$ and $B \subseteq D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of $C \times \mathrm{'\\union'} \times D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then $A \times \mathrm{'\\union'} \times B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C$, $\mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
+
+PropositionUnionSubseteqUnion. Assume that both $A$ is a subset of $C$ and $B$ is a subset of $D$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is a subset of the product of $C \times \mathrm{'\\union'}$ and $D$.
+
 PropositionUnionEmptyset. $A \times \mathrm{'\\union'} \times \emptyset = A$.
 
 PropositionUnionEmptyset. $A \times \mathrm{'\\union'} \times \emptyset$ is equal to $A$.
@@ -1791,76 +1791,6 @@ PropositionUnionEmptyset. The product of $A$, $\mathrm{'\\union'}$ and the empty
 PropositionUnionEmptyset. The product of $A \times \mathrm{'\\union'}$ and $\emptyset$ is equal to $A$.
 
 PropositionUnionEmptyset. The product of $A \times \mathrm{'\\union'}$ and the empty set is equal to $A$.
-
-PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B = \emptyset$. Then $A \times \mathrm{'\\union'} \times B = \emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B = \emptyset$. Then $A \times \mathrm{'\\union'} \times B$ is equal to $\emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B = \emptyset$. Then $A \times \mathrm{'\\union'} \times B$ is equal to the empty set.
-
-PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B = \emptyset$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B = \emptyset$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to the empty set.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B$ is equal to $\emptyset$. Then $A \times \mathrm{'\\union'} \times B = \emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B = \emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to the empty set and $B$ is equal to the empty set. Then $A \times \mathrm{'\\union'} \times B = \emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B = \emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to the empty set.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B$ is equal to $\emptyset$. Then $A \times \mathrm{'\\union'} \times B$ is equal to $\emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B$ is equal to $\emptyset$. Then $A \times \mathrm{'\\union'} \times B$ is equal to the empty set.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to the empty set and $B$ is equal to the empty set. Then $A \times \mathrm{'\\union'} \times B$ is equal to $\emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to the empty set and $B$ is equal to the empty set. Then $A \times \mathrm{'\\union'} \times B$ is equal to the empty set.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B$ is equal to $\emptyset$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B$ is equal to $\emptyset$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to the empty set.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to the empty set and $B$ is equal to the empty set. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to the empty set and $B$ is equal to the empty set. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to the empty set.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B$ is equal to $\emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B$ is equal to $\emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to the empty set.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to the empty set and $B$ is equal to the empty set. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to the empty set and $B$ is equal to the empty set. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to the empty set.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B = \emptyset$. Then $A \times \mathrm{'\\union'} \times B = \emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B$ is equal to $\emptyset$. Then $A \times \mathrm{'\\union'} \times B = \emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B = \emptyset$. Then $A \times \mathrm{'\\union'} \times B$ is equal to $\emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B$ is equal to $\emptyset$. Then $A \times \mathrm{'\\union'} \times B$ is equal to $\emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B = \emptyset$. Then $A \times \mathrm{'\\union'} \times B$ is equal to the empty set.
-
-PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B$ is equal to $\emptyset$. Then $A \times \mathrm{'\\union'} \times B$ is equal to the empty set.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B = \emptyset$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B$ is equal to $\emptyset$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B = \emptyset$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to the empty set.
-
-PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B$ is equal to $\emptyset$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to the empty set.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B = \emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B$ is equal to $\emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
-
-PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B = \emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to the empty set.
-
-PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B$ is equal to $\emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to the empty set.
 
 PropositionUnionEmptysetIntro. Assume that $A = \emptyset$. Assume that $B = \emptyset$. Then $A \times \mathrm{'\\union'} \times B = \emptyset$.
 
@@ -1931,6 +1861,76 @@ PropositionUnionEmptysetIntro. Assume that $A$ is equal to $\emptyset$. Assume t
 PropositionUnionEmptysetIntro. Assume that $A = \emptyset$. Assume that $B$ is equal to $\emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to the empty set.
 
 PropositionUnionEmptysetIntro. Assume that $A$ is equal to $\emptyset$. Assume that $B = \emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to the empty set.
+
+PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B = \emptyset$. Then $A \times \mathrm{'\\union'} \times B = \emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B = \emptyset$. Then $A \times \mathrm{'\\union'} \times B$ is equal to $\emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B = \emptyset$. Then $A \times \mathrm{'\\union'} \times B$ is equal to the empty set.
+
+PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B = \emptyset$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B = \emptyset$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to the empty set.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B$ is equal to $\emptyset$. Then $A \times \mathrm{'\\union'} \times B = \emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B = \emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to the empty set and $B$ is equal to the empty set. Then $A \times \mathrm{'\\union'} \times B = \emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B = \emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to the empty set.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B$ is equal to $\emptyset$. Then $A \times \mathrm{'\\union'} \times B$ is equal to $\emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B$ is equal to $\emptyset$. Then $A \times \mathrm{'\\union'} \times B$ is equal to the empty set.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to the empty set and $B$ is equal to the empty set. Then $A \times \mathrm{'\\union'} \times B$ is equal to $\emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to the empty set and $B$ is equal to the empty set. Then $A \times \mathrm{'\\union'} \times B$ is equal to the empty set.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B$ is equal to $\emptyset$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B$ is equal to $\emptyset$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to the empty set.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to the empty set and $B$ is equal to the empty set. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to the empty set and $B$ is equal to the empty set. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to the empty set.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B$ is equal to $\emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B$ is equal to $\emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to the empty set.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to the empty set and $B$ is equal to the empty set. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to the empty set and $B$ is equal to the empty set. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to the empty set.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B = \emptyset$. Then $A \times \mathrm{'\\union'} \times B = \emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B$ is equal to $\emptyset$. Then $A \times \mathrm{'\\union'} \times B = \emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B = \emptyset$. Then $A \times \mathrm{'\\union'} \times B$ is equal to $\emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B$ is equal to $\emptyset$. Then $A \times \mathrm{'\\union'} \times B$ is equal to $\emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B = \emptyset$. Then $A \times \mathrm{'\\union'} \times B$ is equal to the empty set.
+
+PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B$ is equal to $\emptyset$. Then $A \times \mathrm{'\\union'} \times B$ is equal to the empty set.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B = \emptyset$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B$ is equal to $\emptyset$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B = \emptyset$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to the empty set.
+
+PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B$ is equal to $\emptyset$. Then the product of $A$, $\mathrm{'\\union'}$ and $B$ is equal to the empty set.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B = \emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B$ is equal to $\emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to $\emptyset$.
+
+PropositionUnionEmptysetIntro. Assume that both $A$ is equal to $\emptyset$ and $B = \emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to the empty set.
+
+PropositionUnionEmptysetIntro. Assume that both $A = \emptyset$ and $B$ is equal to $\emptyset$. Then the product of $A \times \mathrm{'\\union'}$ and $B$ is equal to the empty set.
 
 PropositionUnionEmptysetElimLeft. Assume that $A \times \mathrm{'\\union'} \times B = \emptyset$. Then $A = \emptyset$.
 
@@ -2286,11 +2286,11 @@ PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm
 
 PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
-
 PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
 PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
 PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
@@ -2318,11 +2318,11 @@ PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm
 
 PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
-
 PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
 
 PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
+
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
 
 PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
 
@@ -2350,11 +2350,11 @@ PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm
 
 PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
-
 PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
 PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
 PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
@@ -2382,11 +2382,11 @@ PropositionSubseteqInterIff. $\mathrm{complex\_Const} \subseteq A \times \mathrm
 
 PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
-
 PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $C \subseteq B$.
 
 PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $C$ is a subset of $B$.
+
+PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
 
 PropositionSubseteqInterIff. $\mathrm{complex\_Const}$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $C \subseteq B$.
 
@@ -2414,11 +2414,11 @@ PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$,
 
 PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
-
 PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
 PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
 PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
@@ -2446,11 +2446,11 @@ PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$,
 
 PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
-
 PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
 
 PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const} \subseteq A$ and $C$ is a subset of $B$.
+
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C$ is a subset of $B$.
 
 PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $\mathrm{complex\_Const}$ is a subset of $A$ and $C \subseteq B$.
 
@@ -2478,11 +2478,11 @@ PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$,
 
 PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const} \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
-
 PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
 PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
+
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const}$ is a subset of $B$.
 
 PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $\mathrm{complex\_Const} \subseteq B$.
 
@@ -2510,11 +2510,11 @@ PropositionSubseteqInterIff. $C \subseteq A \times \mathrm{'\\inter'} \times B$,
 
 PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $C \subseteq B$.
 
-PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
-
 PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $C \subseteq B$.
 
 PropositionSubseteqInterIff. $C$ is a subset of the product of $A$, $\mathrm{'\\inter'}$ and $B$, if and only if $C \subseteq A$ and $C$ is a subset of $B$.
+
+PropositionSubseteqInterIff. $C$ is a subset of $A \times \mathrm{'\\inter'} \times B$, if and only if $C$ is a subset of $A$ and $C$ is a subset of $B$.
 
 PropositionSubseteqInterIff. $C$ is a subset of the product of $A \times \mathrm{'\\inter'}$ and $B$, if and only if $C$ is a subset of $A$ and $C \subseteq B$.
 
@@ -2868,23 +2868,23 @@ PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset o
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
-
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B = \emptyset$. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B = \emptyset$. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
+
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
@@ -2902,9 +2902,9 @@ PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset o
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
-
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
+
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
 
@@ -2928,23 +2928,23 @@ PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset o
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $C$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C \subseteq A \setminus B$.
-
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C \subseteq A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of $A \setminus B$.
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C \subseteq A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $C \subseteq A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B = \emptyset$. Then $C$ is a subset of the difference of $A$ and $B$.
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C \subseteq A \setminus B$.
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B = \emptyset$. Then $C$ is a subset of the difference of $A$ and $B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $C$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C$ is a subset of $A \setminus B$.
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C \subseteq A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of $A \setminus B$.
+
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C$ is a subset of $A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $C \subseteq A \setminus B$.
 
@@ -2962,9 +2962,9 @@ PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset o
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $C$ is a subset of the difference of $A$ and $B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of the difference of $A$ and $B$.
-
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C$ is a subset of the difference of $A$ and $B$.
+
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of the difference of $A$ and $B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $C$ is a subset of the difference of $A$ and $B$.
 
@@ -2988,23 +2988,23 @@ PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset o
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
-
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B = \emptyset$. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B = \emptyset$. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
+
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
@@ -3022,9 +3022,9 @@ PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset o
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
-
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
+
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
 
@@ -3048,23 +3048,23 @@ PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset o
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $C$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C \subseteq A \setminus B$.
-
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C \subseteq A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of $A \setminus B$.
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C \subseteq A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $C \subseteq A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B = \emptyset$. Then $C$ is a subset of the difference of $A$ and $B$.
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C \subseteq A \setminus B$.
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B = \emptyset$. Then $C$ is a subset of the difference of $A$ and $B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $C$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C$ is a subset of $A \setminus B$.
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C \subseteq A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of $A \setminus B$.
+
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C$ is a subset of $A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $C \subseteq A \setminus B$.
 
@@ -3082,9 +3082,9 @@ PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset o
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $C$ is a subset of the difference of $A$ and $B$.
 
-PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of the difference of $A$ and $B$.
-
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C$ is a subset of the difference of $A$ and $B$.
+
+PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const}$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of the difference of $A$ and $B$.
 
 PropositionSubseteqSetminus. Assume that $\mathrm{complex\_Const} \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $C$ is a subset of the difference of $A$ and $B$.
 
@@ -3108,23 +3108,23 @@ PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $\m
 
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
-
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
+PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B = \emptyset$. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
+PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
+PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B = \emptyset$. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
 
 PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
+PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
+
+PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
@@ -3142,9 +3142,9 @@ PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that the
 
 PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
 
-PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
-
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
+
+PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
 
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
 
@@ -3168,23 +3168,23 @@ PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $\m
 
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $C$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C \subseteq A \setminus B$.
-
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C \subseteq A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of $A \setminus B$.
+PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C \subseteq A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $C \subseteq A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B = \emptyset$. Then $C$ is a subset of the difference of $A$ and $B$.
+PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C \subseteq A \setminus B$.
+PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B = \emptyset$. Then $C$ is a subset of the difference of $A$ and $B$.
 
 PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $C$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C$ is a subset of $A \setminus B$.
+PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C \subseteq A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of $A \setminus B$.
+
+PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C$ is a subset of $A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $C \subseteq A \setminus B$.
 
@@ -3202,9 +3202,9 @@ PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that the
 
 PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $C$ is a subset of the difference of $A$ and $B$.
 
-PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of the difference of $A$ and $B$.
-
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C$ is a subset of the difference of $A$ and $B$.
+
+PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $\mathrm{complex\_Const} \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of the difference of $A$ and $B$.
 
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $\mathrm{complex\_Const}$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $C$ is a subset of the difference of $A$ and $B$.
 
@@ -3228,23 +3228,23 @@ PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $C 
 
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
-
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
+PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B = \emptyset$. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
+PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
+PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B = \emptyset$. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
 
 PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
+PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
+
+PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of $A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $\mathrm{complex\_Const} \subseteq A \setminus B$.
 
@@ -3262,9 +3262,9 @@ PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that the
 
 PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
 
-PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
-
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
+
+PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
 
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $\mathrm{complex\_Const}$ is a subset of the difference of $A$ and $B$.
 
@@ -3288,23 +3288,23 @@ PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $C 
 
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $C$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C \subseteq A \setminus B$.
-
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C \subseteq A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of $A \setminus B$.
+PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C \subseteq A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $C \subseteq A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B = \emptyset$. Then $C$ is a subset of the difference of $A$ and $B$.
+PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C \subseteq A \setminus B$.
+PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that $C \times \mathrm{'\\inter'} \times B = \emptyset$. Then $C$ is a subset of the difference of $A$ and $B$.
 
 PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $C$ is a subset of $A \setminus B$.
 
-PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C$ is a subset of $A \setminus B$.
+PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C \subseteq A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of $A \setminus B$.
+
+PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C$ is a subset of $A \setminus B$.
 
 PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $C \subseteq A \setminus B$.
 
@@ -3322,9 +3322,9 @@ PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that the
 
 PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to $\emptyset$. Then $C$ is a subset of the difference of $A$ and $B$.
 
-PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of the difference of $A$ and $B$.
-
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to $\emptyset$. Then $C$ is a subset of the difference of $A$ and $B$.
+
+PropositionSubseteqSetminus. Assume that $C$ is a subset of $A$. Assume that $C \times \mathrm{'\\inter'} \times B$ is equal to the empty set. Then $C$ is a subset of the difference of $A$ and $B$.
 
 PropositionSubseteqSetminus. Assume that $C \subseteq A$. Assume that the product of $C$, $\mathrm{'\\inter'}$ and $B$ is equal to the empty set. Then $C$ is a subset of the difference of $A$ and $B$.
 
@@ -3461,150 +3461,6 @@ PropositionSetminusEqEmptysetIffSubseteq. The difference of $A$ and $B$ is equal
 PropositionSetminusEqEmptysetIffSubseteq. The difference of $A$ and $B$ is equal to $\emptyset$, if and only if $A$ is a subset of $B$.
 
 PropositionSetminusEqEmptysetIffSubseteq. The difference of $A$ and $B$ is equal to the empty set, if and only if $A$ is a subset of $B$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
-
-PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
 
 PropositionSubseteqSetminusConsIntro. Assume that $B \subseteq A \setminus \mathrm{complex\_Const}$. Assume that $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
 
@@ -3749,6 +3605,150 @@ PropositionSubseteqSetminusConsIntro. Assume that $B$ is a subset of the differe
 PropositionSubseteqSetminusConsIntro. Assume that $B$ is a subset of $A \setminus C$. Assume that $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
 
 PropositionSubseteqSetminusConsIntro. Assume that $B$ is a subset of the difference of $A$ and $C$. Assume that $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus \mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $\mathrm{complex\_Const}$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , \mathrm{complex\_Const})$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c \notin B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c \notin B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c$ is a non-element of $B$. Then $B \subseteq A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B \subseteq A \setminus C$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c \notin B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c$ is a non-element of $B$. Then $B$ is a subset of $A \setminus \mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of $A \setminus C$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
+
+PropositionSubseteqSetminusConsIntro. Assume that both $B$ is a subset of the difference of $A$ and $C$ and $c$ is a non-element of $B$. Then $B$ is a subset of the difference of $A$ and $\mathrm{'\\cons'} (c , C)$.
 
 PropositionSubseteqSetminusConsElim. Assume that $B \subseteq A \setminus \mathrm{'\\cons'} (c , \mathrm{complex\_Const})$. Then $B \subseteq A \setminus \mathrm{complex\_Const}$ and $c \notin B$.
 

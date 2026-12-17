@@ -45,7 +45,7 @@ sqrt : square_root_Fun | square_root_Oper
 succ : successor_Fun
 abs : absolute_value_Fun | absolute_value_Oper
 factorial : factorial_Fun | factorial_Oper
-gcd : gcd_FunC
+gcd : gcd_FunC | gcd_Oper2
 even : even_Adj
 odd : odd_Adj
 prime : prime_Adj

@@ -23,7 +23,7 @@ newVar senv = (xi, senv{varlist = x : varlist senv}) where
   
 semantics :: SemDefs -> GJmt -> [GJmt]
 semantics defs =
-  concatMap (map classKinds . inSituResults . addCoercions . addParenth . splitClauses . sem initSEnv . godementSem)
+  concatMap (map classKinds . inSituResults . addCoercions . addParenth . splitClauses . sem initSEnv . godementSem . numberKinds)
   . godementExpand . removeFonts . appSemDefs defs
 
 addCoercions :: Tree a -> Tree a
@@ -101,8 +101,35 @@ semArgkind argkind = case argkind of
 -- several hypotheses, as in Lean and Mathlib ("let x be such that A and B",
 -- "assume that A and B"); a conjunction that is one hypothesis is said "both A
 -- and B" (BothAndProp, which sem makes a CoreAndProp, not split here).
+-- | The adjectives of numbers and their nouns: "natural number" is natural_Noun
+numberNouns :: [(String, String)]
+numberNouns = [(a ++ "_Adj", a ++ "_Noun") | a <- ["natural", "integer", "rational", "real", "complex"]]
+
+-- | "natural number", also parsed as the adjective natural and the noun number (as
+-- "natural numbers" is), is the noun natural_Noun of the symbol table (Nat): so for
+-- integer, rational, real, complex. Before godementSem, which makes AdjKind a SuchThatKind.
+numberKinds :: Tree a -> Tree a
+numberKinds t = case t of
+  GAdjKind (LexAdj a) (GNounKind (LexNoun "number_Noun")) | Just n <- lookup a numberNouns ->
+    GNounKind (LexNoun n)
+  GNounKind (GAdjNounNoun (LexAdj a) (LexNoun "number_Noun")) | Just n <- lookup a numberNouns ->
+    GNounKind (LexNoun n)
+  GAdjKindHypo xs (LexAdj a) (GNounKind (LexNoun "number_Noun")) | Just n <- lookup a numberNouns ->
+    GVarsHypo xs (GNounKind (LexNoun n))
+  -- "let x and y be real numbers such that x < y"
+  GAdjKindHypo xs (LexAdj a) (GBareSuchThatKind (GNounKind (LexNoun "number_Noun")) prop)
+    | Just n <- lookup a numberNouns -> GVarsHypo xs (GBareSuchThatKind (GNounKind (LexNoun n)) (numberKinds prop))
+  _ -> composOp numberKinds t
+
 semHypo :: GHypo -> [GHypo]
 semHypo hypo = concatMap classHypo $ case hypo of
+  -- "let A and (let) B": the hypotheses of both
+  GAndLetHypo a b -> semHypo a ++ semHypo b
+  -- a kind with a condition (Mizar's "real numbers such that x < y"): the condition as a hypothesis
+  GAdjKindHypo xs adj (GBareSuchThatKind kind prop) ->
+    semHypo (GAdjKindHypo xs adj kind) ++ map GPropHypo (conjuncts prop)
+  GVarsHypo xs (GBareSuchThatKind kind prop) -> semHypo (GVarsHypo xs kind) ++ map GPropHypo (conjuncts prop)
+  GVarHypo x (GBareSuchThatKind kind prop) -> semHypo (GVarHypo x kind) ++ map GPropHypo (conjuncts prop)
   GAdjKindHypo xs@(GListIdent xx) adj kind ->
     GVarsHypo xs kind : [GPropHypo (GAdjProp adj (GTermExp (GIdentTerm x))) | x <- xx]
   GSuchThatHypo xs prop kind ->
@@ -393,6 +420,9 @@ sem env t = case t of
 -- Naproche extensions
   GSupposePropHypo prop -> sem env (GPropHypo prop)
   GIffIffProp a b -> sem env (GIffProp a b)
+  GNoCommaIffProp a b -> sem env (GIffProp a b)
+  -- "A if B": if B then A
+  GNoCommaInverseIfProp a b -> sem env (GIfProp b a)
   GWeHaveProp prop -> sem env prop
   GNoCommaAllProp argkinds prop -> sem env (GAllProp argkinds prop)
   GBareIdentsArgKind idents -> sem env (GIdentsArgKind unspecifiedKind idents) ---- TODO: get from env

@@ -335,17 +335,17 @@ Definition. Let $A$ be an element of the universe. Let $B$ be a function from el
 
 Definition. Let $A$ be an element of the universe. Let $B$ be a function from elements of $A$ to elements of the universe. Let $s$ and $t$ be elements of the sigma type of $A$ and $B$. Then the component equality between $s$ and $t$ is an element of $\mathrm{Type}$.
 
-Dependent pair equivalence. Let $A \in \universe$. Let $B$ be a function from elements of $A$ to elements of $\universe$. Let $s$ and $t$ be elements of $\sigmatype {A}{B}$. Let $v$ be an element of $\eq {s}{t}$. Then $\mathrm{Eq\_Sigma} (s , t)$.
-
 Dependent pair equivalence. Let $A \in \universe$. Let $B$ be a function from elements of $A$ to elements of $\universe$. Let $s$ and $t$ be elements of $\sigmatype {A}{B}$. Let $v$ be an element of $\eq {s}{t}$. Then $\sigmaeq {s}{t}$.
 
-Dependent pair equivalence. Let $A \in \universe$. Let $B$ be a function from elements of $A$ to elements of $\universe$. Let $s$ and $t$ be elements of the sigma type of $A$ and $B$. Let $v$ be an element of $\eq {s}{t}$. Then $\sigmaeq {s}{t}$.
+Dependent pair equivalence. Let $A \in \universe$. Let $B$ be a function from elements of $A$ to elements of $\universe$. Let $s$ and $t$ be elements of $\sigmatype {A}{B}$. Let $v$ be an element of $\eq {s}{t}$. Then $\mathrm{Eq\_Sigma} (s , t)$.
 
 Dependent pair equivalence. Let $A \in \universe$. Let $B$ be a function from elements of $A$ to elements of $\universe$. Let $s$ and $t$ be elements of the sigma type of $A$ and $B$. Let $v$ be an element of $\eq {s}{t}$. Then $\mathrm{Eq\_Sigma} (s , t)$.
 
-Dependent pair equivalence. Let $A \in \universe$. Let $B$ be a function from elements of $A$ to elements of $\universe$. Let $s$ and $t$ be elements of $\sigmatype {A}{B}$. Let $v$ be an element of the identity between $s$ and $t$. Then $\mathrm{Eq\_Sigma} (s , t)$.
+Dependent pair equivalence. Let $A \in \universe$. Let $B$ be a function from elements of $A$ to elements of $\universe$. Let $s$ and $t$ be elements of the sigma type of $A$ and $B$. Let $v$ be an element of $\eq {s}{t}$. Then $\sigmaeq {s}{t}$.
 
 Dependent pair equivalence. Let $A \in \universe$. Let $B$ be a function from elements of $A$ to elements of $\universe$. Let $s$ and $t$ be elements of $\sigmatype {A}{B}$. Let $v$ be an element of the identity between $s$ and $t$. Then $\sigmaeq {s}{t}$.
+
+Dependent pair equivalence. Let $A \in \universe$. Let $B$ be a function from elements of $A$ to elements of $\universe$. Let $s$ and $t$ be elements of $\sigmatype {A}{B}$. Let $v$ be an element of the identity between $s$ and $t$. Then $\mathrm{Eq\_Sigma} (s , t)$.
 
 Dependent pair equivalence. Let $A$ be an element of the universe. Let $B$ be a function from elements of $A$ to elements of the universe. Let $s$ and $t$ be elements of $\sigmatype {A}{B}$. Let $v$ be an element of $\eq {s}{t}$. Then $\mathrm{Eq\_Sigma} (s , t)$.
 

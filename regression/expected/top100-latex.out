@@ -330,19 +330,19 @@ Thm04. Let $u$ and $v$ be vectors such that $u \perp v$. Then the length of the 
 
 Thm04. Let $u$ and $v$ be vectors such that $u \perp v$. Then the length of the sum of $u$ and $v$ is equal to the square root of the sum of $\| u \| ^{ 2}$ and the square of $\| v \|$.
 
+Thm04. Let $u$ and $v$ be vectors such that $u \perp v$. Then the length of $u + v$ is equal to the square root of the sum of the square of the length of $u$ and the square of the length of $v$.
+
 Thm04. Let $u$ and $v$ be vectors such that $u$ is orthogonal to $v$. Then the length of $u + v$ is equal to the square root of the sum of the square of $\| u \|$ and the square of $\| v \|$.
 
 Thm04. Let $u$ and $v$ be vectors such that $u$ is orthogonal to $v$. Then $\| u + v \|$ is equal to the square root of the sum of the square of the length of $u$ and the square of $\| v \|$.
 
 Thm04. Let $u$ and $v$ be vectors such that $u$ is orthogonal to $v$. Then $\| u + v \|$ is equal to the square root of the sum of the square of $\| u \|$ and the square of the length of $v$.
 
-Thm04. Let $u$ and $v$ be vectors such that $u \perp v$. Then the length of $u + v$ is equal to the square root of the sum of the square of the length of $u$ and the square of the length of $v$.
+Thm04. Let $u$ and $v$ be vectors such that $u \perp v$. Then the length of the sum of $u$ and $v$ is equal to the square root of the sum of the square of $\| u \|$ and the square of $\| v \|$.
 
 Thm04. Let $u$ and $v$ be vectors such that $u$ is orthogonal to $v$. Then the length of $u + v$ is equal to the square root of the sum of the square of the length of $u$ and $\| v \| ^{ 2}$.
 
 Thm04. Let $u$ and $v$ be vectors such that $u$ is orthogonal to $v$. Then the length of $u + v$ is equal to the square root of the sum of $\| u \| ^{ 2}$ and the square of the length of $v$.
-
-Thm04. Let $u$ and $v$ be vectors such that $u \perp v$. Then the length of the sum of $u$ and $v$ is equal to the square root of the sum of the square of $\| u \|$ and the square of $\| v \|$.
 
 Thm04. Let $u$ and $v$ be vectors such that $u \perp v$. Then the length of the sum of $u$ and $v$ is equal to the square root of the sum of the square of the length of $u$ and $\| v \| ^{ 2}$.
 
@@ -434,6 +434,8 @@ Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. 
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to $\frac{ p - 1}{2}\times \frac{ q - 1}{2}$.
 
+Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
+
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of $p - 1$ and $2$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and the quotient of $q - 1$ and $2$.
@@ -441,8 +443,6 @@ Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of $p - 1$ and $2$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and the quotient of $q - 1$ and $2$.
-
-Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
 
@@ -454,9 +454,9 @@ Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then $\lef
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to $\frac{ p - 1}{2}\times \frac{ q - 1}{2}$.
 
-Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
-
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of the negation of $1$ to $\frac{ p - 1}{2}\times \frac{ q - 1}{2}$.
+
+Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
 
@@ -466,9 +466,9 @@ Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the p
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to $\frac{ p - 1}{2}\times \frac{ q - 1}{2}$.
 
-Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
-
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of the negation of $1$ to $\frac{ p - 1}{2}\times \frac{ q - 1}{2}$.
+
+Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
 
@@ -476,27 +476,27 @@ Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then $\lef
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of the negation of $1$ to $\frac{ p - 1}{2}\times \frac{ q - 1}{2}$.
 
-Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of $p - 1$ and $2$ and the quotient of $q - 1$ and $2$.
-
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of $p - 1$ and $2$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and the quotient of $q - 1$ and $2$.
 
-Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of $p - 1$ and $2$ and $\frac{ q - 1}{2}$.
-
-Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of $\frac{ p - 1}{2}$ and the quotient of $q - 1$ and $2$.
+Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of $p - 1$ and $2$ and the quotient of $q - 1$ and $2$.
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of $p - 1$ and $2$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and the quotient of $q - 1$ and $2$.
 
+Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
+
+Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of $p - 1$ and $2$ and $\frac{ q - 1}{2}$.
+
+Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of $\frac{ p - 1}{2}$ and the quotient of $q - 1$ and $2$.
+
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of $p - 1$ and $2$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of $\frac{ p - 1}{2}$ and the quotient of $q - 1$ and $2$.
-
-Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
 
@@ -516,8 +516,6 @@ Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the p
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and the quotient of $q - 1$ and $2$.
 
-Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of the negation of $1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
-
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of $p - 1$ and $2$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and the quotient of $q - 1$ and $2$.
@@ -525,6 +523,8 @@ Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of $- 1$ to the product of the quotient of $p - 1$ and $2$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and the quotient of $q - 1$ and $2$.
+
+Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of the negation of $1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
 
@@ -540,21 +540,21 @@ Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then $\lef
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of $p - 1$ and $2$ and the quotient of $q - 1$ and $2$.
 
+Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of $p - 1$ and $2$ and the quotient of $q - 1$ and $2$.
+
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of $- 1$ to the product of the quotient of $p - 1$ and $2$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and the quotient of $q - 1$ and $2$.
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of $p - 1$ and $2$ and the quotient of $q - 1$ and $2$.
 
-Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of $p - 1$ and $2$ and the quotient of $q - 1$ and $2$.
+Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of $p - 1$ and $2$ and the quotient of $q - 1$ and $2$.
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of the negation of $1$ to the product of $\frac{ p - 1}{2}$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of $p - 1$ and $2$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of $\frac{ p - 1}{2}$ and the quotient of $q - 1$ and $2$.
-
-Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of $p - 1$ and $2$ and the quotient of $q - 1$ and $2$.
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of $p - 1$ and $2$ and $\frac{ q - 1}{2}$.
 
@@ -594,21 +594,21 @@ Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then $\lef
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of $p - 1$ and $2$ and the quotient of the difference between $q$ and $1$ and $2$.
 
-Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and $\frac{ q - 1}{2}$.
-
-Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and the quotient of the difference between $q$ and $1$ and $2$.
-
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and the quotient of $q - 1$ and $2$.
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of $p - 1$ and $2$ and the quotient of the difference between $q$ and $1$ and $2$.
 
-Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and $\frac{ q - 1}{2}$.
+Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and $\frac{ q - 1}{2}$.
 
-Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and the quotient of the difference between $q$ and $1$ and $2$.
+Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and the quotient of the difference between $q$ and $1$ and $2$.
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and $\frac{ q - 1}{2}$.
 
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of $\frac{ p - 1}{2}$ and the quotient of the difference between $q$ and $1$ and $2$.
+
+Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and $\frac{ q - 1}{2}$.
+
+Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of $\frac{ p - 1}{2}$ and the quotient of the difference between $q$ and $1$ and $2$.
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and $\frac{ q - 1}{2}$.
 
@@ -682,6 +682,8 @@ Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the p
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of $\frac{ p - 1}{2}$ and the quotient of the difference between $q$ and $1$ and $2$.
 
+Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of $p - 1$ and $2$ and the quotient of $q - 1$ and $2$.
+
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and the quotient of $q - 1$ and $2$.
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of $p - 1$ and $2$ and the quotient of the difference between $q$ and $1$ and $2$.
@@ -689,8 +691,6 @@ Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the p
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of $- 1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and the quotient of $q - 1$ and $2$.
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of $- 1$ to the product of the quotient of $p - 1$ and $2$ and the quotient of the difference between $q$ and $1$ and $2$.
-
-Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of $p - 1$ and $2$ and the quotient of $q - 1$ and $2$.
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and $\frac{ q - 1}{2}$.
 
@@ -766,19 +766,19 @@ Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. 
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and the quotient of the difference between $q$ and $1$ and $2$.
 
-Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and the quotient of the difference between $q$ and $1$ and $2$.
-
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and the quotient of the difference between $q$ and $1$ and $2$.
 
+Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and the quotient of the difference between $q$ and $1$ and $2$.
+
 Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then $\left(\frac{ p }{ q }\right) \times \left(\frac{ q }{ p }\right)$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and the quotient of the difference between $q$ and $1$ and $2$.
-
-Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and the quotient of $q - 1$ and $2$.
-
-Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of $p - 1$ and $2$ and the quotient of the difference between $q$ and $1$ and $2$.
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and $\left(\frac{ q }{ p }\right)$ is equal to the exponentiation of $- 1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and the quotient of the difference between $q$ and $1$ and $2$.
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of $\left(\frac{ p }{ q }\right)$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of $- 1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and the quotient of the difference between $q$ and $1$ and $2$.
+
+Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and the quotient of $q - 1$ and $2$.
+
+Thm07. Let $p$ and $q$ be natural numbers such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of the negation of $1$ to the product of the quotient of $p - 1$ and $2$ and the quotient of the difference between $q$ and $1$ and $2$.
 
 Thm07. Let $p , q \in \Natural$ such that both $p$ and $q$ are prime. Then the product of the Legendre symbol of $p$ over $q$ and the Legendre symbol of $q$ over $p$ is equal to the exponentiation of $- 1$ to the product of the quotient of the difference between $p$ and $1$ and $2$ and the quotient of the difference between $q$ and $1$ and $2$.
 
@@ -848,9 +848,9 @@ Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a \in \Inte
 
 Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a \in \Integer$. Then there exists an element $q$ of $\Integer$, such that $a ^ {p}- a = p \times q$.
 
-Thm10FermatLittle. Let $p$ be a prime natural number. Let $a$ be an integer. Then there exists an element $q$ of $\Integer$, such that $a ^ {p}- a$ is equal to $p \times q$.
-
 Thm10FermatLittle. Let $p$ be a prime natural number. Let $a$ be an integer. Then there exists an integer $q$, such that $a ^ {p}- a$ is equal to the product of $p$ and $q$.
+
+Thm10FermatLittle. Let $p$ be a prime natural number. Let $a$ be an integer. Then there exists an element $q$ of $\Integer$, such that $a ^ {p}- a$ is equal to $p \times q$.
 
 Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a$ be an integer. Then there exists an integer $q$, such that $a ^ {p}- a$ is equal to $p \times q$.
 
@@ -866,9 +866,9 @@ Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a \in \Inte
 
 Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a \in \Integer$. Then there exists an element $q$ of $\Integer$, such that $a ^ {p}- a$ is equal to $p \times q$.
 
-Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a$ be an integer. Then there exists an integer $q$, such that $a ^ {p}- a$ is equal to the product of $p$ and $q$.
-
 Thm10FermatLittle. Let $p$ be a prime natural number. Let $a$ be an integer. Then there exists an element $q$ of $\Integer$, such that $a ^ {p}- a$ is equal to the product of $p$ and $q$.
+
+Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a$ be an integer. Then there exists an integer $q$, such that $a ^ {p}- a$ is equal to the product of $p$ and $q$.
 
 Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a$ be an integer. Then there exists an element $q$ of $\Integer$, such that $a ^ {p}- a$ is equal to $p \times q$.
 
@@ -884,17 +884,17 @@ Thm10FermatLittle. Let $p$ be a prime natural number. Let $a$ be an integer. The
 
 Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a$ be an integer. Then there exists an integer $q$, such that the difference between $a ^ {p}$ and $a$ is equal to $p \times q$.
 
-Thm10FermatLittle. Let $p$ be a prime natural number. Let $a \in \Integer$. Then there exists an integer $q$, such that the difference between the exponentiation of $a$ to $p$ and $a$ is equal to $p \times q$.
-
 Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a \in \Integer$. Then there exists an element $q$ of $\Integer$, such that $a ^ {p}- a$ is equal to the product of $p$ and $q$.
 
-Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a$ be an integer. Then there exists an element $q$ of $\Integer$, such that $a ^ {p}- a$ is equal to the product of $p$ and $q$.
+Thm10FermatLittle. Let $p$ be a prime natural number. Let $a \in \Integer$. Then there exists an integer $q$, such that the difference between the exponentiation of $a$ to $p$ and $a$ is equal to $p \times q$.
 
 Thm10FermatLittle. Let $p$ be a prime natural number. Let $a$ be an integer. Then there exists an integer $q$, such that the difference between the exponentiation of $a$ to $p$ and $a$ is equal to $p \times q$.
 
-Thm10FermatLittle. Let $p$ be a prime natural number. Let $a \in \Integer$. Then there exists an element $q$ of $\Integer$, such that the difference between $a ^ {p}$ and $a$ is equal to the product of $p$ and $q$.
+Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a$ be an integer. Then there exists an element $q$ of $\Integer$, such that $a ^ {p}- a$ is equal to the product of $p$ and $q$.
 
 Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a \in \Integer$. Then there exists an integer $q$, such that the difference between $a ^ {p}$ and $a$ is equal to the product of $p$ and $q$.
+
+Thm10FermatLittle. Let $p$ be a prime natural number. Let $a \in \Integer$. Then there exists an element $q$ of $\Integer$, such that the difference between $a ^ {p}$ and $a$ is equal to the product of $p$ and $q$.
 
 Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a \in \Integer$. Then there exists an element $q$ of $\Integer$, such that the difference between $a ^ {p}$ and $a$ is equal to $p \times q$.
 
@@ -904,11 +904,11 @@ Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a$ be an in
 
 Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a$ be an integer. Then there exists an element $q$ of $\Integer$, such that the difference between $a ^ {p}$ and $a$ is equal to $p \times q$.
 
-Thm10FermatLittle. Let $p$ be a prime natural number. Let $a \in \Integer$. Then there exists an element $q$ of $\Integer$, such that the difference between the exponentiation of $a$ to $p$ and $a$ is equal to $p \times q$.
-
 Thm10FermatLittle. Let $p$ be a prime natural number. Let $a \in \Integer$. Then there exists an integer $q$, such that the difference between the exponentiation of $a$ to $p$ and $a$ is equal to the product of $p$ and $q$.
 
 Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a \in \Integer$. Then there exists an integer $q$, such that the difference between the exponentiation of $a$ to $p$ and $a$ is equal to $p \times q$.
+
+Thm10FermatLittle. Let $p$ be a prime natural number. Let $a \in \Integer$. Then there exists an element $q$ of $\Integer$, such that the difference between the exponentiation of $a$ to $p$ and $a$ is equal to $p \times q$.
 
 Thm10FermatLittle. Let $p$ be a prime natural number. Let $a$ be an integer. Then there exists an integer $q$, such that the difference between the exponentiation of $a$ to $p$ and $a$ is equal to the product of $p$ and $q$.
 
@@ -920,15 +920,15 @@ Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a \in \Inte
 
 Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a$ be an integer. Then there exists an element $q$ of $\Integer$, such that the difference between $a ^ {p}$ and $a$ is equal to the product of $p$ and $q$.
 
-Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a \in \Integer$. Then there exists an integer $q$, such that the difference between the exponentiation of $a$ to $p$ and $a$ is equal to the product of $p$ and $q$.
-
 Thm10FermatLittle. Let $p$ be a prime natural number. Let $a \in \Integer$. Then there exists an element $q$ of $\Integer$, such that the difference between the exponentiation of $a$ to $p$ and $a$ is equal to the product of $p$ and $q$.
+
+Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a \in \Integer$. Then there exists an integer $q$, such that the difference between the exponentiation of $a$ to $p$ and $a$ is equal to the product of $p$ and $q$.
 
 Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a \in \Integer$. Then there exists an element $q$ of $\Integer$, such that the difference between the exponentiation of $a$ to $p$ and $a$ is equal to $p \times q$.
 
-Thm10FermatLittle. Let $p$ be a prime natural number. Let $a$ be an integer. Then there exists an element $q$ of $\Integer$, such that the difference between the exponentiation of $a$ to $p$ and $a$ is equal to the product of $p$ and $q$.
-
 Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a$ be an integer. Then there exists an integer $q$, such that the difference between the exponentiation of $a$ to $p$ and $a$ is equal to the product of $p$ and $q$.
+
+Thm10FermatLittle. Let $p$ be a prime natural number. Let $a$ be an integer. Then there exists an element $q$ of $\Integer$, such that the difference between the exponentiation of $a$ to $p$ and $a$ is equal to the product of $p$ and $q$.
 
 Thm10FermatLittle. Let $p \in \Natural$ such that $p$ is prime. Let $a$ be an integer. Then there exists an element $q$ of $\Integer$, such that the difference between the exponentiation of $a$ to $p$ and $a$ is equal to $p \times q$.
 
@@ -974,23 +974,23 @@ Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$, $c$ and 
 
 Thm19. Let $n$ be a natural number. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to $a ^{ 2}+ b ^{ 2}+ c ^{ 2}+ d ^{ 2}$.
 
-Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
-
-Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and $d ^{ 2}$.
-
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
-Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
+Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
+
+Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
+
+Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
@@ -1028,17 +1028,17 @@ Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $
 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
-Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
-
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
-Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
+Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
+
+Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
@@ -1049,8 +1049,6 @@ Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$, $c$ and 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, the square of $c$ and the square of $d$.
-
-Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, the square of $c$ and $d ^{ 2}$.
 
@@ -1063,6 +1061,8 @@ Thm19. Let $n$ be a natural number. Then there exist elements $a$, $b$, $c$ and 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
+
+Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and the square of $d$.
 
@@ -1096,13 +1096,13 @@ Thm19. Let $n$ be a natural number. Then there exist elements $a$, $b$, $c$ and 
 
 Thm19. Let $n$ be a natural number. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
-Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, the square of $c$ and $d ^{ 2}$.
-
-Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, the square of $c$ and the square of $d$.
-
 Thm19. Let $n$ be a natural number. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
+
+Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, the square of $c$ and $d ^{ 2}$.
+
+Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, the square of $c$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$, $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, $c ^{ 2}$ and the square of $d$.
 
@@ -1116,13 +1116,13 @@ Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$, $c$ and $d$ of 
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, the square of $c$ and the square of $d$.
 
-Thm19. Let $n$ be a natural number. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and the square of $d$.
-
 Thm19. Let $n$ be a natural number. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
+
+Thm19. Let $n$ be a natural number. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exist elements $a$, $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and the square of $d$.
 
@@ -1228,15 +1228,11 @@ Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, suc
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
-Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
-
 Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
-
-Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
@@ -1244,13 +1240,13 @@ Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such 
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
-Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
-
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
+
+Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
@@ -1258,13 +1254,13 @@ Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
+Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
+
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
-
-Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
@@ -1272,13 +1268,13 @@ Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that t
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
+Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
+
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
-
-Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
@@ -1286,13 +1282,13 @@ Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, suc
 
 Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
-Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
-
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
+
+Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
@@ -1300,11 +1296,15 @@ Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that t
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
+Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
+
 Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
+
+Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
@@ -1336,10 +1336,6 @@ Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exist elements $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
-Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, the square of $c$ and $d ^{ 2}$.
-
-Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, the square of $c$ and $d ^{ 2}$.
-
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
@@ -1352,13 +1348,21 @@ Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$ an
 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
+Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and the square of $d$.
+
+Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, the square of $c$ and $d ^{ 2}$.
+
+Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and the square of $d$.
+
+Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, the square of $c$ and $d ^{ 2}$.
+
+Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and the square of $d$.
+
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
-
-Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and the square of $d$.
 
@@ -1368,11 +1372,11 @@ Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such 
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
-Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and the square of $d$.
-
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and the square of $d$.
+
+Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, the square of $c$ and $d ^{ 2}$.
 
@@ -1380,15 +1384,17 @@ Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$ and $c$ of $\Nat
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
-Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and the square of $d$.
-
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
+Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and the square of $d$.
+
 Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, the square of $c$ and $d ^{ 2}$.
+
+Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, the square of $c$ and $d ^{ 2}$.
 
@@ -1397,8 +1403,6 @@ Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
-
-Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and the square of $d$.
 
@@ -1410,8 +1414,6 @@ Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, suc
 
 Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
-Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and the square of $d$.
-
 Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and the square of $d$.
@@ -1420,21 +1422,19 @@ Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, 
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
-Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and the square of $d$.
-
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
-Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
-
-Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
-
 Thm19. Let $n$ be a natural number. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$ and $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
+
+Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
+
+Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exist elements $a$, $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
@@ -1648,23 +1648,23 @@ Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, the square of $c$ and the square of $d$.
 
-Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n = a ^{ 2}+ b ^{ 2}+ c ^{ 2}+ d ^{ 2}$.
-
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$, $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, the square of $c$ and the square of $d$.
 
-Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n = a ^{ 2}+ b ^{ 2}+ c ^{ 2}+ d ^{ 2}$.
-
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$, $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, the square of $c$ and the square of $d$.
 
-Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n = a ^{ 2}+ b ^{ 2}+ c ^{ 2}+ d ^{ 2}$.
+Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n = a ^{ 2}+ b ^{ 2}+ c ^{ 2}+ d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, the square of $c$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, the square of $c$ and the square of $d$.
+
+Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n = a ^{ 2}+ b ^{ 2}+ c ^{ 2}+ d ^{ 2}$.
+
+Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n = a ^{ 2}+ b ^{ 2}+ c ^{ 2}+ d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exist elements $a$ and $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, the square of $c$ and $d ^{ 2}$.
 
@@ -1728,13 +1728,13 @@ Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n = a ^{ 2}+ b ^{ 2}+ c ^{ 2}+ d ^{ 2}$.
 
-Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n = a ^{ 2}+ b ^{ 2}+ c ^{ 2}+ d ^{ 2}$.
-
-Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n = a ^{ 2}+ b ^{ 2}+ c ^{ 2}+ d ^{ 2}$.
-
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$, $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, the square of $c$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$, $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, the square of $c$ and the square of $d$.
+
+Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n = a ^{ 2}+ b ^{ 2}+ c ^{ 2}+ d ^{ 2}$.
+
+Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n = a ^{ 2}+ b ^{ 2}+ c ^{ 2}+ d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n = a ^{ 2}+ b ^{ 2}+ c ^{ 2}+ d ^{ 2}$.
 
@@ -1786,15 +1786,11 @@ Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natura
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to $a ^{ 2}+ b ^{ 2}+ c ^{ 2}+ d ^{ 2}$.
 
-Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
-
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
-
-Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
@@ -1802,13 +1798,13 @@ Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such 
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
+Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
+
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
-
-Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
@@ -1816,11 +1812,15 @@ Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that t
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
+Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
+
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
+
+Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
@@ -1832,19 +1832,15 @@ Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
-Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
-
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
-Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
+Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
-
-Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and $d ^{ 2}$.
 
@@ -1853,6 +1849,10 @@ Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$
 Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
+
+Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
+
+Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exist elements $a$ and $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
@@ -1906,23 +1906,17 @@ Thm19. Let $n \in \Natural$. Then there exist natural numbers $a$ and $b$, such 
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
-Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
-
-Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
-
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
-Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
+Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
-Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
-
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
-Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
+Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
@@ -1930,11 +1924,13 @@ Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$ and $b$
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
+Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
+
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
-Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
+Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
@@ -1954,9 +1950,13 @@ Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, suc
 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
+Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
+
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
+
+Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
@@ -2018,21 +2018,19 @@ Thm19. Let $n$ be a natural number. Then there exist elements $a$ and $b$ of $\N
 
 Thm19. Let $n$ be a natural number. Then there exist elements $a$ and $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
-Thm19. Let $n$ be a natural number. Then there exist elements $a$ and $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
-
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
-Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
-
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, the square of $c$ and $d ^{ 2}$.
+
+Thm19. Let $n$ be a natural number. Then there exist elements $a$ and $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
-Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
+Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, the square of $c$ and $d ^{ 2}$.
 
@@ -2047,6 +2045,8 @@ Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exist natural numbers $c$ and $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, the square of $c$ and $d ^{ 2}$.
+
+Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exist natural numbers $a$ and $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of the square of $a$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
@@ -2122,23 +2122,17 @@ Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that t
 
 Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
-Thm19. Let $n$ be a natural number. Then there exist elements $a$ and $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
-
-Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
-
 Thm19. Let $n$ be a natural number. Then there exist elements $a$ and $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
-Thm19. Let $n$ be a natural number. Then there exist elements $a$ and $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
+Thm19. Let $n$ be a natural number. Then there exist elements $a$ and $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exist elements $a$ and $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exist elements $a$ and $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
-Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
-
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
-Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
+Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
@@ -2146,17 +2140,21 @@ Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natura
 
 Thm19. Let $n$ be a natural number. Then there exist elements $a$ and $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
+Thm19. Let $n$ be a natural number. Then there exist elements $a$ and $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
+
 Thm19. Let $n$ be a natural number. Then there exist elements $a$ and $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
 
-Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
+Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
+
+Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exist elements $c$ and $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
@@ -2165,6 +2163,8 @@ Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exist elements $b$ and $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, the square of $c$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
+
+Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exist natural numbers $b$ and $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
@@ -2314,13 +2314,13 @@ Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such
 
 Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and $d ^{ 2}$.
 
-Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
-
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and $d ^{ 2}$.
 
-Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
+Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
+
+Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
@@ -2356,11 +2356,11 @@ Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natura
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
-Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
-
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
+
+Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
 
@@ -2394,29 +2394,29 @@ Thm19. Let $n \in \Natural$. Then there exists a natural number $a$, such that t
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
-Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
-
-Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
-
-Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
-
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
-Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
-
-Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
+Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, the square of $b$, $c ^{ 2}$ and $d ^{ 2}$.
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, the square of $c$ and $d ^{ 2}$.
 
+Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
+
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
+
+Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exists an element $a$ of $\Natural$, such that there exists a natural number $b$, such that there exists an element $c$ of $\Natural$, such that there exists a natural number $d$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
+Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}+ c ^{ 2}$ and the square of $d$.
+
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of the square of $a$, $b ^{ 2}$, $c ^{ 2}$ and $d ^{ 2}$.
+
+Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}+ b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
 Thm19. Let $n$ be a natural number. Then there exists a natural number $a$, such that there exists an element $b$ of $\Natural$, such that there exists a natural number $c$, such that there exists an element $d$ of $\Natural$, such that $n$ is equal to the sum of $a ^{ 2}$, $b ^{ 2}$, $c ^{ 2}$ and the square of $d$.
 
@@ -2528,9 +2528,9 @@ Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to $4 \
 
 Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p = 4 \times k + 1$. Then there exist natural numbers $x$ and $y$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
 
-Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p = 4 \times k + 1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
-
 Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exist natural numbers $x$ and $y$, such that $p = x ^{ 2}+ y ^{ 2}$.
+
+Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p = 4 \times k + 1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
 
 Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p = x ^{ 2}+ y ^{ 2}$.
 
@@ -2570,11 +2570,11 @@ Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to $4 \
 
 Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exist natural numbers $x$ and $y$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
 
-Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
-
 Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p = 4 \times k + 1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of the square of $x$ and $y ^{ 2}$.
 
 Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p = 4 \times k + 1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and the square of $y$.
+
+Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
 
 Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to $4 \times k + 1$. Then there exist natural numbers $x$ and $y$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
 
@@ -2590,11 +2590,11 @@ Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to $4 \
 
 Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to $4 \times k + 1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and the square of $y$.
 
+Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p = 4 \times k + 1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
+
 Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p = 4 \times k + 1$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p = x ^{ 2}+ y ^{ 2}$.
 
 Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p = 4 \times k + 1$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p = x ^{ 2}+ y ^{ 2}$.
-
-Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p = 4 \times k + 1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
 
 Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exist natural numbers $x$ and $y$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
 
@@ -2602,9 +2602,9 @@ Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p$ is equ
 
 Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to the sum of the product of $4$ and $k$ and $1$. Then there exist natural numbers $x$ and $y$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
 
-Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
-
 Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to $4 \times k + 1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
+
+Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
 
 Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p$ is equal to $4 \times k + 1$. Then there exist natural numbers $x$ and $y$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
 
@@ -2624,9 +2624,9 @@ Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p = 4 \ti
 
 Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p = 4 \times k + 1$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p = x ^{ 2}+ y ^{ 2}$.
 
-Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
-
 Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p$ is equal to the sum of the product of $4$ and $k$ and $1$. Then there exist natural numbers $x$ and $y$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
+
+Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
 
 Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to the sum of the product of $4$ and $k$ and $1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
 
@@ -2742,10 +2742,6 @@ Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to $4 \
 
 Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to $4 \times k + 1$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
 
-Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
-
-Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
-
 Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p = 4 \times k + 1$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p$ is equal to the sum of the square of $x$ and $y ^{ 2}$.
 
 Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p = 4 \times k + 1$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p$ is equal to the sum of $x ^{ 2}$ and the square of $y$.
@@ -2754,11 +2750,15 @@ Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p = 4 \ti
 
 Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p = 4 \times k + 1$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and the square of $y$.
 
+Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
+
+Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
+
+Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p$ is equal to the sum of the product of $4$ and $k$ and $1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
+
 Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to the sum of the product of $4$ and $k$ and $1$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p = x ^{ 2}+ y ^{ 2}$.
 
 Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to the sum of the product of $4$ and $k$ and $1$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p = x ^{ 2}+ y ^{ 2}$.
-
-Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p$ is equal to the sum of the product of $4$ and $k$ and $1$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
 
 Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to $4 \times k + 1$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p$ is equal to the sum of the square of $x$ and $y ^{ 2}$.
 
@@ -2776,13 +2776,13 @@ Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p$ is equ
 
 Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p$ is equal to $4 \times k + 1$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
 
-Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
-
-Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
-
 Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to $4 \times k + 1$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
 
 Thm20a. Let $p , k \in \Natural$ such that $p$ is prime and $p$ is equal to $4 \times k + 1$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
+
+Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
+
+Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p$ is equal to the sum of $4 \times k$ and $1$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
 
 Thm20a. Let $p$ and $k$ be natural numbers such that $p$ is prime and $p$ is equal to the sum of the product of $4$ and $k$ and $1$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p = x ^{ 2}+ y ^{ 2}$.
 
@@ -2896,9 +2896,9 @@ Thm20b. Let $p \in \Natural$ such that $p$ is prime and $p$ is congruent to $1$ 
 
 Thm20b. Let $p$ be a natural number such that $p$ is prime and $p$ is congruent to $1$ modulo $4$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p = x ^{ 2}+ y ^{ 2}$.
 
-Thm20b. Let $p$ be a natural number such that $p$ is prime and $\congruent {p}{1}{4}$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
-
 Thm20b. Let $p \in \Natural$ such that $p$ is prime and $\congruent {p}{1}{4}$. Then there exist natural numbers $x$ and $y$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
+
+Thm20b. Let $p$ be a natural number such that $p$ is prime and $\congruent {p}{1}{4}$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
 
 Thm20b. Let $p$ be a natural number such that $p$ is prime and $p$ is congruent to $1$ modulo $4$. Then there exist natural numbers $x$ and $y$, such that $p$ is equal to $x ^{ 2}+ y ^{ 2}$.
 
@@ -2936,9 +2936,9 @@ Thm20b. Let $p \in \Natural$ such that $p$ is prime and $p$ is congruent to $1$ 
 
 Thm20b. Let $p$ be a natural number such that $p$ is prime and $\congruent {p}{1}{4}$. Then there exist natural numbers $x$ and $y$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
 
-Thm20b. Let $p \in \Natural$ such that $p$ is prime and $p$ is congruent to $1$ modulo $4$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
-
 Thm20b. Let $p \in \Natural$ such that $p$ is prime and $\congruent {p}{1}{4}$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
+
+Thm20b. Let $p \in \Natural$ such that $p$ is prime and $p$ is congruent to $1$ modulo $4$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
 
 Thm20b. Let $p$ be a natural number such that $p$ is prime and $\congruent {p}{1}{4}$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of the square of $x$ and $y ^{ 2}$.
 
@@ -2954,9 +2954,9 @@ Thm20b. Let $p \in \Natural$ such that $p$ is prime and $p$ is congruent to $1$ 
 
 Thm20b. Let $p \in \Natural$ such that $p$ is prime and $p$ is congruent to $1$ modulo $4$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and the square of $y$.
 
-Thm20b. Let $p$ be a natural number such that $p$ is prime and $\congruent {p}{1}{4}$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
-
 Thm20b. Let $p$ be a natural number such that $p$ is prime and $p$ is congruent to $1$ modulo $4$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
+
+Thm20b. Let $p$ be a natural number such that $p$ is prime and $\congruent {p}{1}{4}$. Then there exist elements $x$ and $y$ of $\Natural$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
 
 Thm20b. Let $p$ be a natural number such that $p$ is prime and $p$ is congruent to $1$ modulo $4$. Then there exist natural numbers $x$ and $y$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
 
@@ -3016,13 +3016,13 @@ Thm20b. Let $p$ be a natural number such that $p$ is prime and $\congruent {p}{1
 
 Thm20b. Let $p$ be a natural number such that $p$ is prime and $\congruent {p}{1}{4}$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
 
-Thm20b. Let $p \in \Natural$ such that $p$ is prime and $p$ is congruent to $1$ modulo $4$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
-
-Thm20b. Let $p \in \Natural$ such that $p$ is prime and $p$ is congruent to $1$ modulo $4$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
-
 Thm20b. Let $p \in \Natural$ such that $p$ is prime and $\congruent {p}{1}{4}$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
 
 Thm20b. Let $p \in \Natural$ such that $p$ is prime and $\congruent {p}{1}{4}$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
+
+Thm20b. Let $p \in \Natural$ such that $p$ is prime and $p$ is congruent to $1$ modulo $4$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
+
+Thm20b. Let $p \in \Natural$ such that $p$ is prime and $p$ is congruent to $1$ modulo $4$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
 
 Thm20b. Let $p$ be a natural number such that $p$ is prime and $\congruent {p}{1}{4}$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p$ is equal to the sum of the square of $x$ and $y ^{ 2}$.
 
@@ -3040,13 +3040,13 @@ Thm20b. Let $p \in \Natural$ such that $p$ is prime and $p$ is congruent to $1$ 
 
 Thm20b. Let $p \in \Natural$ such that $p$ is prime and $p$ is congruent to $1$ modulo $4$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and the square of $y$.
 
-Thm20b. Let $p$ be a natural number such that $p$ is prime and $\congruent {p}{1}{4}$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
-
-Thm20b. Let $p$ be a natural number such that $p$ is prime and $\congruent {p}{1}{4}$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
-
 Thm20b. Let $p$ be a natural number such that $p$ is prime and $p$ is congruent to $1$ modulo $4$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
 
 Thm20b. Let $p$ be a natural number such that $p$ is prime and $p$ is congruent to $1$ modulo $4$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p$ is equal to the sum of $x ^{ 2}$ and $y ^{ 2}$.
+
+Thm20b. Let $p$ be a natural number such that $p$ is prime and $\congruent {p}{1}{4}$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
+
+Thm20b. Let $p$ be a natural number such that $p$ is prime and $\congruent {p}{1}{4}$. Then there exists a natural number $x$, such that there exists an element $y$ of $\Natural$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
 
 Thm20b. Let $p \in \Natural$ such that $p$ is prime and $p$ is congruent to $1$ modulo $4$. Then there exists an element $x$ of $\Natural$, such that there exists a natural number $y$, such that $p$ is equal to the sum of the square of $x$ and the square of $y$.
 
@@ -3170,9 +3170,9 @@ Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that $| A |$ is equal to 
 
 Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that $| A | = n$ and $k$ is less than or equal to $n$. Then $| C^{ A }_{ k}|$ is equal to $\binom{ n }{ k}$.
 
-Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that the cardinality of $A$ is equal to $n$ and $k \leq n$. Then $| C^{ A }_{ k}|$ is equal to $\binom{ n }{ k}$.
-
 Thm58. Let $A$ be a set. Let $n$ and $k$ be natural numbers such that $| A | = n$ and $k \leq n$. Then $| C^{ A }_{ k}|$ is equal to the binomial coefficient of $n$ over $k$.
+
+Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that the cardinality of $A$ is equal to $n$ and $k \leq n$. Then $| C^{ A }_{ k}|$ is equal to $\binom{ n }{ k}$.
 
 Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that $| A |$ is equal to $n$ and $k \leq n$. Then the cardinality of $C^{ A }_{ k}$ is equal to $\binom{ n }{ k}$.
 
@@ -3184,9 +3184,9 @@ Thm58. Let $A$ be a set. Let $n$ and $k$ be natural numbers such that the cardin
 
 Thm58. Let $A$ be a set. Let $n$ and $k$ be natural numbers such that $| A |$ is equal to $n$ and $k \leq n$. Then the cardinality of $C^{ A }_{ k}$ is equal to $\binom{ n }{ k}$.
 
-Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that $| A |$ is equal to $n$ and $k \leq n$. Then $| C^{ A }_{ k}|$ is equal to the binomial coefficient of $n$ over $k$.
-
 Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that $| A | = n$ and $k \leq n$. Then the cardinality of $C^{ A }_{ k}$ is equal to the binomial coefficient of $n$ over $k$.
+
+Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that $| A |$ is equal to $n$ and $k \leq n$. Then $| C^{ A }_{ k}|$ is equal to the binomial coefficient of $n$ over $k$.
 
 Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that the cardinality of $A$ is equal to $n$ and $k$ is less than or equal to $n$. Then $| C^{ A }_{ k}| = \binom{ n }{ k}$.
 
@@ -3238,19 +3238,19 @@ Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that $| A |$ is equal to 
 
 Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that $| A | = n$ and $k$ is less than or equal to $n$. Then the cardinality of $C^{ A }_{ k}$ is equal to the binomial coefficient of $n$ over $k$.
 
-Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that $| A | = n$ and $k \leq n$. Then the cardinality of the number of combinations of $A$ of size $k$ is equal to the binomial coefficient of $n$ over $k$.
-
 Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that the cardinality of $A$ is equal to $n$ and $k \leq n$. Then the cardinality of $C^{ A }_{ k}$ is equal to the binomial coefficient of $n$ over $k$.
 
-Thm58. Let $A$ be a set. Let $n$ and $k$ be natural numbers such that $| A |$ is equal to $n$ and $k \leq n$. Then the cardinality of the number of combinations of $A$ of size $k$ is equal to $\binom{ n }{ k}$.
+Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that $| A | = n$ and $k \leq n$. Then the cardinality of the number of combinations of $A$ of size $k$ is equal to the binomial coefficient of $n$ over $k$.
 
-Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that the cardinality of $A$ is equal to $n$ and $k$ is less than or equal to $n$. Then the cardinality of $C^{ A }_{ k}$ is equal to $\binom{ n }{ k}$.
+Thm58. Let $A$ be a set. Let $n$ and $k$ be natural numbers such that $| A |$ is equal to $n$ and $k \leq n$. Then the cardinality of the number of combinations of $A$ of size $k$ is equal to $\binom{ n }{ k}$.
 
 Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that $| A | = n$ and $k$ is less than or equal to $n$. Then the cardinality of the number of combinations of $A$ of size $k$ is equal to $\binom{ n }{ k}$.
 
 Thm58. Let $A$ be a set. Let $n$ and $k$ be natural numbers such that $| A |$ is equal to $n$ and $k$ is less than or equal to $n$. Then $| C^{ A }_{ k}|$ is equal to the binomial coefficient of $n$ over $k$.
 
 Thm58. Let $A$ be a set. Let $n$ and $k$ be natural numbers such that $| A | = n$ and $k$ is less than or equal to $n$. Then the cardinality of $C^{ A }_{ k}$ is equal to the binomial coefficient of $n$ over $k$.
+
+Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that the cardinality of $A$ is equal to $n$ and $k$ is less than or equal to $n$. Then the cardinality of $C^{ A }_{ k}$ is equal to $\binom{ n }{ k}$.
 
 Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that the cardinality of $A$ is equal to $n$ and $k \leq n$. Then the cardinality of the number of combinations of $A$ of size $k$ is equal to $\binom{ n }{ k}$.
 
@@ -3272,9 +3272,9 @@ Thm58. Let $A$ be a set. Let $n$ and $k$ be natural numbers such that the cardin
 
 Thm58. Let $A$ be a set. Let $n$ and $k$ be natural numbers such that the cardinality of $A$ is equal to $n$ and $k$ is less than or equal to $n$. Then $| C^{ A }_{ k}|$ is equal to the binomial coefficient of $n$ over $k$.
 
-Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that $| A |$ is equal to $n$ and $k$ is less than or equal to $n$. Then the cardinality of the number of combinations of $A$ of size $k$ is equal to $\binom{ n }{ k}$.
-
 Thm58. Let $A$ be a set. Let $n$ and $k$ be natural numbers such that $| A |$ is equal to $n$ and $k$ is less than or equal to $n$. Then the cardinality of $C^{ A }_{ k}$ is equal to the binomial coefficient of $n$ over $k$.
+
+Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that $| A |$ is equal to $n$ and $k$ is less than or equal to $n$. Then the cardinality of the number of combinations of $A$ of size $k$ is equal to $\binom{ n }{ k}$.
 
 Thm58. Let $A$ be a set. Let $n$ and $k$ be natural numbers such that $| A |$ is equal to $n$ and $k \leq n$. Then the cardinality of the number of combinations of $A$ of size $k$ is equal to the binomial coefficient of $n$ over $k$.
 
@@ -3282,9 +3282,9 @@ Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that $| A | = n$ and $k$ 
 
 Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that the cardinality of $A$ is equal to $n$ and $k$ is less than or equal to $n$. Then the cardinality of $C^{ A }_{ k}$ is equal to the binomial coefficient of $n$ over $k$.
 
-Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that the cardinality of $A$ is equal to $n$ and $k \leq n$. Then the cardinality of the number of combinations of $A$ of size $k$ is equal to the binomial coefficient of $n$ over $k$.
-
 Thm58. Let $A$ be a set. Let $n$ and $k$ be natural numbers such that $| A |$ is equal to $n$ and $k$ is less than or equal to $n$. Then the cardinality of the number of combinations of $A$ of size $k$ is equal to $\binom{ n }{ k}$.
+
+Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that the cardinality of $A$ is equal to $n$ and $k \leq n$. Then the cardinality of the number of combinations of $A$ of size $k$ is equal to the binomial coefficient of $n$ over $k$.
 
 Thm58. Let $A$ be a set. Let $n , k \in \Natural$ such that the cardinality of $A$ is equal to $n$ and $k$ is less than or equal to $n$. Then the cardinality of the number of combinations of $A$ of size $k$ is equal to $\binom{ n }{ k}$.
 
