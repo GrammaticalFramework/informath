@@ -455,6 +455,9 @@ kind2ident kind = case kind of
 prop2deduktiIdent :: GProp -> QIdent
 prop2deduktiIdent prop = case prop of
   GIdentProp ident -> ident2ident ident
+  -- "n is even" defines the adjective: its GF function, which applyLookBack
+  -- turns into the constant of the symbol table (even)
+  GAdjProp adj _ -> QIdent (showGF adj)
   _ -> QIdent (takeWhile isAlpha (show (gf prop))) ---- TODO
 
 eUndefined :: Exp
