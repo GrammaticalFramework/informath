@@ -21,6 +21,12 @@ lin
   CoreAllProp kind ident prop =
     simpleProp (GrammarGer.ExtAdvS (SyntaxGer.mkAdv for_Prep (SyntaxGer.mkNP alle_Det (identKindCN ident kind))) (partProp prop)) ;
 
+  -- "$x$ ist zu $y$ modulo $z$ kongruent": the complements as an adverbial of
+  -- the VP, which compiles fast, where inside the AP it did not
+  Adj3Prop pred x y z =
+    simpleProp (SyntaxGer.mkS (SyntaxGer.mkCl x (SyntaxGer.mkVP (SyntaxGer.mkVP pred.ap) (lin Adv
+      {s = (SyntaxGer.mkAdv pred.prep1 y).s ++ (SyntaxGer.mkAdv pred.prep2 z).s})))) ;
+
 {- --- too slow to compile even like this
 lin
   Adj3Prop pred x y z =
