@@ -91,7 +91,12 @@ unlexMixed good = fixesAfterDollars . capitInit . concat . alternate False . con
       (t,[])  -> unlex env t : []
       (t,c:m) -> unlex env t : sep env c m : alternate (not env) m
     _ -> []
-  unlex env = if env then unlexCode else (uncapitInit good . unlexText)
+  -- a text segment keeps the case of its first letter, which unlexText
+  -- capitalizes (German nouns after a formula: "seien $X$ und $Y$ Mengen")
+  unlex env t = if env then unlexCode t else keepFirstCase t (unlexText t)
+  keepFirstCase t u = case (t, u) of
+    ((c:_):_, _:us) | isAlpha c -> c : us
+    _ -> u
   sep env c m = case (m,env) of
     ([p]:_,True) | isPunct p -> c   -- closing $ glued to next punct 
     ((':':x:_):_,True) | isAlpha x -> c   -- closing $ glued to a case suffix: $n$:n
