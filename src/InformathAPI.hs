@@ -51,7 +51,7 @@ import System.Process (readProcessWithExitCode, createProcess, proc, CreateProce
                        waitForProcess, interruptProcessGroupOf, terminateProcess)
 import Control.Concurrent (forkIO, newEmptyMVar, putMVar, takeMVar)
 import System.Exit (ExitCode(..))
-import System.Directory (getTemporaryDirectory, removeFile, createDirectoryIfMissing, listDirectory, doesFileExist)
+import System.Directory (getTemporaryDirectory, removeFile, createDirectoryIfMissing, listDirectory, doesFileExist, removeDirectoryRecursive)
 import System.IO (openTempFile, hClose, hPutStr, stderr, hGetContents)
 import System.FilePath ((</>), takeBaseName, takeFileName, dropExtension)
 import Control.Exception (try, evaluate, SomeException, IOException, onException)
@@ -735,6 +735,43 @@ tacticProofTexts env s = case J.decode s of
       v : _ -> v
       [] -> ""
     _ -> ""
+
+-- | The proof texts of Lean's tactic proofs sent by a client (format leantactics,
+-- #informalize in Lean): a JSON object {"module": M, "decls": [...], "steps": [...]},
+-- the declarations as in <M>.json of Lean's export and the steps as in
+-- <M>-tactics.json. They become proof units as with -from-formalism=lean
+-- (scripts/lean/lean-tactic-units.py and scripts/proof_units.py), in a fresh
+-- directory that is removed afterwards; the answer is JSON lines,
+-- {"name": Dedukti name, "proof": the LaTeX of its tables}.
+leanTacticProofsJSON :: Env -> String -> IO String
+leanTacticProofsJSON env input = case J.decode input of
+  J.Error e -> error ("leantactics input: " ++ e)
+  J.Ok (J.JSObject o) -> do
+    root <- getEnv "INFORMATH_ROOT"
+    let field k = maybe J.JSNull id (lookup k (J.fromJSObject o))
+        mod = case field "module" of
+          J.JSString m -> filter (\c -> c /= '/' && c /= '\\') (J.fromJSString m)
+          _ -> "Input"
+        allSteps = isFlag "-proof-all-steps" env
+    dir <- freshExportDir mod
+    (do
+      writeFile (dir </> (mod ++ ".json")) (J.encode (field "decls"))
+      writeFile (dir </> (mod ++ "-tactics.json")) (J.encode (field "steps"))
+      _ <- readProcessWithExitCode "python3" [root </> "scripts" </> "lean" </> "lean-tactic-units.py", mod, dir] ""
+      let raw = dir </> (mod ++ "-tactic-units.json")
+          improved = dir </> (mod ++ "-tactic-units" ++ (if allSteps then "-full" else "-short") ++ ".json")
+      rawOk <- doesFileExist raw
+      out <- if not rawOk then return "" else do
+        _ <- readProcessWithExitCode "python3" ([root </> "scripts" </> "proof_units.py", raw, dir] ++
+               ["-full" | allSteps] ++ ["-lean"]) ""
+        ok <- doesFileExist improved
+        s <- readFile (if ok then improved else raw)
+        let out = unlines [J.encode (J.toJSObject [("name", J.showJSON n), ("proof", J.showJSON l)]) | (n, l) <- tacticProofTexts env s]
+        _ <- evaluate (length out)
+        return out
+      removeDirectoryRecursive dir
+      return out) `onException` removeDirectoryRecursive dir
+  J.Ok _ -> error "leantactics input: a JSON object expected"
 
 -- | The native names of the declarations of an export (<M>.json of scripts/*/):
 -- native name ("coq", "lean" or "agda") -> Dedukti name.

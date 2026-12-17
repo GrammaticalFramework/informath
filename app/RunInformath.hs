@@ -161,6 +161,8 @@ runText :: Env -> [String] -> Maybe (FilePath, String) -> String -> IO String
 runText env args mfile s = case mfile of
     Just (_, "dk") | any (flip elem args) ["-idents", "-unknown-idents"] ->
       return $ unlines (showFreqs (identsInDedukti env dkModule))
+    Just (_, "leantactics") ->
+      leanTacticProofsJSON env s
     Just (_, "json") | elem "-tactic-proof" args ->
       return $ showTacticProofs env s ++ "\n"
     Just (_, "dk") | elem "-check-nlg-semantics" args ->
@@ -230,6 +232,7 @@ helpMsg4 = [
   just ".dk" "convert to natural language or to another formalism",
   just ".dkgf" "check the consistency of Dedukti to GF mapping",
   just ".dktex" "convert embedded Dedukti code in begin/end{dedukti} environments",
+  just ".leantactics" "proof texts of Lean tactic proofs: JSON of declarations and tactic steps (from #informalize), as JSON lines",
   just ".gft" "read GF trees line by line, informalize or -to-formalism=dedukti|...",
   just ".tex|.txt|.md" "parse line by line and convert to Dedukti or another formalism",
   just ".agda|.lean|.v" "with -from-formalism, export to Dedukti and convert as a .dk file",
@@ -344,7 +347,7 @@ invalidArgs xx =
   [x | x@('-':_) <- xx, notElem (takeWhile (/='=') x) validOptions] ++
   [x | x <- xx, head x /= '-', notElem (fileSuffix x) validFileSuffixes]
  where
-  validFileSuffixes = words "dk dkgf dktex gft tex txt md json agda lean v"
+  validFileSuffixes = words "dk dkgf dktex gft tex txt md json agda lean v leantactics"
 
 -- | The flags of -help, also those of the server mode.
 validOptions :: [String]
