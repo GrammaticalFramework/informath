@@ -255,6 +255,8 @@ formula2dedukti formula = case formula of
 
 hypo2dedukti :: GHypo -> [Hypo]
 hypo2dedukti hypo = case hypo of
+  GVarHypo ident kind ->
+    [HVarExp (ident2ident ident) (kind2dedukti kind)]
   GVarsHypo (GListIdent idents) kind ->
     [HVarExp (ident2ident ident) (kind2dedukti kind) | ident <- idents]
   GPropVarHypo ident prop ->

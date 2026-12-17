@@ -5,15 +5,15 @@ Definition. A rational number is a real number $x$ such that there exists a natu
 Definition. Let $x$ be an instance of real numbers. Then $x ^{ 2}$ is an instance of real numbers defined as $x ^ {2}$.
 Definition. Let $n$ be an instance of integers. Then we can say that $n$ is sphenic.
 Definition. Let $A$ be a set. Then the lists of elements of $A$ form a set.
-Definition. Let $u$ and $v$ be instances of vectors. Then $u + v$ is an instance of vectors.
+Definition. Let $u$ be an instance of vectors. Let $v$ be an instance of vectors. Then $u + v$ is an instance of vectors.
 Definition. $\mathrm{square}$ is defined as the function that maps $x$ to $x ^ {2}$.
-Definition. Let $x$ and $y$ be instances of natural numbers. Then $x + y$ is an instance of natural numbers.
+Definition. Let $x$ be an instance of natural numbers. Let $y$ be an instance of natural numbers. Then $x + y$ is an instance of natural numbers.
 By cases: \begin{itemize} \item for $m$, $m + \mathrm{Zero}$ is $m$. \item for $m$ and $n$, $m + \mathrm{Succ} (n)$ is the successor of $m + n$. \end{itemize}
 PropHypo. Assume that we can prove that $1 = 0$ ($x$). Then we can prove that we have a contradiction.
 VarHypo. Let $n$ be an instance of natural numbers. Then we can prove that $n$ is even or $n$ is odd.
 LocalHypo. Let $m$ be an instance of natural numbers. Let the instance $n$ of natural numbers be $m + m$. Then we can prove that $n \geq m$.
 Definition. Let $n$ be an instance of natural numbers. Then $\mathrm{CoreAbsExp} (n)$ is an instance of natural numbers defined as $n \times n$.
-Definition. Let $u$ and $v$ be instances of vectors. Then $\mathrm{AppExp} (u , v)$ is an instance of real numbers.
+Definition. Let $u$ be an instance of vectors. Let $v$ be an instance of vectors. Then $\mathrm{AppExp} (u , v)$ is an instance of real numbers.
 CoreAndProp. We can prove that $2$ is even and $3$ is odd.
 CoreOrProp. We can prove that $2$ is even or $3$ is odd.
 CoreIfProp. We can prove that if $2$ is even, then $3$ is odd.
@@ -27,7 +27,7 @@ AppProp. We can prove that $K (1 , 2 , 3)$.
 IdentKind. Let $x$ be an element of $K$. Then we can prove that we have a contradiction.
 SuchThatKind. Let $n$ be an instance of natural numbers $x$ such that $x$ is even. Then we can prove that $n$ is divisible by $2$.
 AppKind. Let $x$ be an element of $K (1 , 2 , 3)$. Then we have a contradiction.
-Definition. Let $x$ and $y$ be instances of integers. Then $\mathrm{FunKind} (x , y)$ is an instance of integers.
+Definition. Let $x$ be an instance of integers. Let $y$ be an instance of integers. Then $\mathrm{FunKind} (x , y)$ is an instance of integers.
 AdjProp. We can prove that $4$ is even.
 Adj2Prop. We can prove that $6$ is divisible by $3$.
 AdjCProp. We can prove that $2 \neq 3$.

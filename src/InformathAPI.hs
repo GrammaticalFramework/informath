@@ -510,9 +510,10 @@ printGenResult env result = case 0 of
 -- | Standard logical notation in LaTeX, linearized directly from MathCore.
 printSymbolicLatex :: Env -> GenResult -> [String]
 printSymbolicLatex env result = vars (nub [
-  unlex env (gftree2nat env (mkLanguage (grammar env) "Latex") tree) | tree <- coreGF result])
+  unlex env (gftree2nat env (mkLanguage (grammar env) "Latex") (grouped tree)) | tree <- coreGF result])
  where
    vars = if isFlag "-variations" env then id else take 1
+   grouped tree = gf (MCI.groupVarHypos (fg tree :: GJmt))
 
 -- | Just the final NLG results.
 printNLGOutput :: Env -> GenResult -> [String]

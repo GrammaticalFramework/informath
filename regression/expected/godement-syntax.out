@@ -22,11 +22,11 @@
 \newcommand{\isempty}[1]{#1 = \emptyset}
 A group $G$ is said to be commutative if $x y = y x$.
 
-$\Rightarrow$ Let $G$ be a group. Then $G$ is commutative, if $x \times y = y \times x$.
+$\Rightarrow$ Let $G$ be an instance of groups. Then $G$ is commutative, if $x \times y = y \times x$.
 
 A ring $K$ is said to be commutative (or abelian) if $x y = y x$.
 
-$\Rightarrow$ Let $K$ be a ring. Then $K$ is commutative, if $x \times y = y \times x$.
+$\Rightarrow$ Let $K$ be an instance of rings. Then $K$ is commutative, if $x \times y = y \times x$.
 
 $x$ is said to be a divisor of $y$ if $y = x z$.
 
@@ -245,8 +245,6 @@ $\Rightarrow$ We can prove that the cardinality of the set of subgroups $_x_0$ s
 Given an element $x \in G$, $x$ is reflexible.
 
 Let $H$ be a subgroup of $G$ with the following properties: a) $H$ is finite; b) $H$ is commutative. Then $H$ is normal.
-
-$\Rightarrow$ Let $H$ be a subgroup of $G$. Assume that we can prove that $H$ is finite. Assume that we can prove that $H$ is commutative. Then we can prove that $H$ is normal.
 
 $\Rightarrow$ Let $H$ be an instance of subgroups of $G$. Assume that we can prove that $H$ is finite. Assume that we can prove that $H$ is commutative. Then we can prove that $H$ is normal.
 

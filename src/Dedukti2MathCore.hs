@@ -274,6 +274,8 @@ funListFormula ident exps = case ident of
     
 hypoIdents :: GHypo -> [GIdent]
 hypoIdents hypo = case hypo of
+  GVarHypo ident _ -> [ident]
+  GBareVarHypo ident -> [ident]
   GVarsHypo (GListIdent idents) _ -> idents
   GBareVarsHypo (GListIdent idents) -> idents
   _ -> []
@@ -281,22 +283,13 @@ hypoIdents hypo = case hypo of
 hypos2hypos :: [Hypo] -> [GHypo]
 hypos2hypos hypos = case hypos of
   HVarExp x p : hs | catExp p == "Prop" -> GPropVarHypo (ident2ident x) (exp2prop p) : hypos2hypos hs
-  (HVarExp var kind) : hh -> case getVarsHypos kind hh of
-    ([], _) -> GVarsHypo (GListIdent [ident2ident var]) (exp2kind kind) : hypos2hypos hh
-    (xs, hs) -> GVarsHypo (GListIdent (map ident2ident (var:xs))) (exp2kind kind) : hypos2hypos hs
+  -- one MathCore hypothesis per variable; NLG groups them (VarsHypo)
+  (HVarExp var kind) : hh -> GVarHypo (ident2ident var) (exp2kind kind) : hypos2hypos hh
   HParVarExp var kind : hh -> hypos2hypos (HVarExp var kind : hh) 
   HExp prop : hh -> GPropHypo (exp2prop prop) : hypos2hypos hh
   HLetExp ident exp : hh -> GLocalHypo (GBareLetLocal (ident2ident ident) (exp2exp exp)) : hypos2hypos hh
   HLetTyped ident typ exp : hh -> GLocalHypo (GLetLocal (ident2ident ident) (exp2kind typ) (exp2exp exp)) : hypos2hypos hh
   [] -> []
- where
-   getVarsHypos :: Exp -> [Hypo] -> ([QIdent], [Hypo])
-   getVarsHypos kind hh = case hh of
-     HVarExp x k : hs | k == kind ->
-       let (xs, hhs) = getVarsHypos kind hs
-       in (x:xs, hhs)
-     HParVarExp x k : hs -> getVarsHypos kind (HVarExp x k : hs)
-     _ -> ([], hh)
 
 hypo2coreArgKind :: Hypo -> GArgKind
 hypo2coreArgKind hypo = case hypo of
@@ -619,9 +612,9 @@ bind2coreHypo bind = case bind of
   BTyped x exp | isWildIdent x ->
     GPropHypo (exp2prop exp)  
   BTyped var exp ->
-    GVarsHypo (GListIdent [ident2ident var]) (exp2kind exp)  
-  BVar var ->  
-    GBareVarsHypo (GListIdent [ident2ident var])
+    GVarHypo (ident2ident var) (exp2kind exp)
+  BVar var ->
+    GBareVarHypo (ident2ident var)
 
 -- | Elem P, where P is a proposition by its symbol table entry (an adjective)
 isPropType :: Exp -> Bool

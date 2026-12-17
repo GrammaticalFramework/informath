@@ -45,7 +45,7 @@ nlgStages safe userNLG bare tree =
   ]
  where
    t = MCI.unparenth tree
-   ut = MCI.funKinds (MCI.uncoerce t)
+   ut = MCI.funKinds (MCI.uncoerce (MCI.extendVarHypos t))
    ft = MCI.flatten (MCI.extendStructure ut)
    afts = [(if safe then MCI.aggregateSafe else MCI.aggregate) ft]
    iafts = map MCI.insitu afts
@@ -88,7 +88,7 @@ varHypos t = case t of
  where
   one :: GHypo -> [GHypo]
   one h = case h of
-    GVarsHypo (GListIdent xs) k -> [GVarsHypo (GListIdent [x]) k | x <- xs]
+    GVarsHypo (GListIdent xs) k -> [GVarHypo x k | x <- xs]
     GPropVarHypo _ p -> [GPropHypo p]
     _ -> [h]
 
@@ -190,7 +190,7 @@ pullConclusion j = case j of
  where
    pull :: GProp -> ([GHypo], GProp)
    pull p = case p of
-     GCoreAllProp k x q -> let (hs, r) = pull q in (GVarsHypo (GListIdent [x]) k : hs, r)
+     GCoreAllProp k x q -> let (hs, r) = pull q in (GVarHypo x k : hs, r)
      GIfProp a q -> let (hs, r) = pull q in (map GPropHypo (conjuncts a) ++ hs, r)
      _ -> ([], p)
    conjuncts p = case p of
@@ -209,7 +209,7 @@ canonicalHypoVars j = case j of
  where
    renaming :: [GHypo] -> GProp -> GJmt -> GJmt
    renaming hs p u =
-     let declared = concat [xs | GVarsHypo (GListIdent xs) _ <- hs]
+     let declared = concat [xs | GVarsHypo (GListIdent xs) _ <- hs] ++ [x | GVarHypo x _ <- hs]
          -- the ones not in the conclusion by name, as NLG may reorder them
          order = nub ([x | x <- MCI.identsIn p, elem x declared] ++ sortOn (showExpr [] . gf) declared)
          new = zip order [GStrIdent (GString ("_v" ++ show i)) | i <- [(0 :: Int) ..]]
@@ -227,7 +227,7 @@ hypos t = case t of
  where
    split :: GHypo -> [GHypo]
    split h = case h of
-     GVarsHypo (GListIdent xs) k -> [GVarsHypo (GListIdent [x]) k | x <- xs]
+     GVarsHypo (GListIdent xs) k -> [GVarHypo x k | x <- xs]
      GPropVarHypo _ p -> split (GPropHypo p)
      GPropHypo (GAndProp (GListProp ps)) -> concatMap (split . GPropHypo) ps
      _ -> [h]

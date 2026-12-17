@@ -42,6 +42,7 @@ addCoercions t = case t of
   --DefKindJmt : Label -> ListHypo -> Kind -> Kind -> Jmt ;
 
   GPropHypo prop -> GPropHypo (proofProp prop)
+  GVarHypo ident kind -> GVarHypo ident (elemKind kind)
   GVarsHypo idents kind -> GVarsHypo idents (elemKind kind)
   _ -> composOp addCoercions t
  where
@@ -122,14 +123,13 @@ numberKinds t = case t of
   _ -> composOp numberKinds t
 
 semHypo :: GHypo -> [GHypo]
-semHypo hypo = concatMap classHypo $ case hypo of
+semHypo hypo = concatMap coreVarHypos . concatMap classHypo $ case varsHypo hypo of
   -- "let A and (let) B": the hypotheses of both
   GAndLetHypo a b -> semHypo a ++ semHypo b
   -- a kind with a condition (Mizar's "real numbers such that x < y"): the condition as a hypothesis
   GAdjKindHypo xs adj (GBareSuchThatKind kind prop) ->
     semHypo (GAdjKindHypo xs adj kind) ++ map GPropHypo (conjuncts prop)
   GVarsHypo xs (GBareSuchThatKind kind prop) -> semHypo (GVarsHypo xs kind) ++ map GPropHypo (conjuncts prop)
-  GVarHypo x (GBareSuchThatKind kind prop) -> semHypo (GVarHypo x kind) ++ map GPropHypo (conjuncts prop)
   GAdjKindHypo xs@(GListIdent xx) adj kind ->
     GVarsHypo xs kind : [GPropHypo (GAdjProp adj (GTermExp (GIdentTerm x))) | x <- xx]
   GSuchThatHypo xs prop kind ->
@@ -142,6 +142,21 @@ semHypo hypo = concatMap classHypo $ case hypo of
   conjuncts p = case p of
     GAndProp (GListProp ps) -> concatMap conjuncts ps
     _ -> [p]
+
+-- | A hypothesis of one variable as one of a list of them, as sem and semHypo
+-- treat them (VarsHypo, BareVarsHypo of the extensions)
+varsHypo :: GHypo -> GHypo
+varsHypo h = case h of
+  GVarHypo x k -> GVarsHypo (GListIdent [x]) k
+  GBareVarHypo x -> GBareVarsHypo (GListIdent [x])
+  _ -> h
+
+-- | The MathCore hypotheses: one per variable (VarHypo, BareVarHypo)
+coreVarHypos :: GHypo -> [GHypo]
+coreVarHypos h = case h of
+  GVarsHypo (GListIdent xs) k -> [GVarHypo x k | x <- xs]
+  GBareVarsHypo (GListIdent xs) -> [GBareVarHypo x | x <- xs]
+  _ -> [h]
 
 -- | The propositions of a bullet list
 itemProps :: GListPropItem -> [GProp]
@@ -240,7 +255,7 @@ sem env t = case t of
   GDefinedAdjJmt label hypos exp adj prop ->
     sem env (GDefPropJmt label hypos (GAdjProp adj exp) prop)
 
-  GListHypo hypos -> GListHypo (concatMap (semHypo . sem env) hypos)
+  GListHypo hypos -> GListHypo (concatMap (semHypo . sem env . varsHypo) hypos)
 
   -- "for all $x > 0$ in $A$", "there exists $x > 0$ in $A$ such that"
   GBoundedInAllProp f set prop | Just x <- boundVar f ->
@@ -522,7 +537,7 @@ subsequentPairs xs = [(xs !! k, xs !! (k+1)) | k <- [0..(length xs - 2)] ]
 -- set", "M is a semigroup", "1 is an element of M" and P.
 -- | Parameters of a structure, back from "let R be a semiring".
 paramClauses :: SEnv -> GHypo -> [GClause]
-paramClauses env h = case h of
+paramClauses env h = case varsHypo h of
   GVarsHypo (GListIdent ys) (GNounKind n) | isStructureNoun n ->
     concat [[GVarClause y (GNounKind (LexNoun "set_Noun")),
              GPropClause (GProofProp (GNoun1Prop (GNounNoun1 n) (GTermExp (GIdentTerm y))))] | y <- ys]

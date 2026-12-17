@@ -27,7 +27,7 @@ nlg env tree = case () of
    -- restore (doc/nlg-and-semantics.md, Part 5)
    safe = isFlag "-roundtrip-safe" env
    t = unparenth tree
-   ut = funKinds (uncoerce t)
+   ut = funKinds (uncoerce (extendVarHypos t))
    ft = flatten (extendStructure ut)
    -- a line of a proof text (-proof-labels) with a labelled hypothesis, which
    -- ProofText keeps when the proof refers to the label ("assume that x = y
@@ -59,6 +59,33 @@ nlg env tree = case () of
    -- -bullet-lists; not with labelled hypotheses, which the proof refers to
    lists :: GJmt -> GJmt
    lists = if isFlag "-bullet-lists" env && not labelled && not keepLabels then bulletLists else id
+
+-- | MathCore's hypotheses of one variable as the extension's lists of variables
+-- (VarsHypo), which aggregation groups and the rest of NLG works on
+extendVarHypos :: Tree a -> Tree a
+extendVarHypos t = case t of
+  GVarHypo x k -> GVarsHypo (GListIdent [x]) (extendVarHypos k)
+  GBareVarHypo x -> GBareVarsHypo (GListIdent [x])
+  _ -> composOp extendVarHypos t
+
+-- | Consecutive MathCore hypotheses of one variable each, of the same kind, as
+-- one list of variables, "m, n \\in N" (for -to-symbolic-latex, which shows MathCore)
+groupVarHypos :: Tree a -> Tree a
+groupVarHypos t = case t of
+  GListHypo hs -> GListHypo (group hs)
+  _ -> composOp groupVarHypos t
+ where
+  group :: [GHypo] -> [GHypo]
+  group hs = case hs of
+    GVarHypo x k : rest ->
+      let ys = [y | GVarHypo y _ <- takeWhile (sameKind k) rest]
+      in GVarsHypo (GListIdent (x : ys)) k : group (drop (length ys) rest)
+    h : rest -> h : group rest
+    [] -> []
+  sameKind :: GKind -> GHypo -> Bool
+  sameKind k h = case h of
+    GVarHypo _ k' -> k' == k
+    _ -> False
 
 -- | Typings as in type theory (-typing): "let $x, y : A$" for "let $x, y \\in A$",
 -- and a conclusion "then $c$ is an element of $T$", $T$ a formula, as "then
