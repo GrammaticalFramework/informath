@@ -165,6 +165,8 @@ runText env args mfile s = case mfile of
       return $ showTacticProofs env s ++ "\n"
     Just (_, "dk") | elem "-check-nlg-semantics" args ->
       checkNLGSemantics env dkModule
+    Just (_, "dk") | elem "-proof-text" args && elem "-json" args ->
+      showProofTextsJSON env (baseConstantModule env) dkModule
     Just (_, "dk") | any (`elem` args) ["-proof-text", "-proof-text-with-statements"] -> do
       let base = baseConstantModule env
       fmap (++ "\n") (showProofDemoSafe env base dkModule)

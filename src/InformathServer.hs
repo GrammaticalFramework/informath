@@ -13,7 +13,9 @@
 --                     and entries (symbol table lines, added after them, if they can all be parsed);
 --                     the same as GET /run?args=...&format=...&input=...
 --   GET  /base-module?name=...   the text of a base module of the menu (-base-menu, default share/*.dk);
---                     requests choose base modules with the field base (like -base)
+--                     requests choose base modules with the field base (like -base), and
+--                     the field basetext adds Dedukti of their own to the base (the lemmas
+--                     of proofs, for -proof-text)
 --   GET  /symboltables?tables=...&q=...
 --                     the lines of the named tables (default: all in the menu) that contain q
 --                     (case ignored; all lines if q is empty), at most 1000, in JSON
@@ -413,10 +415,17 @@ handleRequest server req = do
     else k [tableName t | t <- menu, elem (tableName t) chosen]
   chosenBases = filter (not . null) (split (param "base"))
   -- the environment of the request, with the chosen base modules (in the order of the menu)
+  -- and the Dedukti of the field basetext added to it
   reqEnv fs chosen extra = do
-    env <- requestEnvironment server fs chosen extra
-    return $ if null chosenBases || chosenBases == defaultBases server then env
-      else env {baseConstantModule = MJmts (concat [baseJmts b | b <- baseMenu server, elem (baseName b) chosenBases])}
+    env0 <- requestEnvironment server fs chosen extra
+    let env = if null chosenBases || chosenBases == defaultBases server then env0
+          else env0 {baseConstantModule = MJmts (concat [baseJmts b | b <- baseMenu server, elem (baseName b) chosenBases])}
+        extraBase = filter (/= '\r') (param "basetext")
+    if all isSpace extraBase then return env else
+      case parseDeduktiModuleErrorFree extraBase of
+        Nothing -> ioError (userError "the Dedukti of basetext cannot be parsed")
+        Just (MJmts more) -> let MJmts base = baseConstantModule env
+                             in return env {baseConstantModule = MJmts (base ++ more)}
   split s = case break (== ',') s of
     (a, _:rest) -> a : split rest
     (a, []) -> [a]

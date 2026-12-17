@@ -1356,6 +1356,15 @@ showProofDemoSafe env base mo = do
            then proofStatementsDocument env (moduleJmtList mo) [(c, s) | (QIdent c, s) <- pieces]
            else proofDemoFile env (map snd pieces)
 
+-- | With -proof-text and -json: the proof texts of the module's theorems as JSON
+-- lines, {"name": c, "proof": the LaTeX of its tables}, without the document
+-- around them; one that fails has the comment "% PROOF FAILED: ..." instead of
+-- a table. For a client that shows them by name (#informalize in Lean).
+showProofTextsJSON :: Env -> Module -> Module -> IO String
+showProofTextsJSON env base mo = do
+  pieces <- showProofDemoPieces env base mo
+  return $ unlines [J.encode (J.toJSObject [("name", J.showJSON c), ("proof", J.showJSON s)]) | (QIdent c, s) <- pieces]
+
 -- | The proof texts of the module's theorems, by name; one that fails is a comment.
 showProofDemoPieces :: Env -> Module -> Module -> IO [(QIdent, String)]
 showProofDemoPieces env base mo =
