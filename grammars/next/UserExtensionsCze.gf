@@ -12,5 +12,6 @@ concrete UserExtensionsCze of UserExtensions =
   MytextWordsCze,
   KgahWordsCze,
   KgbWordsCze,
+  DbDesignWordsCze,
   MathlibCze
   ;

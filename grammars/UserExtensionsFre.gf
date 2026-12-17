@@ -7,6 +7,7 @@ concrete UserExtensionsFre of UserExtensions =
   MizarFre,
   ProofUnitsFre,
   GodementExamplesFre,
+  DbDesignWordsFre,
   MathlibFre
   ;
 

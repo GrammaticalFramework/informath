@@ -7,6 +7,8 @@ lin reflexivity_Noun = mkNoun (mkN "reflexivité") ;
 lin commutativity_Noun = mkNoun (mkN "commutativité") ;
 lin transitivity_Noun = mkNoun (mkN "transitivité") ;
 lin identical_Adj = mkAdj "identique" ;
+lin related_Adj = mkAdj (mkA "relié") ; ---Claude
+lin unrelated_Adj = mkAdj (mkA "non relié") ; ---Claude
 
 -- words of the Mathlib informalization
 lin coprime_Adj = mkAdj (mkA "premier entre eux" "première entre elles" "premiers entre eux" "premières entre elles") ;
