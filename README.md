@@ -1,6 +1,6 @@
 # Informath: Informalization and Autoformalization of Formal Mathematics
 
-(c) Aarne Ranta 2025-2026
+(c) Aarne Ranta 2025-2026. License: [BSD 3-Clause](./LICENSE), except for third-party material, which keeps its own license (such as KaTeX in [web/katex](./web/katex/LICENSE), MIT).
 
 [Code repository](https://github.com/GrammaticalFramework/informath)
 
