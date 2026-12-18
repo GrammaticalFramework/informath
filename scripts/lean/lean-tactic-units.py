@@ -84,10 +84,25 @@ SUBSCRIPT = {chr(0x2080 + i): str(i) for i in range(10)}
 WORD = re.compile(r"[\w']+")
 
 
+# the names given to the names with macro scopes in the proof at hand: two of
+# them with the same name (the n✝ and n✝¹ of `| _ + 1, _ + 1`) are n' and n''
+HYGIENIC = {}
+
+
+def hygienic(m):
+    full = m.group(0)
+    if full not in HYGIENIC:
+        name = m.group(1) + "'"
+        while name in HYGIENIC.values():
+            name += "'"
+        HYGIENIC[full] = name
+    return HYGIENIC[full]
+
+
 def clean(s, sorts=()):
     """Names with Lean's macro scopes (m._@.M._hyg.42, shown as m✝) as m',
     and non-ASCII letters in ASCII; the names of types (sorts) as Latin capitals."""
-    s = HYGIENE.sub(lambda m: m.group(1) + "'", s)
+    s = HYGIENE.sub(hygienic, s)
     def word(m):
         w = m.group(0)
         table = LATIN if w in sorts else {}
@@ -185,6 +200,7 @@ def first_line(tactic):
 def units_of_proof(steps):
     """The proof units of the steps of one proof, in order, with their depths."""
     units, seen = [], set()
+    HYGIENIC.clear()
     groups = []          # the assumptions made: sets of hypotheses, or [] for one that substitutes
     open_substs = []     # those that substitute (rintro rfl), open until a goal is closed
 
