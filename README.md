@@ -1,6 +1,6 @@
 # Informath: Informalization and Autoformalization of Formal Mathematics
 
-(c) Aarne Ranta 2025-2026. License: [BSD 3-Clause](./LICENSE), except for third-party material, which keeps its own license (such as KaTeX in [web/katex](./web/katex/LICENSE), MIT).
+(c) Aarne Ranta 2025-2026. License: [BSD 3-Clause](./LICENSE), except for the [third-party material](#license), which keeps its own license.
 
 [Code repository](https://github.com/GrammaticalFramework/informath)
 
@@ -888,3 +888,15 @@ The following fine-grained categories are available for symbolic renderings:
   Oper2       Term -> Term -> Term     X + Y
 ```
 The grammar contains some entries from each category. In addition to this, with the possibility to define macros in the symbol table, one can extend the `Term` and `Formula` rendering facilities without adding new entries to these categories. However, these macro definitions do not yet cover precedences and associativity, whereas GF grammar entries do. We are working on a way to enable setting them for new operators without extending the grammar.
+
+
+## License
+
+Informath is under the [BSD 3-Clause](./LICENSE) license, except for third-party material, which keeps its own license. In particular, the following are **not** under BSD:
+
+- [test/mini-matita.dk](./test/mini-matita.dk), its reading [regression/expected/mini-matita.out](./regression/expected/mini-matita.out), and the files `mini-matita.jsonl` and `matita_dk.jsonl` in [datasets/smad.tar.bz2](./datasets/smad.tar.bz2), are derived from the arithmetic library of [Matita](https://github.com/LPCIC/matita), (c) HELM Team: [GNU GPL version 2](./LICENSES/GPL-2.0.txt) (so the headers of the library files; [Matita's general notice](./LICENSES/Matita-notice.txt) says version 2 or later).
+- [data/100_theorems](./data/100_theorems) contains statements and LaTeX macros from the examples of [Naproche](https://github.com/naproche/naproche), with translations: [GNU GPL version 3](./LICENSES/GPL-3.0.md).
+- [data/mathgloss.txt](./data/mathgloss.txt) is from [MathGloss](https://github.com/MathGloss/MathGloss): [MIT](./LICENSES/MIT-MathGloss.txt).
+- [web/katex](./web/katex) is [KaTeX](https://katex.org): [MIT](./web/katex/LICENSE).
+
+The test sentences in [test/naproche-zf-set.tex](./test/naproche-zf-set.tex) (from Naproche-ZF) and [test/gflean-data.txt](./test/gflean-data.txt) (from the textbook of Chartrand et al.) are quoted from the sources named in those files, and BSD does not extend to them.
