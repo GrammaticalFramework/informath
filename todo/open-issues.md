@@ -170,6 +170,17 @@ The constants that need it, with their uses in Mathlib statements:
 Until then these keep their round-1 workarounds ("#3 is a scalar tower over #1
 and #2"), or have no entry.
 
+## Wordings wanted by mathlib-informath (19 December)
+
+From Andy Gordon's pull request #1 to mathlib-informath; they do not parse yet:
+
+* CategoryTheory.AB4OfSize, AB4StarOfSize, AB5OfSize, AB5StarOfSize: "#1 satisfies AB4",
+  AB4*, AB5, AB5* (Grothendieck's axioms; now read as "an abelian group of size");
+* MeasureTheory.Measure.IsOpenPosMeasure: "#1 is positive on nonempty open sets"
+  (now "an open positive part measure");
+* IsAddPGroup: "#2 is an additive #1-group", an argument as a prefix of a noun
+  (now "#2 is an additive group", without the prime).
+
 ## Regression tests
 
 23 October: godement-syntax ("The order of $G$ is defined to be the
