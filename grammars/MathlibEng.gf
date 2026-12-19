@@ -729,4 +729,10 @@ lin Ore_ProperName = strPN "Ore" ;
 lin Turing_ProperName = strPN "Turing" ;
 lin Young_ProperName = strPN "Young" ;
 
+-- "is Artinian, antitone, étale", "adjacency matrix": by Claude 2026-12-19, the translations to be reviewed
+lin Artinian_Adj = mkAdj "Artinian" ;
+lin antitone_Adj = mkAdj "antitone" ;
+lin étale_Adj = mkAdj "étale" ;
+lin adjacency_Noun = mkNoun "adjacency" ;
+
 }

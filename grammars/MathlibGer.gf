@@ -728,4 +728,10 @@ lin costar_Adj = mkAdj (mkA "kostern") ;
 lin penultimate_Noun = mkNoun (mkN "Vorletzte" "Vorletzten" neuter) ;
 lin selfadjoint_Noun = mkNoun (mkA "selbstadjungiert") (mkN "Operator" "Operator" "Operator" "Operators" "Operatoren" "Operatoren" masculine) ;
 
+-- "is Artinian, antitone, étale", "adjacency matrix": by Claude 2026-12-19, the translations to be reviewed
+lin Artinian_Adj = mkAdj (mkA "artinsch") ;
+lin antitone_Adj = mkAdj (mkA "antiton") ;
+lin étale_Adj = mkAdj (invarA "étale") ;
+lin adjacency_Noun = mkNoun (mkN "Adjazenz" "Adjazenzen" feminine) ;
+
 }

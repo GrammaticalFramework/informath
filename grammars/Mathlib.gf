@@ -727,4 +727,10 @@ fun Ore_ProperName : ProperName ;
 fun Turing_ProperName : ProperName ;
 fun Young_ProperName : ProperName ;
 
+-- "is Artinian, antitone, étale", "adjacency matrix": by Claude 2026-12-19, the translations to be reviewed
+fun Artinian_Adj : Adj ;
+fun antitone_Adj : Adj ;
+fun étale_Adj : Adj ;
+fun adjacency_Noun : Noun ;
+
 }

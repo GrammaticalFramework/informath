@@ -684,4 +684,19 @@ lin Ore_ProperName = strPN "Ore" ;
 lin Turing_ProperName = strPN "Turing" ;
 lin Young_ProperName = strPN "Young" ;
 
+-- words for the entries of Mathlib (mathlex), by Claude 2026-12-19, to be reviewed
+lin corecursor_Noun = mkNoun (mkN "korekursor" "korekursorn" "korekursorer" "korekursorerna" utrum) ;
+lin shrink_Noun = mkNoun (mkN "krympning" "krympningen" "krympningar" "krympningarna" utrum) ;
+lin cospan_Noun = mkNoun (mkN "kospann" "kospannet" "kospann" "kospannen" neutrum) ;
+lin multicospan_Noun = mkNoun (mkN "multikospann" "multikospannet" "multikospann" "multikospannen" neutrum) ;
+lin multispan_Noun = mkNoun (mkN "multispann" "multispannet" "multispann" "multispannen" neutrum) ;
+lin precoverage_Noun = mkNoun (mkN "förövertäckning" "förövertäckningen" "förövertäckningar" "förövertäckningarna" utrum) ;
+lin realizer_Noun = mkNoun (mkN "realisator" "realisatorn" "realisatorer" "realisatorerna" utrum) ;
+
+-- "is Artinian, antitone, étale", "adjacency matrix": by Claude 2026-12-19, the translations to be reviewed
+lin Artinian_Adj = mkAdj (mkA "artinsk" "artinskt" "artinska" "mer artinsk" "mest artinsk") ;
+lin antitone_Adj = mkAdj (mkA "antiton" "antitont" "antitona" "mer antiton" "mest antiton") ;
+lin étale_Adj = mkAdj (invA "étale") ;
+lin adjacency_Noun = mkNoun (mkN "angränsning" "angränsningen" "angränsningar" "angränsningarna" utrum) ;
+
 }

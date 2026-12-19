@@ -878,8 +878,6 @@ Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an integer 
 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q \neq 0$ and $x$ and the quotient of $p$ and $q$ are equal.
 
-Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ is equal to $\frac{ p}{q}$.
-
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ and $\frac{ p}{q}$ are equal.
 
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element $p$ of $\Integer$, such that there exists an integer $q \neq 0$, such that $x = \frac{ p}{q}$.
@@ -887,6 +885,8 @@ Definition. Let $x \in \Real$. Then $x$ is rational, if there exists an element 
 Definition. Let $x$ be a real number. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q \neq 0$ and $x$ is equal to the quotient of $p$ and $q$.
 
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ and $\frac{ p}{q}$ are equal.
+
+Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ and $0$ are distinct and $x$ is equal to $\frac{ p}{q}$.
 
 Definition. Let $x \in \Real$. Then $x$ is rational, if there exist elements $p$ and $q$ of $\Integer$, such that $q$ is distinct from $0$ and $x$ is equal to $\frac{ p}{q}$.
 
