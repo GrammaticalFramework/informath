@@ -297,8 +297,14 @@ firstDifference a b
 -- variant, the variant in words, and the semantics of the variant
 type Report = [(String, GJmt, [(Stage, GJmt, String, [GJmt])])]
 
+-- | t as the semantics reads its number kinds: "complex number", an adjective and a
+-- noun in a symbol table entry, is the noun complex_Noun in the semantics
+-- (Informath2MathCore.numberKinds), which is no difference in meaning
+sourceAsRead :: Report -> Report
+sourceAsRead results = [(name, IMC.numberKinds t, vs) | (name, t, vs) <- results]
+
 report :: Report -> String
-report results = unlines $
+report results0 = unlines $
   [ "# The semantics of NLG: an empirical check"
   , ""
   , show (length results) ++ " MathCore trees, " ++ show (length checked) ++ " variants checked."
@@ -352,6 +358,7 @@ report results = unlines $
                     , "" ]
                   | (name, t, s, _, lin, sems, Equivalent) <- checked, take 11 s == "letDeclared" ])
  where
+   results = sourceAsRead results0
    checked = [(name, t, s, t', lin, sems, classify t sems) | (name, t, vs) <- results, (s, t', lin, sems) <- vs]
    stages = nub [s | (_, _, s, _, _, _, _) <- checked]
    n s mv = length [() | (_, _, s', _, _, _, v) <- checked, s' == s, maybe True (== v) mv]
@@ -380,7 +387,7 @@ report results = unlines $
 -- first step of normalization that makes them equal (firstStep); a
 -- judgement without MathCore trees as one line with the verdict NoTree
 reportTSV :: [String] -> Report -> String
-reportTSV untreed results = unlines $
+reportTSV untreed results0 = unlines $
   [ tabs [name, "-", "-", "NoTree", "", "", "", ""] | name <- untreed ] ++
   [ tabs [name, show i, s, show v, a, b, clean lin, maybe "" id (firstStep t sems)]
   | (i, (name, t, vs)) <- numbered results, (s, _, lin, sems) <- vs
@@ -391,6 +398,7 @@ reportTSV untreed results = unlines $
           [] -> ("(no semantics)", "")
   ]
  where
+   results = sourceAsRead results0
    tabs = foldr1 (\x y -> x ++ "\t" ++ y)
    clean = map (\c -> if c == '\t' || c == '\n' then ' ' else c)
    headOf e = maybe (showExpr [] e) (showCId . fst) (unApp e)
