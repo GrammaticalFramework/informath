@@ -85,7 +85,7 @@ lexMixed good = concat . alternate False [] where
   lex env = if env then lexLatexCode else lexText good
 
 unlexMixed :: (String -> Bool) -> [String] -> String
-unlexMixed good = fixesAfterDollars . capitInit . concat . alternate False . concatMap splitSuffix . bindTok where
+unlexMixed good = fixesAfterDollars . capitInit . concat . alternate False . concatMap splitSuffix . map compoundTok . bindTok where
   alternate env s = case s of
     _:_ -> case break (flip elem ["$","$$", "\\[","\\]","\\(","\\)"]) s of
       (t,[])  -> unlex env t : []
@@ -210,6 +210,19 @@ bindTok ws_arg = case ws_arg of
                "&|":ws       -> bindTok ws
                w:ws          -> w:bindTok ws
                []            -> []
+
+-- | German compounds (UtilitiesGer.compoundCN), whose parts are joined by &@:
+-- the second part uncapitalized, and a linking s after -ung, -ion, -tät, -heit,
+-- -keit and -schaft (Stabilisator&@Äquivalenz, Funktion&@Raum: Stabilisatoräquivalenz,
+-- Funktionsraum).
+compoundTok :: String -> String
+compoundTok = go [] where
+  go acc s = case s of
+    '&':'@':c:cs -> go (toLower c : linking acc) cs
+    c:cs         -> go (c : acc) cs
+    []           -> reverse acc
+  linking racc = if any (`isPrefixOf` racc) (map reverse ["ung","ion","tät","heit","keit","schaft"])
+                 then 's' : racc else racc
 
 -- * Code lexing
 

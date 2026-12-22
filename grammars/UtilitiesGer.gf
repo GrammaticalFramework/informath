@@ -21,11 +21,17 @@ oper
   postAdvS : S -> Adv -> S = \s, adv -> s ** {s = \\o => s.s ! o ++ adv.s} ;
   displayLatexS : Symb -> S = \x -> symb (mkSymb ("$$" ++ x.s ++ "$$")) ;
 
-  compoundCN : CN -> CN -> CN = \cn1, cn2 ->  -- Vektorraum
-    cn2 ** {s = \\n, d, c => (mkUtt cn1).s ++ Predef.BIND ++ cn2.s ! n ! d ! c} ;
+  -- the token compoundBIND joins the parts and is replaced by the unlexers
+  -- (Lexing.compoundTok; clinearize.py and from_mathlib.py of mathlib-informath
+  -- and mathlex): the second part uncapitalized, after -ung, -ion, -tät, -heit,
+  -- -keit and -schaft a linking s. GF cannot change the case of an argument.
+  compoundBIND : Str = Predef.BIND ++ "&@" ++ Predef.BIND ;
+
+  compoundCN : CN -> CN -> CN = \cn1, cn2 ->  -- Vektorraum, Funktionsraum
+    cn2 ** {s = \\n, d, c => (mkUtt cn1).s ++ compoundBIND ++ cn2.s ! n ! d ! c} ;
   
   nameCompoundCN : PN -> CN -> CN = \pn, cn ->  -- Hilbertraum
-    cn ** {s = \\n, d, c => (mkUtt (mkNP pn)).s ++ Predef.BIND ++ cn.s ! n ! d ! c} ;
+    cn ** {s = \\n, d, c => (mkUtt (mkNP pn)).s ++ compoundBIND ++ cn.s ! n ! d ! c} ;
 
   npGenNounNP : NP -> CN -> NP = \np, cn ->    -- Euler-Konstante
     mkNP the_Det (mkCN (invarA ((mkUtt np).s ++ Predef.BIND ++ "-" ++ Predef.BIND)) cn) ;
